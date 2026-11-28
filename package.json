@@ -10,7 +10,8 @@
     "check": "vp check && svelte-check --tsconfig ./tsconfig.app.json",
     "prepare": "vp config",
     "fix": "vp check --fix",
-    "test": "vp test"
+    "test": "vp test",
+    "corpus:fetch": "vpx ./scripts/fetch-corpus.ts"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
