@@ -1,3 +1,4 @@
+import { ARCHAIC_WORDS, ETH_STOP } from "./lists/archaisms";
 import { FUNCTION_WORDS } from "./lists/functionWords";
 import { MARKER_WORDS } from "./lists/markers";
 import { NOMINALIZATION_STOP } from "./lists/nominalizationStop";
@@ -99,6 +100,17 @@ function countPastTense(words: string[]): number {
   }).length;
 }
 
+// List words, -eth verbs, and art/-est only beside thou ("thou art" is 2 hits: thou and art).
+function countArchaism(words: string[]): number {
+  const lower = words.map((w) => w.toLowerCase());
+  return lower.filter((t, i) => {
+    if (t === "ye") return lower[i + 1] !== "olde" && lower[i + 1] !== "old";
+    if (ARCHAIC_WORDS.has(t)) return true;
+    if (t === "art" || t.endsWith("est")) return lower[i - 1] === "thou" || lower[i + 1] === "thou";
+    return t.endsWith("eth") && !t.endsWith("ieth") && !ETH_STOP.has(t);
+  }).length;
+}
+
 // Hits per 1,000 words, or null for no words. Skips the country "US", not the pronoun "us".
 function involvementRate(text: string): number | null {
   const words = rawTokens(text).filter(isWord);
@@ -146,6 +158,8 @@ export function measure(raw: string): Measured {
   values.markers = per1000(words.filter((w) => MARKER_WORDS.has(w.toLowerCase())).length);
   values.nominalization = per1000(words.filter(isNominalization).length);
   values.pastTense = per1000(countPastTense(words));
+  values.archaism = per1000(countArchaism(words));
+  values.paratacticAnd = per1000(sents.filter((s) => /^["']?and\b/i.test(s)).length);
   values.commas = per1000(cleaned.text.split(",").length - 1);
   if (sents.length >= 100) {
     const logs = lengths.map(Math.log);

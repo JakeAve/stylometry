@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { FEATURE_IDS, measure } from "./features";
+import mark1 from "./fixtures/kjv-mark-1.txt?raw";
 import { MARKER_WORDS } from "./lists/markers";
 
 const name = (i: number) => String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
@@ -20,7 +21,7 @@ describe("measure", () => {
     expect(m.values.commas).toBeCloseTo(1000 / 19);
     expect(m.values.richness).toBeNull();
     expect(m.values.rhythm).toBeNull();
-    expect(m.values.archaism).toBeNull();
+    expect(m.values.archaism).toBe(0);
   });
 
   it("returns all-null values for empty text", () => {
@@ -68,5 +69,21 @@ describe("measure", () => {
     expect(MARKER_WORDS.size).toBeGreaterThan(200);
     expect(measure("This study delves into intricate details").values.markers!).toBeGreaterThan(0);
     expect(measure("The cat sat on the mat").values.markers).toBe(0);
+  });
+
+  it("measures archaism and sentence-initial And on KJV Mark 1", () => {
+    const m = measure(mark1);
+    // Archaism, by grep -oiw: 34 list words (thou 8, thee 4, thy 5, thyself 1, ye 3, unto 11,
+    // saith 2), 3 -eth verbs (cometh, driveth, commandeth; Nazareth x2 excluded), 3 art beside thou.
+    expect(m.values.archaism).toBeCloseTo((40 * 1000) / m.words);
+    // And: 35 verses open with "And"; 1:7, 1:11, 1:15 and 1:44 follow ; : , ; so 31 start sentences.
+    expect(m.values.paratacticAnd).toBeCloseTo((31 * 1000) / m.words);
+  });
+
+  it("skips false archaisms", () => {
+    for (const text of ["the art of war", "ye olde shoppe", "teeth", "twentieth"]) {
+      expect(measure(text).values.archaism).toBe(0);
+    }
+    expect(measure("Thou art here").values.archaism).toBeCloseTo((2 * 1000) / 3);
   });
 });
