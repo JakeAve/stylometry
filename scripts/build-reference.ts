@@ -105,7 +105,7 @@ function pearson(a: FeatureId, b: FeatureId): number {
     sxx += (x - mx) ** 2;
     syy += (ys[i] - my) ** 2;
   });
-  return sxy / Math.sqrt(sxx * syy);
+  return sxx * syy === 0 ? NaN : sxy / Math.sqrt(sxx * syy);
 }
 
 const ids = [...AXES, ...RESERVE];
@@ -116,18 +116,20 @@ ids.forEach((a, i) => {
   const row = ids.map((b, j) => {
     const r = pearson(a, b);
     if (j > i && Math.abs(r) > 0.7) high.push(`${a} ~ ${b}: ${r.toFixed(2)}`);
+    if (Number.isNaN(r)) return "n/a".padStart(7);
     return (r.toFixed(2) + (i !== j && Math.abs(r) > 0.7 ? "*" : " ")).padStart(7);
   });
   console.log(String(i).padStart(3) + " " + row.join(""));
 });
 console.log(high.length ? `|r| > 0.7:\n  ${high.join("\n  ")}` : "no pair has |r| > 0.7");
 
-console.log("\nfeature per type: mean, std, share of chunks at 0");
+console.log("\nfeature per type: mean, std, share of chunks at 0 / null");
 for (const id of FEATURE_IDS) {
   const cells = types.map((type) => {
     const xs = present(ofType(type), id);
     const zero = xs.filter((x) => x === 0).length / xs.length;
-    return `${type} ${mean(xs).toPrecision(4)} ${std(xs).toPrecision(3)} ${(zero * 100).toFixed(0)}%`;
+    const nul = 1 - xs.length / ofType(type).length;
+    return `${type} ${mean(xs).toPrecision(4)} ${std(xs).toPrecision(3)} ${(zero * 100).toFixed(0)}% zero ${(nul * 100).toFixed(0)}% null`;
   });
   console.log(`${id.padEnd(20)} ${cells.join("   ")}`);
 }

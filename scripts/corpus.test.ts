@@ -41,6 +41,7 @@ describe("chunkParagraphs", () => {
     expect(chunks[0].startsWith("para70")).toBe(true);
     expect(chunks[1].startsWith("para40")).toBe(true);
     expect(() => chunkParagraphs(b, 1, ["missing"])).toThrow();
+    expect(() => chunkParagraphs(b, 3, ["para70", "para40"])).toThrow("anchors");
   });
 
   it("throws when the body is too short", () => {

@@ -63,6 +63,7 @@ export function chunkParagraphs(body: string, n: number, anchors?: string[]): st
   const flat = (s: string) => s.replace(/\s+/g, " ");
   const starts: number[] = [];
   if (anchors) {
+    if (anchors.length !== n) throw new Error(`${anchors.length} anchors for ${n} chunks`);
     for (const a of anchors) {
       const i = paras.findIndex((p) => flat(p).includes(flat(a)));
       if (i < 0) throw new Error(`anchor not found: ${a}`);

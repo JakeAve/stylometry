@@ -16,7 +16,7 @@ for (const m of readManifests()) {
     let buf: Buffer | undefined;
     if (existsSync(cache)) {
       const b = readFileSync(cache);
-      if (t.sha256 && sha(b) === t.sha256) buf = b;
+      if (pin || (t.sha256 && sha(b) === t.sha256)) buf = b;
     }
     if (!buf) {
       await new Promise((r) => setTimeout(r, 2000));
