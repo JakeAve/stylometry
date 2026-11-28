@@ -7,10 +7,6 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {},
-  test: {
-    // ponytail: no tests yet; drop once the first feature lands with one
-    passWithNoTests: true,
-  },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },

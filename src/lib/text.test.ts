@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vite-plus/test";
+import { clean, isWord, rawTokens, tokenize } from "./text";
+
+describe("tokenize", () => {
+  it("keeps apostrophes inside words", () => {
+    expect(tokenize("Don't o'er")).toEqual(["don't", "o'er"]);
+  });
+  it("splits hyphenated words", () => {
+    expect(tokenize("to-day")).toEqual(["to", "day"]);
+  });
+  it("keeps original case in rawTokens", () => {
+    expect(rawTokens("The End")).toEqual(["The", "End"]);
+  });
+  it("numbers are tokens but not words", () => {
+    expect(tokenize("in 1611")).toEqual(["in", "1611"]);
+    expect(isWord("1611")).toBe(false);
+    expect(isWord("in")).toBe(true);
+  });
+});
+
+describe("clean", () => {
+  it("removes verse numbers", () => {
+    const { text, quoted } = clean("1:1 In the beginning God created the heaven and the earth.");
+    expect(text).toBe("In the beginning God created the heaven and the earth.");
+    expect(quoted).toEqual([]);
+  });
+  it("removes URLs", () => {
+    expect(clean("See https://example.com/a?b=1 now.").text).toBe("See now.");
+  });
+  it("removes headings between blank lines, keeps paragraphs apart", () => {
+    const raw = "Chapter One\n\nIt was dark.\n\nIt was late.\n\nTHE END";
+    expect(clean(raw).text).toBe("It was dark.\n\nIt was late.");
+  });
+  it("keeps short sentences that end in punctuation", () => {
+    expect(clean("Intro.\n\nIt was dark.").text).toBe("Intro.\n\nIt was dark.");
+  });
+  it("keeps a lone paragraph", () => {
+    expect(clean("Hello world").text).toBe("Hello world");
+  });
+  it("normalizes quotes, dashes and line endings", () => {
+    expect(clean("“Don’t”--he said – ok.\r\n\r\nNext — one.").text).toBe(
+      '"Don\'t"—he said — ok.\n\nNext — one.',
+    );
+  });
+});
