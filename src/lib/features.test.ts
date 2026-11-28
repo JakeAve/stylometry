@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { FEATURE_IDS, measure } from "./features";
+import { MARKER_WORDS } from "./lists/markers";
 
 const name = (i: number) => String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
 
@@ -60,5 +61,12 @@ describe("measure", () => {
     expect(hits("He has walked", "pastTense")).toBe(0);
     expect(hits("the walked path", "pastTense")).toBe(0);
     expect(hits("the nation's moment of happiness", "nominalization")).toBe(1);
+  });
+
+  it("measures LLM-marker vocabulary", () => {
+    expect(MARKER_WORDS.has("delves")).toBe(true);
+    expect(MARKER_WORDS.size).toBeGreaterThan(200);
+    expect(measure("This study delves into intricate details").values.markers!).toBeGreaterThan(0);
+    expect(measure("The cat sat on the mat").values.markers).toBe(0);
   });
 });

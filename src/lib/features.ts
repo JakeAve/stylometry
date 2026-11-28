@@ -1,4 +1,5 @@
 import { FUNCTION_WORDS } from "./lists/functionWords";
+import { MARKER_WORDS } from "./lists/markers";
 import { NOMINALIZATION_STOP } from "./lists/nominalizationStop";
 import { ED_STOP, IRREGULAR_PRETERITES } from "./lists/preterites";
 import { FIRST_SECOND_PERSON, THIRD_PERSON } from "./lists/pronouns";
@@ -142,6 +143,7 @@ export function measure(raw: string): Measured {
   values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
   values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
   values.contractions = per1000(words.filter(isContraction).length);
+  values.markers = per1000(words.filter((w) => MARKER_WORDS.has(w.toLowerCase())).length);
   values.nominalization = per1000(words.filter(isNominalization).length);
   values.pastTense = per1000(countPastTense(words));
   values.commas = per1000(cleaned.text.split(",").length - 1);
