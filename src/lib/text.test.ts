@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { clean, isWord, rawTokens, sentences, tokenize } from "./text";
+import { clean, isWord, rawTokens, sentences, tokenize, withoutQuoted } from "./text";
 
 describe("tokenize", () => {
   it("keeps apostrophes inside words", () => {
@@ -40,6 +40,42 @@ describe("clean", () => {
   it("normalizes quotes, dashes and line endings", () => {
     expect(clean("“Don’t”--he said – ok.\r\n\r\nNext — one.").text).toBe(
       '"Don\'t"—he said — ok.\n\nNext — one.',
+    );
+  });
+});
+
+describe("quoted spans", () => {
+  const quotes = (raw: string) => {
+    const c = clean(raw);
+    return c.quoted.map((s) => c.text.slice(s.start, s.end));
+  };
+  it("finds curly-quoted speech, marks included", () => {
+    expect(quotes("He said “we should all go home now” and left.")).toEqual([
+      '"we should all go home now"',
+    ]);
+  });
+  it("finds straight-quoted speech", () => {
+    expect(quotes('"Come here at once, boy," she said. "Right now, please, today."')).toEqual([
+      '"Come here at once, boy,"',
+      '"Right now, please, today."',
+    ]);
+  });
+  it("skips scare quotes", () => {
+    expect(quotes("It was a “good” idea.")).toEqual([]);
+  });
+  it("gives no spans to an unbalanced paragraph", () => {
+    expect(quotes('"We should all go home now," he said. "And then\n\nNo more.')).toEqual([]);
+  });
+  it("follows speech continued across two paragraphs", () => {
+    const raw = "“I went to the old house first.\n\n“Then I came back here.” He sat.";
+    expect(quotes(raw)).toEqual(['"I went to the old house first.', '"Then I came back here."']);
+  });
+  it("is empty without quotes", () => {
+    expect(clean("No speech here at all.").quoted).toEqual([]);
+  });
+  it("withoutQuoted keeps only narration", () => {
+    expect(withoutQuoted(clean("He said “we should all go home now” and left."))).toBe(
+      "He said  and left.",
     );
   });
 });

@@ -6,7 +6,7 @@ export type Cleaned = { text: string; quoted: Span[] };
 const TOKEN = /[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu;
 
 function isHeading(p: string): boolean {
-  return !p.includes("\n") && p.split(/\s+/).length <= 8 && !/[.?!"]$/.test(p);
+  return !p.includes("\n") && p.split(/\s+/).length <= 8 && !/[.?!"”]$/.test(p);
 }
 
 export function clean(raw: string): Cleaned {
@@ -14,8 +14,6 @@ export function clean(raw: string): Cleaned {
     .replace(/\r\n?/g, "\n")
     .replace(/(?:https?:\/\/|www\.)\S+/g, "")
     .replace(/\b\d+:\d+\b/g, "")
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
     .replace(/--|[–—]/g, "—")
     .replace(/[ \t]+/g, " ")
     .split("\n")
@@ -25,7 +23,50 @@ export function clean(raw: string): Cleaned {
     .map((p) => p.trim())
     .filter(Boolean);
   const kept = paras.length > 1 ? paras.filter((p) => !isHeading(p)) : paras;
-  return { text: kept.join("\n\n"), quoted: [] };
+  // Curly quotes are one code unit like their straight forms, so spans survive the mapping.
+  const text = kept.join("\n\n").replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+  return { text, quoted: quotedSpans(kept) };
+}
+
+// Spans include the quote marks. A paragraph left open counts only when the next one opens a quote.
+function quotedSpans(paras: string[]): Span[] {
+  const spans: Span[] = [];
+  let at = 0;
+  paras.forEach((p, i) => {
+    const found: Span[] = [];
+    let open = -1;
+    let bad = false;
+    for (const m of p.matchAll(/[“”"]/g)) {
+      if (m[0] === "“" || (m[0] === '"' && open < 0)) {
+        if (open >= 0) bad = true;
+        open = m.index!;
+      } else if (open < 0) bad = true;
+      else {
+        found.push({ start: open, end: m.index! + 1 });
+        open = -1;
+      }
+    }
+    if (open >= 0) {
+      if (/^[“"]/.test(paras[i + 1] ?? "")) found.push({ start: open, end: p.length });
+      else bad = true;
+    }
+    const words = (s: Span) => rawTokens(p.slice(s.start, s.end)).length;
+    if (!bad && found.every((s) => words(s) <= 300)) {
+      for (const s of found) if (words(s) > 3) spans.push({ start: at + s.start, end: at + s.end });
+    }
+    at += p.length + 2;
+  });
+  return spans;
+}
+
+export function withoutQuoted({ text, quoted }: Cleaned): string {
+  let out = "";
+  let i = 0;
+  for (const s of quoted) {
+    out += text.slice(i, s.start);
+    i = s.end;
+  }
+  return out + text.slice(i);
 }
 
 export function rawTokens(text: string): string[] {
