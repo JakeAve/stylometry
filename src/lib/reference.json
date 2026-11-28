@@ -2,64 +2,64 @@
   "version": "0",
   "features": {
     "sentenceLength": {
-      "mean": 3.25561,
-      "std": 0.359986
+      "mean": 3.26413,
+      "std": 0.364579
     },
     "wordLength": {
-      "mean": 4.36986,
-      "std": 0.295291
+      "mean": 4.35234,
+      "std": 0.291392
     },
     "richness": {
-      "mean": 0.696452,
-      "std": 0.0489909
+      "mean": 0.696189,
+      "std": 0.0489446
     },
     "functionWords": {
-      "mean": 555.355,
-      "std": 34.8172
+      "mean": 558.695,
+      "std": 33.5031
     },
     "commas": {
-      "mean": 84.0194,
-      "std": 14.5822
+      "mean": 85.8445,
+      "std": 15.1402
     },
     "involvement": {
-      "mean": 45.2395,
-      "std": 29.1349
+      "mean": 46.6213,
+      "std": 29.3692
     },
     "thirdPerson": {
-      "mean": 42.3251,
-      "std": 18.839
+      "mean": 41.3985,
+      "std": 19.3192
     },
     "contractions": {
-      "mean": 3.96496,
-      "std": 7.63589
+      "mean": 4.27065,
+      "std": 8.71725
     },
     "rhythm": {
-      "mean": 0.975132,
-      "std": 0.192205
+      "mean": 0.949202,
+      "std": 0.185782
     },
     "nominalization": {
-      "mean": 18.2024,
-      "std": 10.7456
+      "mean": 17.5818,
+      "std": 10.7605
     },
     "pastTense": {
-      "mean": 50.6877,
-      "std": 25.1989
+      "mean": 50.5842,
+      "std": 25.0817
     },
     "archaism": {
-      "mean": 6.43532,
-      "std": 16.6803
+      "mean": 6.27471,
+      "std": 16.7007
     },
     "paratacticAnd": {
-      "mean": 2.11805,
-      "std": 5.78294
+      "mean": 2.17783,
+      "std": 5.77731
     },
     "markers": {
-      "mean": 23.6612,
-      "std": 5.87097
+      "mean": 23.7821,
+      "std": 6.10332
     },
     "involvementUnquoted": {
-      "mean": 36.9905,
-      "std": 30.7719
+      "mean": 38.0756,
+      "std": 30.8309
     }
   },
   "chunks": [
@@ -193,21 +193,21 @@
       "type": "books",
       "text": "pg74-tom-sawyer",
       "values": {
-        "sentenceLength": 2.58202,
-        "wordLength": 4.0158,
-        "richness": 0.711823,
-        "functionWords": 551.354,
-        "commas": 62.6411,
-        "involvement": 47.9684,
-        "thirdPerson": 72.2348,
-        "contractions": 25.9594,
-        "rhythm": 1.07141,
-        "nominalization": 9.02935,
-        "pastTense": 80.6998,
-        "archaism": 0.564334,
-        "paratacticAnd": 1.12867,
-        "markers": 22.5734,
-        "involvementUnquoted": 23.0352
+        "sentenceLength": 2.40153,
+        "wordLength": 3.92598,
+        "richness": 0.694092,
+        "functionWords": 568.841,
+        "commas": 63.147,
+        "involvement": 74.0166,
+        "thirdPerson": 66.7702,
+        "contractions": 40.3727,
+        "rhythm": 0.979615,
+        "nominalization": 7.24638,
+        "pastTense": 74.0166,
+        "archaism": 0.517598,
+        "paratacticAnd": 1.0352,
+        "markers": 20.1863,
+        "involvementUnquoted": 27.0463
       }
     },
     {
@@ -275,7 +275,7 @@
     },
     {
       "type": "books",
-      "text": "pg1342-pride-and-prejudice",
+      "text": "pg42671-pride-and-prejudice",
       "values": {
         "sentenceLength": 3.18053,
         "wordLength": 4.32905,
@@ -382,21 +382,21 @@
       "type": "books",
       "text": "pg34901-on-liberty",
       "values": {
-        "sentenceLength": 3.28882,
-        "wordLength": 4.69499,
-        "richness": 0.712731,
-        "functionWords": 533.361,
-        "commas": 65.8931,
-        "involvement": 13.2615,
-        "thirdPerson": 53.8748,
+        "sentenceLength": 3.62029,
+        "wordLength": 4.84219,
+        "richness": 0.689721,
+        "functionWords": 571.197,
+        "commas": 88.8438,
+        "involvement": 1.21704,
+        "thirdPerson": 27.1805,
         "contractions": 0,
         "rhythm": null,
-        "nominalization": 34.8114,
-        "pastTense": 51.3883,
+        "nominalization": 40.568,
+        "pastTense": 33.2657,
         "archaism": 0,
-        "paratacticAnd": 0.414422,
-        "markers": 26.523,
-        "involvementUnquoted": 8.59291
+        "paratacticAnd": 0.40568,
+        "markers": 35.6998,
+        "involvementUnquoted": 1.22299
       }
     },
     {
@@ -487,21 +487,21 @@
       "type": "books",
       "text": "pg23-douglass-narrative",
       "values": {
-        "sentenceLength": 3.66995,
-        "wordLength": 4.71295,
-        "richness": 0.721964,
-        "functionWords": 535.456,
-        "commas": 88.7473,
-        "involvement": 8.06794,
-        "thirdPerson": 49.6815,
-        "contractions": 0,
+        "sentenceLength": 3.08814,
+        "wordLength": 4.2226,
+        "richness": 0.70108,
+        "functionWords": 563.531,
+        "commas": 74.6848,
+        "involvement": 48.0116,
+        "thirdPerson": 70.3201,
+        "contractions": 0.484966,
         "rhythm": null,
-        "nominalization": 36.518,
-        "pastTense": 36.9427,
+        "nominalization": 13.579,
+        "pastTense": 56.2561,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 19.9575,
-        "involvementUnquoted": 8.14848
+        "markers": 24.7333,
+        "involvementUnquoted": 46.3867
       }
     },
     {
@@ -529,21 +529,21 @@
       "type": "books",
       "text": "pg2701-moby-dick",
       "values": {
-        "sentenceLength": 2.9067,
-        "wordLength": 4.43725,
-        "richness": 0.754885,
-        "functionWords": 480.263,
-        "commas": 76.9231,
-        "involvement": 23.2794,
-        "thirdPerson": 36.9433,
-        "contractions": 0.506073,
-        "rhythm": 1.16434,
-        "nominalization": 9.61538,
-        "pastTense": 29.3522,
-        "archaism": 8.60324,
-        "paratacticAnd": 1.51822,
-        "markers": 27.834,
-        "involvementUnquoted": 24.1692
+        "sentenceLength": 3.09548,
+        "wordLength": 4.2971,
+        "richness": 0.726582,
+        "functionWords": 545.007,
+        "commas": 74.2745,
+        "involvement": 54.1072,
+        "thirdPerson": 21.6429,
+        "contractions": 0.983768,
+        "rhythm": null,
+        "nominalization": 8.85391,
+        "pastTense": 24.5942,
+        "archaism": 0,
+        "paratacticAnd": 3.44319,
+        "markers": 26.5617,
+        "involvementUnquoted": 54.1072
       }
     },
     {
@@ -718,42 +718,42 @@
       "type": "historical",
       "text": "pg20203-franklin-autobiography",
       "values": {
-        "sentenceLength": 3.0795,
-        "wordLength": 4.83511,
-        "richness": 0.694508,
-        "functionWords": 506.735,
-        "commas": 63.1677,
-        "involvement": 9.28936,
-        "thirdPerson": 56.2007,
+        "sentenceLength": 3.41379,
+        "wordLength": 4.42745,
+        "richness": 0.711239,
+        "functionWords": 567.455,
+        "commas": 94.5758,
+        "involvement": 50.0695,
+        "thirdPerson": 43.579,
         "contractions": 0,
         "rhythm": null,
-        "nominalization": 26.9392,
-        "pastTense": 48.3047,
+        "nominalization": 21.7895,
+        "pastTense": 59.8053,
         "archaism": 0,
-        "paratacticAnd": 0,
-        "markers": 21.3655,
-        "involvementUnquoted": 10.101
+        "paratacticAnd": 0.927214,
+        "markers": 23.1803,
+        "involvementUnquoted": 51.1717
       }
     },
     {
       "type": "historical",
       "text": "pg20203-franklin-autobiography",
       "values": {
-        "sentenceLength": 3.67207,
-        "wordLength": 4.59771,
-        "richness": 0.726051,
-        "functionWords": 555.334,
-        "commas": 93.7188,
-        "involvement": 38.3848,
-        "thirdPerson": 37.8863,
-        "contractions": 17.4477,
+        "sentenceLength": 3.64943,
+        "wordLength": 4.62463,
+        "richness": 0.725224,
+        "functionWords": 563.788,
+        "commas": 98.1354,
+        "involvement": 45.1423,
+        "thirdPerson": 40.7262,
+        "contractions": 20.6084,
         "rhythm": null,
-        "nominalization": 21.9342,
-        "pastTense": 59.322,
-        "archaism": 1.49551,
-        "paratacticAnd": 0.997009,
-        "markers": 22.4327,
-        "involvementUnquoted": 34.4119
+        "nominalization": 20.1178,
+        "pastTense": 55.4465,
+        "archaism": 1.47203,
+        "paratacticAnd": 0.981354,
+        "markers": 19.6271,
+        "involvementUnquoted": 41.7515
       }
     },
     {
@@ -970,42 +970,42 @@
       "type": "historical",
       "text": "pg731-decline-and-fall-1",
       "values": {
-        "sentenceLength": 3.50162,
-        "wordLength": 4.73516,
-        "richness": 0.699757,
-        "functionWords": 543.599,
-        "commas": 85.3432,
-        "involvement": 44.0631,
-        "thirdPerson": 12.987,
+        "sentenceLength": 3.25711,
+        "wordLength": 4.77591,
+        "richness": 0.687172,
+        "functionWords": 513.327,
+        "commas": 99.7038,
+        "involvement": 9.37808,
+        "thirdPerson": 24.6792,
         "contractions": 0,
         "rhythm": null,
-        "nominalization": 30.1484,
-        "pastTense": 21.3358,
+        "nominalization": 36.0316,
+        "pastTense": 42.4482,
         "archaism": 0,
-        "paratacticAnd": 0,
-        "markers": 18.0891,
-        "involvementUnquoted": 44.2066
+        "paratacticAnd": 0.493583,
+        "markers": 32.0829,
+        "involvementUnquoted": 9.62025
       }
     },
     {
       "type": "historical",
       "text": "pg731-decline-and-fall-1",
       "values": {
-        "sentenceLength": 2.99202,
-        "wordLength": 4.85548,
-        "richness": 0.7066,
-        "functionWords": 486.989,
-        "commas": 101.766,
-        "involvement": 5.11152,
-        "thirdPerson": 34.3866,
+        "sentenceLength": 3.00924,
+        "wordLength": 4.87278,
+        "richness": 0.711438,
+        "functionWords": 456.512,
+        "commas": 122.891,
+        "involvement": 7.35612,
+        "thirdPerson": 14.2795,
         "contractions": 0,
-        "rhythm": 1.10176,
-        "nominalization": 26.0223,
-        "pastTense": 52.974,
+        "rhythm": 1.01973,
+        "nominalization": 12.9814,
+        "pastTense": 38.0788,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 26.0223,
-        "involvementUnquoted": 2.01106
+        "markers": 28.5591,
+        "involvementUnquoted": 7.54885
       }
     },
     {
@@ -1054,21 +1054,21 @@
       "type": "historical",
       "text": "pg3420-vindication",
       "values": {
-        "sentenceLength": 3.03242,
-        "wordLength": 4.85794,
-        "richness": 0.684776,
-        "functionWords": 484.526,
-        "commas": 75.0888,
-        "involvement": 36.5297,
-        "thirdPerson": 32.4708,
-        "contractions": 2.02943,
+        "sentenceLength": 3.65041,
+        "wordLength": 4.80735,
+        "richness": 0.752334,
+        "functionWords": 508.333,
+        "commas": 95.5882,
+        "involvement": 11.2745,
+        "thirdPerson": 27.451,
+        "contractions": 0,
         "rhythm": null,
-        "nominalization": 33.4855,
-        "pastTense": 39.5738,
+        "nominalization": 33.8235,
+        "pastTense": 30.3922,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 34.5003,
-        "involvementUnquoted": 36.8852
+        "markers": 15.1961,
+        "involvementUnquoted": 11.3022
       }
     },
     {

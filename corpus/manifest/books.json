@@ -76,7 +76,8 @@
       "chunks": 1,
       "url": "https://gutenberg.pglaf.org/7/74/74-0.txt",
       "sha256": "fe74f3e43a7c0a0d0189b40ce966ce73795559b63076ccc0ea2e8ba2b9a9b213",
-      "words": 74403
+      "words": 74403,
+      "anchors": ["The old lady pulled her spectacles down"]
     },
     {
       "id": "pg245-life-on-the-mississippi",
@@ -112,7 +113,7 @@
       "words": 119117
     },
     {
-      "id": "pg1342-pride-and-prejudice",
+      "id": "pg42671-pride-and-prejudice",
       "title": "Pride and Prejudice",
       "author": "Jane Austen",
       "year": 1813,
@@ -175,7 +176,8 @@
       "chunks": 1,
       "url": "https://gutenberg.pglaf.org/3/4/9/0/34901/34901-0.txt",
       "sha256": "3f259d1a78b743e0e5d66fed83e45acf083e492faf4c1560382975f908a9ee7c",
-      "words": 52256
+      "words": 52256,
+      "anchors": ["The subject of this Essay is not the so-called Liberty of the Will"]
     },
     {
       "id": "pg145-middlemarch",
@@ -230,7 +232,8 @@
       "chunks": 1,
       "url": "https://gutenberg.pglaf.org/2/23/23-0.txt",
       "sha256": "5f3bc50f6079b92de0f1f25d3dfd389e523fdc9465ef643c20bd941c4f30c803",
-      "words": 41332
+      "words": 41332,
+      "anchors": ["I was born in Tuckahoe, near Hillsborough"]
     },
     {
       "id": "pg33-scarlet-letter",
@@ -252,7 +255,8 @@
       "chunks": 1,
       "url": "https://gutenberg.pglaf.org/2/7/0/2701/2701-0.txt",
       "sha256": "f12eb530502755ef2b8f535e2ecef3e95802eab584e60ac7992ccf856256fdbe",
-      "words": 219044
+      "words": 219044,
+      "anchors": ["Call me Ishmael. Some years ago"]
     },
     {
       "id": "pg205-walden",

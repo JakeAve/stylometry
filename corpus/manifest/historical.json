@@ -32,7 +32,11 @@
       "chunks": 2,
       "url": "https://gutenberg.pglaf.org/2/0/2/0/20203/20203.txt",
       "sha256": "ac9b3afa26589ef33195c1ac82225c9d586352201ef20cfa9dd443b15a572636",
-      "words": 78579
+      "words": 78579,
+      "anchors": [
+        "Dear son: I have ever had pleasure in obtaining any little anecdotes",
+        "And it being found inconvenient to assemble in the open air"
+      ]
     },
     {
       "id": "pg829-gullivers-travels",
@@ -98,7 +102,11 @@
       "chunks": 2,
       "url": "https://gutenberg.pglaf.org/7/3/731/731-0.txt",
       "sha256": "9d89254f9917b9c7d75e2eaff2571306e4295a227faf94278fad5d398886e93f",
-      "words": 265109
+      "words": 265109,
+      "anchors": [
+        "The number of subjects who acknowledged the laws of Rome",
+        "The government and religion of Persia have deserved some notice"
+      ]
     },
     {
       "id": "pg1564-life-of-johnson",
@@ -120,7 +128,11 @@
       "chunks": 2,
       "url": "https://gutenberg.pglaf.org/3/4/2/3420/3420.txt",
       "sha256": "6af3a7ac244acae04aca16e8ee2972294d30769b91ddb26c8cf70a119663d177",
-      "words": 89026
+      "words": 89026,
+      "anchors": [
+        "In the present state of society, it appears necessary to go back",
+        "I shall be told, perhaps, that the public have been pleased"
+      ]
     },
     {
       "id": "kjv",
