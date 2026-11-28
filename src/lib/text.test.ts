@@ -24,6 +24,17 @@ describe("clean", () => {
     expect(text).toBe("In the beginning God created the heaven and the earth.");
     expect(quoted).toEqual([]);
   });
+  it("joins KJV verses and keeps clock times", () => {
+    const t = clean("1:1 And he said unto them,\n\n1:2 Go ye into the city and wait.").text;
+    expect(t).toBe("And he said unto them, Go ye into the city and wait.");
+    expect(sentences(t)).toHaveLength(1);
+    expect(clean("The train left at 3:30 sharp.").text).toBe("The train left at 3:30 sharp.");
+  });
+  it("spares paragraphs ending in a colon", () => {
+    expect(clean("He wrote as follows:\n\nDear sir, I am well.").text).toBe(
+      "He wrote as follows:\n\nDear sir, I am well.",
+    );
+  });
   it("removes URLs", () => {
     expect(clean("See https://example.com/a?b=1 now.").text).toBe("See now.");
   });
@@ -81,6 +92,10 @@ describe("quoted spans", () => {
 });
 
 describe("sentences", () => {
+  it("splits after no. and a URL's trailing period", () => {
+    expect(sentences("He said no. Then he left.")).toHaveLength(2);
+    expect(sentences(clean("See https://x.org. Then go.").text)).toHaveLength(2);
+  });
   it("splits on terminal punctuation before a capital", () => {
     expect(sentences("It rained. We left! Why?")).toEqual(["It rained.", "We left!", "Why?"]);
   });

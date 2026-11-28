@@ -6,14 +6,15 @@ export type Cleaned = { text: string; quoted: Span[] };
 const TOKEN = /[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu;
 
 function isHeading(p: string): boolean {
-  return !p.includes("\n") && p.split(/\s+/).length <= 8 && !/[.?!"”]$/.test(p);
+  return !p.includes("\n") && p.split(/\s+/).length <= 8 && !/[.?!"”:,;—]$/.test(p);
 }
 
 export function clean(raw: string): Cleaned {
   const paras = raw
     .replace(/\r\n?/g, "\n")
-    .replace(/(?:https?:\/\/|www\.)\S+/g, "")
-    .replace(/\b\d+:\d+\b/g, "")
+    .replace(/(?:https?:\/\/|www\.)\S*[^\s.,;:!?)"'”]/g, "")
+    .replace(/\n\s*\n\d+:\d+\s+/g, " ")
+    .replace(/^\d+:\d+\s*/gm, "")
     .replace(/--|[–—]/g, "—")
     .replace(/[ \t]+/g, " ")
     .split("\n")
