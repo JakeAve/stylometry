@@ -50,4 +50,15 @@ describe("measure", () => {
     const m = measure('He walked home. "I will go with you now," he said. It rained.').values;
     expect(m.involvement!).toBeGreaterThan(m.involvementUnquoted!);
   });
+
+  it("counts past tense and nominalization", () => {
+    const hits = (text: string, id: "pastTense" | "nominalization") => {
+      const m = measure(text);
+      return Math.round((m.values[id]! * m.words) / 1000);
+    };
+    expect(hits("He went and walked home", "pastTense")).toBe(2);
+    expect(hits("He has walked", "pastTense")).toBe(0);
+    expect(hits("the walked path", "pastTense")).toBe(0);
+    expect(hits("the nation's moment of happiness", "nominalization")).toBe(1);
+  });
 });

@@ -1,4 +1,6 @@
 import { FUNCTION_WORDS } from "./lists/functionWords";
+import { NOMINALIZATION_STOP } from "./lists/nominalizationStop";
+import { ED_STOP, IRREGULAR_PRETERITES } from "./lists/preterites";
 import { FIRST_SECOND_PERSON, THIRD_PERSON } from "./lists/pronouns";
 import { clean, isWord, rawTokens, sentences, withoutQuoted } from "./text";
 
@@ -73,6 +75,29 @@ function isContraction(token: string): boolean {
   return t.endsWith("'s") && S_HOSTS.has(base(t));
 }
 
+const AUX = new Set("have has had having be am is are was were been being".split(" "));
+const DETERMINERS = new Set(
+  "the a an this that these those my your his her its our their".split(" "),
+);
+
+function isNominalization(token: string): boolean {
+  const t = token.toLowerCase().replace(/'s$/, "");
+  return /(?:tions?|ments?|ness(?:es)?|it(?:y|ies))$/.test(t) && !NOMINALIZATION_STOP.has(t);
+}
+
+// Irregular preterites, plus -ed words not right after have/be or a determiner (participles, adjectives).
+function countPastTense(words: string[]): number {
+  const lower = words.map((w) => w.toLowerCase());
+  const blocks = lower.map(
+    (t) => AUX.has(base(t)) || /'(?:m|re|ve)$/.test(t) || DETERMINERS.has(t),
+  );
+  return lower.filter((t, i) => {
+    if (IRREGULAR_PRETERITES.has(t)) return true;
+    if (t.length < 4 || !t.endsWith("ed") || ED_STOP.has(t)) return false;
+    return !(blocks[i - 1] || blocks[i - 2]);
+  }).length;
+}
+
 // Hits per 1,000 words, or null for no words. Skips the country "US", not the pronoun "us".
 function involvementRate(text: string): number | null {
   const words = rawTokens(text).filter(isWord);
@@ -117,6 +142,8 @@ export function measure(raw: string): Measured {
   values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
   values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
   values.contractions = per1000(words.filter(isContraction).length);
+  values.nominalization = per1000(words.filter(isNominalization).length);
+  values.pastTense = per1000(countPastTense(words));
   values.commas = per1000(cleaned.text.split(",").length - 1);
   if (sents.length >= 100) {
     const logs = lengths.map(Math.log);
