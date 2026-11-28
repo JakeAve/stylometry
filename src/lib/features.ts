@@ -1,4 +1,6 @@
-import { clean, isWord, rawTokens, sentences } from "./text";
+import { FUNCTION_WORDS } from "./lists/functionWords";
+import { FIRST_SECOND_PERSON, THIRD_PERSON } from "./lists/pronouns";
+import { clean, isWord, rawTokens, sentences, withoutQuoted } from "./text";
 
 export const FEATURE_IDS = [
   "sentenceLength",
@@ -55,6 +57,30 @@ export const FEATURE_LABELS: Record<FeatureId, string> = {
 
 const WINDOW = 100;
 
+const IRREGULAR: Record<string, string> = { "can't": "can", "won't": "will", "shan't": "shall" };
+
+// Drops a contraction suffix: can't -> can, I'm -> i.
+function base(token: string): string {
+  const t = token.toLowerCase();
+  return IRREGULAR[t] ?? t.replace(/n't$|'(?:ll|re|ve|m|d|s)$/, "");
+}
+
+const S_HOSTS = new Set(["it", "that", "he", "she", "there", "here", "what", "who", "let"]);
+
+function isContraction(token: string): boolean {
+  const t = token.toLowerCase();
+  if (/n't$|'(?:ll|re|ve|m|d)$/.test(t)) return true;
+  return t.endsWith("'s") && S_HOSTS.has(base(t));
+}
+
+// Hits per 1,000 words, or null for no words. Skips the country "US", not the pronoun "us".
+function involvementRate(text: string): number | null {
+  const words = rawTokens(text).filter(isWord);
+  if (!words.length) return null;
+  const hits = words.filter((w) => w !== "US" && FIRST_SECOND_PERSON.has(base(w))).length;
+  return (hits / words.length) * 1000;
+}
+
 // Moving-average type-token ratio, one running count map so it is O(n).
 function mattr(words: string[]): number {
   const counts = new Map<string, number>();
@@ -86,6 +112,11 @@ export function measure(raw: string): Measured {
   if (sents.length >= 5) values.sentenceLength = Math.log(n / sents.length);
   values.wordLength = words.join("").match(/\p{L}/gu)!.length / n;
   if (n >= WINDOW) values.richness = mattr(words.map((w) => w.toLowerCase()));
+  values.functionWords = per1000(words.filter((w) => FUNCTION_WORDS.has(base(w))).length);
+  values.involvement = involvementRate(cleaned.text);
+  values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
+  values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
+  values.contractions = per1000(words.filter(isContraction).length);
   values.commas = per1000(cleaned.text.split(",").length - 1);
   if (sents.length >= 100) {
     const logs = lengths.map(Math.log);

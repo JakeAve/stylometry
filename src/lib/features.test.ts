@@ -34,4 +34,20 @@ describe("measure", () => {
     expect(r).toBeGreaterThan(0.34);
     expect(r).toBeLessThan(0.36);
   });
+
+  it("counts involvement and contractions", () => {
+    const m = measure("I'm sure you're right, John's dog isn't");
+    expect((m.values.involvement! * m.words) / 1000).toBeCloseTo(2);
+    expect((m.values.contractions! * m.words) / 1000).toBeCloseTo(3);
+  });
+
+  it("skips the country US but not the pronoun", () => {
+    expect(measure("the US said").values.involvement).toBe(0);
+    expect(measure("it gave us this").values.involvement).toBeGreaterThan(0);
+  });
+
+  it("measures involvement lower outside quotes", () => {
+    const m = measure('He walked home. "I will go with you now," he said. It rained.').values;
+    expect(m.involvement!).toBeGreaterThan(m.involvementUnquoted!);
+  });
 });
