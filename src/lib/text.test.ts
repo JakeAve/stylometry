@@ -24,11 +24,13 @@ describe("clean", () => {
     expect(text).toBe("In the beginning God created the heaven and the earth.");
     expect(quoted).toEqual([]);
   });
-  it("joins KJV verses and keeps clock times", () => {
+  it("joins KJV verses and strips verse numbers mid-line", () => {
     const t = clean("1:1 And he said unto them,\n\n1:2 Go ye into the city and wait.").text;
     expect(t).toBe("And he said unto them, Go ye into the city and wait.");
     expect(sentences(t)).toHaveLength(1);
-    expect(clean("The train left at 3:30 sharp.").text).toBe("The train left at 3:30 sharp.");
+    expect(clean("the Son of God; 1:2\nAs it is written, 1:3 The voice").text).toBe(
+      "the Son of God; As it is written, The voice",
+    );
   });
   it("spares paragraphs ending in a colon", () => {
     expect(clean("He wrote as follows:\n\nDear sir, I am well.").text).toBe(

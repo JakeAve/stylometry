@@ -14,7 +14,7 @@ export function clean(raw: string): Cleaned {
     .replace(/\r\n?/g, "\n")
     .replace(/(?:https?:\/\/|www\.)\S*[^\s.,;:!?)"'”]/g, "")
     .replace(/\n\s*\n\d+:\d+\s+/g, " ")
-    .replace(/^\d+:\d+\s*/gm, "")
+    .replace(/\b\d+:\d+\s*/g, "")
     .replace(/--|[–—]/g, "—")
     .replace(/[ \t]+/g, " ")
     .split("\n")
