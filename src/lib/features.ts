@@ -61,7 +61,12 @@ export const FEATURE_LABELS: Record<FeatureId, string> = {
 
 const WINDOW = 100;
 
-const IRREGULAR: Record<string, string> = { "can't": "can", "won't": "will", "shan't": "shall" };
+const IRREGULAR: Record<string, string> = {
+  "can't": "can",
+  "won't": "will",
+  "shan't": "shall",
+  "ain't": "am",
+};
 
 // Drops a contraction suffix: can't -> can, I'm -> i.
 function base(token: string): string {
@@ -87,16 +92,14 @@ function isNominalization(token: string): boolean {
   return /(?:tions?|ments?|ness(?:es)?|it(?:y|ies))$/.test(t) && !NOMINALIZATION_STOP.has(t);
 }
 
-// Irregular preterites, plus -ed words not right after have/be or a determiner (participles, adjectives).
+// Irregular preterites, plus -ed words not within two tokens of have/be or directly after a determiner (participles, adjectives).
 function countPastTense(words: string[]): number {
   const lower = words.map((w) => w.toLowerCase());
-  const blocks = lower.map(
-    (t) => AUX.has(base(t)) || /'(?:m|re|ve)$/.test(t) || DETERMINERS.has(t),
-  );
+  const blocks = lower.map((t) => AUX.has(base(t)) || /'(?:m|re|ve)$/.test(t));
   return lower.filter((t, i) => {
     if (IRREGULAR_PRETERITES.has(t)) return true;
     if (t.length < 4 || !t.endsWith("ed") || ED_STOP.has(t)) return false;
-    return !(blocks[i - 1] || blocks[i - 2]);
+    return !(blocks[i - 1] || blocks[i - 2] || DETERMINERS.has(lower[i - 1]));
   }).length;
 }
 
@@ -142,12 +145,13 @@ export function measure(raw: string): Measured {
   const words = rawTokens(cleaned.text).filter(isWord);
   const n = words.length;
   const values = Object.fromEntries(FEATURE_IDS.map((id) => [id, null])) as Features;
-  if (n === 0) return { words: 0, sentences: sents.length, values };
+  const lengths = sents.map((s) => rawTokens(s).filter(isWord).length).filter((l) => l > 0);
+  const ns = lengths.length;
+  if (n === 0) return { words: 0, sentences: ns, values };
 
   const per1000 = (count: number) => (count / n) * 1000;
-  const lengths = sents.map((s) => rawTokens(s).filter(isWord).length).filter((l) => l > 0);
 
-  if (sents.length >= 5) values.sentenceLength = Math.log(n / sents.length);
+  if (ns >= 5) values.sentenceLength = Math.log(n / ns);
   values.wordLength = words.join("").match(/\p{L}/gu)!.length / n;
   if (n >= WINDOW) values.richness = mattr(words.map((w) => w.toLowerCase()));
   values.functionWords = per1000(words.filter((w) => FUNCTION_WORDS.has(base(w))).length);
@@ -160,11 +164,11 @@ export function measure(raw: string): Measured {
   values.pastTense = per1000(countPastTense(words));
   values.archaism = per1000(countArchaism(words));
   values.paratacticAnd = per1000(sents.filter((s) => /^["']?and\b/i.test(s)).length);
-  values.commas = per1000(cleaned.text.split(",").length - 1);
-  if (sents.length >= 100) {
+  values.commas = per1000(cleaned.text.match(/(?<!\d),|,(?!\d)/g)?.length ?? 0);
+  if (ns >= 100) {
     const logs = lengths.map(Math.log);
     const mean = logs.reduce((a, b) => a + b, 0) / logs.length;
     values.rhythm = Math.sqrt(logs.reduce((a, b) => a + (b - mean) ** 2, 0) / (logs.length - 1));
   }
-  return { words: n, sentences: sents.length, values };
+  return { words: n, sentences: ns, values };
 }

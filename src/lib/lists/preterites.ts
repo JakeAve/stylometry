@@ -9,5 +9,5 @@ overcame undertook withdrew blew bit slew strove arose`.split(/\s+/),
 // Words ending in -ed (4+ letters) that are never past tense.
 export const ED_STOP = new Set(
   `indeed hundred need seed feed speed bleed breed creed deed greed weed shed sled wed naked sacred wicked
-kindred hatred crooked beloved ragged rugged`.split(/\s+/),
+kindred hatred crooked beloved ragged rugged succeed exceed proceed embed fred ted`.split(/\s+/),
 );

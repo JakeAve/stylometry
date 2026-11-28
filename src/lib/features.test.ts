@@ -61,7 +61,14 @@ describe("measure", () => {
     expect(hits("He went and walked home", "pastTense")).toBe(2);
     expect(hits("He has walked", "pastTense")).toBe(0);
     expect(hits("the walked path", "pastTense")).toBe(0);
+    expect(hits("The man walked home and his wife smiled.", "pastTense")).toBe(2);
+    expect(hits("We hope to succeed and exceed targets.", "pastTense")).toBe(0);
     expect(hits("the nation's moment of happiness", "nominalization")).toBe(1);
+  });
+
+  it("skips commas between digits", () => {
+    const m = measure("The budget rose to 1,250,000 dollars, they said.");
+    expect((m.values.commas! * m.words) / 1000).toBeCloseTo(1);
   });
 
   it("measures LLM-marker vocabulary", () => {
