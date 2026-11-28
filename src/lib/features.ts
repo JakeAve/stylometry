@@ -90,25 +90,36 @@ function isNominalization(token: string): boolean {
 }
 
 // Irregular preterites, plus -ed words not within two tokens of have/be or directly after a determiner (participles, adjectives).
-function countPastTense(words: string[]): number {
+function pastTenseHits(words: string[]): string[] {
   const lower = words.map((w) => w.toLowerCase());
   const blocks = lower.map((t) => AUX.has(base(t)) || /'(?:m|re|ve)$/.test(t));
   return lower.filter((t, i) => {
     if (IRREGULAR_PRETERITES.has(t)) return true;
     if (t.length < 4 || !t.endsWith("ed") || ED_STOP.has(t)) return false;
     return !(blocks[i - 1] || blocks[i - 2] || DETERMINERS.has(lower[i - 1]));
-  }).length;
+  });
 }
 
 // List words, -eth verbs, and art/-est only beside thou ("thou art" is 2 hits: thou and art).
-function countArchaism(words: string[]): number {
+function archaismHits(words: string[]): string[] {
   const lower = words.map((w) => w.toLowerCase());
   return lower.filter((t, i) => {
     if (t === "ye") return lower[i + 1] !== "olde" && lower[i + 1] !== "old";
     if (ARCHAIC_WORDS.has(t)) return true;
     if (t === "art" || t.endsWith("est")) return lower[i - 1] === "thou" || lower[i + 1] === "thou";
     return t.endsWith("eth") && !t.endsWith("ieth") && !ETH_STOP.has(t);
-  }).length;
+  });
+}
+
+const HITS = {
+  nominalization: (words: string[]) => words.filter(isNominalization).map((w) => w.toLowerCase()),
+  pastTense: pastTenseHits,
+  archaism: archaismHits,
+};
+
+// The lowercased tokens counted as hits for a feature, for inspecting what a counter catches.
+export function matchedTokens(raw: string, id: keyof typeof HITS): string[] {
+  return HITS[id](rawTokens(clean(raw).text).filter(isWord));
 }
 
 // Hits per 1,000 words, or null for no words. Skips the country "US", not the pronoun "us".
@@ -156,9 +167,9 @@ export function measure(raw: string): Measured {
   values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
   values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
   values.contractions = per1000(words.filter(isContraction).length);
-  values.nominalization = per1000(words.filter(isNominalization).length);
-  values.pastTense = per1000(countPastTense(words));
-  values.archaism = per1000(countArchaism(words));
+  values.nominalization = per1000(HITS.nominalization(words).length);
+  values.pastTense = per1000(pastTenseHits(words).length);
+  values.archaism = per1000(archaismHits(words).length);
   values.paratacticAnd = per1000(sents.filter((s) => /^["']?and\b/i.test(s)).length);
   values.commas = per1000(cleaned.text.match(/(?<!\d),|,(?!\d)/g)?.length ?? 0);
   if (ns >= 40) {

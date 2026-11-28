@@ -11,7 +11,8 @@
     "prepare": "vp config",
     "fix": "vp check --fix",
     "test": "vp test",
-    "corpus:fetch": "vpx ./scripts/fetch-corpus.ts"
+    "corpus:fetch": "vpx ./scripts/fetch-corpus.ts",
+    "corpus:build": "vpx ./scripts/build-reference.ts"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",

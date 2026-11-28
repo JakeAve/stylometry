@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { FEATURE_IDS, measure } from "./features";
+import { FEATURE_IDS, matchedTokens, measure } from "./features";
 import mark1 from "./fixtures/kjv-mark-1.txt?raw";
 
 const name = (i: number) => String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
@@ -85,5 +85,11 @@ describe("measure", () => {
       expect(measure(text).values.archaism).toBe(0);
     }
     expect(measure("Thou art here").values.archaism).toBeCloseTo((2 * 1000) / 3);
+  });
+});
+
+describe("matchedTokens", () => {
+  it("lists the archaism hits measure counts", () => {
+    expect(matchedTokens("Thou art he that cometh", "archaism")).toEqual(["thou", "art", "cometh"]);
   });
 });
