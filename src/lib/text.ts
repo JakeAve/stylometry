@@ -1,3 +1,5 @@
+import { ABBREVIATIONS } from "./lists/abbreviations";
+
 export type Span = { start: number; end: number };
 export type Cleaned = { text: string; quoted: Span[] };
 
@@ -36,4 +38,24 @@ export function tokenize(text: string): string[] {
 
 export function isWord(token: string): boolean {
   return /\p{L}/u.test(token);
+}
+
+const BOUNDARY = /([.!?]+)["')\]]?\s+(?=["'(\p{Lu}\p{N}])/gu;
+
+export function sentences(text: string): string[] {
+  const out: string[] = [];
+  for (const para of text.split(/\n{2,}/)) {
+    let start = 0;
+    for (const m of para.matchAll(BOUNDARY)) {
+      if (m[1] === ".") {
+        const word = para.slice(start, m.index).match(/(\S+)$/)?.[1] ?? "";
+        const bare = word.replace(/^\W+/u, "");
+        if (ABBREVIATIONS.has(bare.toLowerCase()) || /^\p{Lu}$/u.test(bare)) continue;
+      }
+      out.push(para.slice(start, m.index! + m[0].length));
+      start = m.index! + m[0].length;
+    }
+    out.push(para.slice(start));
+  }
+  return out.map((s) => s.trim()).filter(Boolean);
 }

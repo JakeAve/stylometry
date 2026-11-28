@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { clean, isWord, rawTokens, tokenize } from "./text";
+import { clean, isWord, rawTokens, sentences, tokenize } from "./text";
 
 describe("tokenize", () => {
   it("keeps apostrophes inside words", () => {
@@ -41,5 +41,28 @@ describe("clean", () => {
     expect(clean("“Don’t”--he said – ok.\r\n\r\nNext — one.").text).toBe(
       '"Don\'t"—he said — ok.\n\nNext — one.',
     );
+  });
+});
+
+describe("sentences", () => {
+  it("splits on terminal punctuation before a capital", () => {
+    expect(sentences("It rained. We left! Why?")).toEqual(["It rained.", "We left!", "Why?"]);
+  });
+  it("does not split after titles or initials", () => {
+    expect(sentences("Mr. Smith came.")).toEqual(["Mr. Smith came."]);
+    expect(sentences("J. R. Tolkien wrote it.")).toEqual(["J. R. Tolkien wrote it."]);
+  });
+  it("does not split inside numbers", () => {
+    expect(sentences("Pi is 3.14 roughly.")).toEqual(["Pi is 3.14 roughly."]);
+  });
+  it("keeps a quote with its tag, splits after it before a capital", () => {
+    expect(sentences('"Stop!" he said.')).toEqual(['"Stop!" he said.']);
+    expect(sentences('"Stop!" He left.')).toEqual(['"Stop!"', "He left."]);
+  });
+  it("splits after an ellipsis before a capital", () => {
+    expect(sentences("He paused... Then he spoke.")).toEqual(["He paused...", "Then he spoke."]);
+  });
+  it("treats a blank line as a hard break", () => {
+    expect(sentences("first para\n\nsecond para")).toEqual(["first para", "second para"]);
   });
 });
