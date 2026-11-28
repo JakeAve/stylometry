@@ -50,7 +50,7 @@ export function sentences(text: string): string[] {
       if (m[1] === ".") {
         const word = para.slice(start, m.index).match(/(\S+)$/)?.[1] ?? "";
         const bare = word.replace(/^\W+/u, "");
-        if (ABBREVIATIONS.has(bare.toLowerCase()) || /^\p{Lu}$/u.test(bare)) continue;
+        if (ABBREVIATIONS.has(bare.toLowerCase()) || /^(?!I$)\p{Lu}$/u.test(bare)) continue;
       }
       out.push(para.slice(start, m.index! + m[0].length));
       start = m.index! + m[0].length;

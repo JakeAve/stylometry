@@ -52,6 +52,9 @@ describe("sentences", () => {
     expect(sentences("Mr. Smith came.")).toEqual(["Mr. Smith came."]);
     expect(sentences("J. R. Tolkien wrote it.")).toEqual(["J. R. Tolkien wrote it."]);
   });
+  it("splits after a sentence-final I", () => {
+    expect(sentences("So did I. He left.")).toEqual(["So did I.", "He left."]);
+  });
   it("does not split inside numbers", () => {
     expect(sentences("Pi is 3.14 roughly.")).toEqual(["Pi is 3.14 roughly."]);
   });
