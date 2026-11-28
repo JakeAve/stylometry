@@ -1,0 +1,248 @@
+{
+  "type": "books",
+  "texts": [
+    {
+      "id": "pg730-oliver-twist",
+      "title": "Oliver Twist",
+      "author": "Charles Dickens",
+      "year": 1838,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/7/3/730/730-0.txt"
+    },
+    {
+      "id": "pg766-david-copperfield",
+      "title": "David Copperfield",
+      "author": "Charles Dickens",
+      "year": 1850,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/7/6/766/766-0.txt"
+    },
+    {
+      "id": "pg1023-bleak-house",
+      "title": "Bleak House",
+      "author": "Charles Dickens",
+      "year": 1853,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/0/2/1023/1023-0.txt"
+    },
+    {
+      "id": "pg98-tale-of-two-cities",
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "year": 1859,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/9/98/98-0.txt"
+    },
+    {
+      "id": "pg1400-great-expectations",
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "year": 1861,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/4/0/1400/1400-0.txt"
+    },
+    {
+      "id": "pg3176-innocents-abroad",
+      "title": "The Innocents Abroad",
+      "author": "Mark Twain",
+      "year": 1869,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/3/1/7/3176/3176-0.txt"
+    },
+    {
+      "id": "pg74-tom-sawyer",
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Mark Twain",
+      "year": 1876,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/7/74/74-0.txt"
+    },
+    {
+      "id": "pg245-life-on-the-mississippi",
+      "title": "Life on the Mississippi",
+      "author": "Mark Twain",
+      "year": 1883,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/2/4/245/245-0.txt"
+    },
+    {
+      "id": "pg76-huckleberry-finn",
+      "title": "Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "year": 1884,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/7/76/76-0.txt"
+    },
+    {
+      "id": "pg86-connecticut-yankee",
+      "title": "A Connecticut Yankee in King Arthur's Court",
+      "author": "Mark Twain",
+      "year": 1889,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/8/86/86-0.txt"
+    },
+    {
+      "id": "pg1342-pride-and-prejudice",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "year": 1813,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/3/4/1342/1342-0.txt"
+    },
+    {
+      "id": "pg158-emma",
+      "title": "Emma",
+      "author": "Jane Austen",
+      "year": 1815,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/5/158/158-0.txt"
+    },
+    {
+      "id": "pg41445-frankenstein-1818",
+      "title": "Frankenstein; or, The Modern Prometheus (1818 text)",
+      "author": "Mary Wollstonecraft Shelley",
+      "year": 1818,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/4/1/4/4/41445/41445-0.txt"
+    },
+    {
+      "id": "pg1260-jane-eyre",
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "year": 1847,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/2/6/1260/1260-0.txt"
+    },
+    {
+      "id": "pg1228-origin-of-species",
+      "title": "On the Origin of Species",
+      "author": "Charles Darwin",
+      "year": 1859,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/2/2/1228/1228-0.txt"
+    },
+    {
+      "id": "pg34901-on-liberty",
+      "title": "On Liberty",
+      "author": "John Stuart Mill",
+      "year": 1859,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/3/4/9/0/34901/34901-0.txt"
+    },
+    {
+      "id": "pg145-middlemarch",
+      "title": "Middlemarch",
+      "author": "George Eliot",
+      "year": 1872,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/4/145/145-0.txt"
+    },
+    {
+      "id": "pg110-tess",
+      "title": "Tess of the d'Urbervilles",
+      "author": "Thomas Hardy",
+      "year": 1891,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/1/110/110-0.txt"
+    },
+    {
+      "id": "pg1661-sherlock-holmes",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1892,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/1/6/6/1661/1661-0.txt"
+    },
+    {
+      "id": "pg2944-emerson-essays-first",
+      "title": "Essays, First Series",
+      "author": "Ralph Waldo Emerson",
+      "year": 1841,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/2/9/4/2944/2944-0.txt"
+    },
+    {
+      "id": "pg23-douglass-narrative",
+      "title": "Narrative of the Life of Frederick Douglass",
+      "author": "Frederick Douglass",
+      "year": 1845,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/2/23/23-0.txt"
+    },
+    {
+      "id": "pg33-scarlet-letter",
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "year": 1850,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/3/33/33-0.txt"
+    },
+    {
+      "id": "pg2701-moby-dick",
+      "title": "Moby-Dick; or, The Whale",
+      "author": "Herman Melville",
+      "year": 1851,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/2/7/0/2701/2701-0.txt"
+    },
+    {
+      "id": "pg205-walden",
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "year": 1854,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/2/0/205/205-0.txt"
+    },
+    {
+      "id": "pg514-little-women",
+      "title": "Little Women",
+      "author": "Louisa May Alcott",
+      "year": 1868,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/5/1/514/514-0.txt"
+    },
+    {
+      "id": "pg541-age-of-innocence",
+      "title": "The Age of Innocence",
+      "author": "Edith Wharton",
+      "year": 1920,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/5/4/541/541-0.txt"
+    },
+    {
+      "id": "pg64317-great-gatsby",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "year": 1925,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 1,
+      "url": "https://gutenberg.pglaf.org/6/4/3/1/64317/64317-0.txt"
+    }
+  ]
+}
