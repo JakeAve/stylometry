@@ -3,12 +3,12 @@
     {
       "id": "claude-opus-5-5 (Claude Code subagent)",
       "family": "anthropic",
-      "chunks": 14
+      "chunks": 13
     },
     {
       "id": "gpt-5.6-luna (ChatGPT free, web)",
       "family": "openai",
-      "chunks": 13
+      "chunks": 14
     }
   ],
   "prompts": [
@@ -91,6 +91,22 @@
     {
       "id": "family-story",
       "text": "Write a short story of about 1,500 words that is set in the world of family. Use plain language."
+    },
+    {
+      "id": "sport-essay",
+      "text": "Write an essay of about 1,500 words on a topic in sport. Use plain language."
+    },
+    {
+      "id": "sport-story",
+      "text": "Write a short story of about 1,500 words that is set in the world of sport. Use plain language."
+    },
+    {
+      "id": "home-essay",
+      "text": "Write an essay of about 1,500 words on a topic in home. Use plain language."
+    },
+    {
+      "id": "home-story",
+      "text": "Write a short story of about 1,500 words that is set in the world of home. Use plain language."
     }
   ]
 }

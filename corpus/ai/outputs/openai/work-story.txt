@@ -1,0 +1,451 @@
+The Last Meeting
+
+At 8:47 on Monday morning, Daniel learned that his job was in danger.
+
+He learned this from an email with the subject line A Quick Organizational Update. The email was sent to everyone in the company, which meant that it was not quick, and it was not really an update. It was a warning.
+
+The company was changing its structure. Several teams would be combined. Some projects would be paused. Everyone was encouraged to remain focused on delivering value to customers.
+
+Daniel read the email twice, then closed it.
+
+He worked in operations at a company that made software for hospitals. His job was to help different departments use the software properly. He spent most of his days in meetings, looking at spreadsheets, answering questions, and trying to solve problems that had been around longer than he had.
+
+He was good at his job. At least, he thought he was.
+
+His manager, Karen, had told him several times that he was one of the most dependable people on the team. He showed up early, finished his work, and rarely complained.
+
+But lately, he had started to wonder whether any of that mattered.
+
+At 9:00, he joined the weekly team meeting.
+
+"Good morning, everyone," Karen said. She was smiling, but not in the usual way. "I know you all saw the email. I don't have a lot more information right now, but I want everyone to know that leadership is working through the details."
+
+Nobody spoke.
+
+"Let's stay focused on what we can control," she continued. "We have some important work to do this week."
+
+Daniel looked at the list of projects on the screen. There were twelve of them. Five had been waiting for approval for more than a month. Three were waiting for information from customers. Two had no clear owner.
+
+The remaining two were the only projects anyone was actually working on.
+
+"Any questions?" Karen asked.
+
+A few people shook their heads.
+
+"Okay. Let's get started."
+
+The meeting ended at 9:18.
+
+Daniel spent the next hour answering emails. At 10:30, he walked to the break room to get coffee.
+
+There he found Marcus, who worked in sales.
+
+"Did you see the email?" Marcus asked.
+
+"Hard to miss it."
+
+"What do you think?"
+
+"I think they sent it because they don't want to tell us something yet."
+
+Marcus laughed. "That's probably right."
+
+He poured himself some coffee.
+
+"I heard they're getting rid of the regional teams," Marcus said. "They're going to move everything to one central department."
+
+"Who told you that?"
+
+"My director."
+
+"Is that official?"
+
+Marcus shrugged. "Nothing is official until it's in an email."
+
+Daniel smiled.
+
+They stood quietly for a moment.
+
+"Well," Marcus said, "I guess we'll find out."
+
+He walked out.
+
+Daniel returned to his desk and opened the spreadsheet he had been working on for two weeks.
+
+It was a list of hospital departments that had not completed their software training. He had contacted each department, arranged meetings, sent reminders, and offered help. Some had responded. Most had not.
+
+He had spent nearly forty hours on the project.
+
+The completion rate had increased by three percent.
+
+He stared at the number.
+
+Three percent.
+
+He wondered whether anyone would notice if he stopped working on it.
+
+At noon, he went downstairs to eat lunch. He sat outside on a bench and called his wife.
+
+"How's work?" she asked.
+
+"Fine."
+
+"Really?"
+
+"Well, they're reorganizing the company."
+
+"Oh."
+
+"Nobody knows what that means yet."
+
+"Do you think your job is safe?"
+
+"I don't know."
+
+She was quiet.
+
+"Would you look for something else?" she asked.
+
+"Maybe."
+
+"You're good at what you do."
+
+"That's not always enough."
+
+"I know," she said. "But you are."
+
+After lunch, Daniel returned to his desk.
+
+He had a meeting with a hospital administrator at 1:30. The administrator was responsible for managing several departments that used the company's software.
+
+Daniel had been trying to get her to attend training sessions for months.
+
+She joined the video call five minutes late.
+
+"Sorry," she said. "It's been one of those days."
+
+"No problem."
+
+"I only have twenty minutes."
+
+Daniel opened his presentation.
+
+"I wanted to review the training schedule and see if we could get the remaining departments involved."
+
+The administrator sighed.
+
+"Daniel, I appreciate what you're doing, but my people are busy. We have patients to take care of. They don't have time for another training session."
+
+"I understand. We could make it shorter."
+
+"We've tried that."
+
+Daniel looked at his notes.
+
+"Is there something specific that's making it difficult?"
+
+She paused.
+
+"Honestly? Your software is confusing."
+
+He had heard this before, but he had never heard it said so directly.
+
+"What do you mean?"
+
+"People don't know where to find things. They have to click through five screens to do something that should take one. Some of them have stopped using it altogether."
+
+Daniel glanced at the spreadsheet on his screen.
+
+"Could you show me an example?"
+
+"Sure."
+
+She shared her screen.
+
+For the next fifteen minutes, she walked him through a task that nurses had to complete every day. Daniel watched as she clicked through several pages, opened a menu, returned to the previous screen, and entered the same information twice.
+
+He had never seen the process from her side.
+
+When the meeting ended, Daniel sat quietly.
+
+He opened a new document and wrote down what she had shown him.
+
+For the first time in weeks, he felt like he had discovered something useful.
+
+The next morning, he arrived early and sent the administrator a message asking if he could observe one of her employees using the software.
+
+She agreed.
+
+At 10:00, Daniel joined a call with a nurse named Rebecca. She shared her screen and showed him how she completed the task.
+
+It took eleven minutes.
+
+"How long does this take you every day?" he asked.
+
+"Depends. Sometimes longer."
+
+"And how many times do you do it?"
+
+"Maybe fifteen or twenty."
+
+Daniel did the math.
+
+"That's a lot of time."
+
+Rebecca laughed.
+
+"Tell me about it."
+
+He watched her complete the task again.
+
+"Would you mind showing me what you would do if you made a mistake?"
+
+She did.
+
+Then he asked her to show him what happened when a patient had more than one record.
+
+That took even longer.
+
+By the end of the call, Daniel had a list of seven problems.
+
+He sent the list to the product team.
+
+The response came back ten minutes later.
+
+Thanks for sharing. We'll add these to the backlog.
+
+Daniel read the message.
+
+He typed a reply.
+
+Can we prioritize these? They're causing people to avoid using the software.
+
+He waited.
+
+An hour passed.
+
+Then another.
+
+At 3:00, his manager called.
+
+"Daniel, I saw your message to the product team."
+
+"Okay."
+
+"Just be careful about how you frame these things. We don't want to create the impression that the product isn't working."
+
+"But it isn't working well for them."
+
+"I understand. But we need to be thoughtful."
+
+Daniel nodded, even though she couldn't see him.
+
+"I'll be careful."
+
+After the call, he closed the document.
+
+He considered sending another message, but decided against it.
+
+On Wednesday, the company announced that the reorganization would take effect the following month.
+
+Daniel's team would be split apart. Some people would move to customer success. Others would join product operations. A few positions would be eliminated.
+
+Daniel's name was on the list for product operations.
+
+He wasn't sure whether that was good news.
+
+His new manager would be someone named Peter, whom he had met only twice. Peter was known for running efficient meetings and keeping projects on schedule.
+
+On Thursday, Daniel received an invitation to meet with him.
+
+The meeting was scheduled for Friday at 2:00.
+
+Daniel spent the morning thinking about what he would say.
+
+He could talk about his experience with customers. He could explain the training project. He could show the spreadsheet and the improvement in completion rates.
+
+But he knew that none of those things explained what he had discovered that week.
+
+At 1:55, he joined the meeting.
+
+Peter appeared on the screen.
+
+"Daniel. Good to meet with you."
+
+"Good to meet with you too."
+
+"I've heard good things about your work. You're organized, reliable, and you understand the customer side of the business."
+
+"Thank you."
+
+"I'd like to know what you think we should focus on in the new team."
+
+Daniel had prepared an answer about improving communication between departments.
+
+Instead, he opened the document from his meeting with Rebecca.
+
+"I think we're measuring the wrong things."
+
+Peter leaned back.
+
+"Tell me more."
+
+Daniel explained the training project. He showed him the spreadsheet, the completion rates, and the seven problems he had found by watching someone use the software.
+
+Peter listened without interrupting.
+
+When Daniel finished, Peter asked a question.
+
+"How much time do you think we're wasting at the hospital because of these problems?"
+
+"I don't know exactly. But I think it's significant."
+
+"Could you find out?"
+
+"I could."
+
+Peter looked at the document.
+
+"Why haven't we done this before?"
+
+Daniel hesitated.
+
+"I think we've been focused on getting people to use the software rather than understanding why they aren't using it."
+
+Peter nodded.
+
+"That's a fair point."
+
+He asked Daniel to prepare a short report. They would review it the following week.
+
+The meeting ended at 2:30.
+
+Daniel sat at his desk for a moment.
+
+He felt something he hadn't felt in a long time.
+
+He was interested.
+
+Over the next few days, Daniel contacted three more hospitals. He asked to observe employees using the software. He recorded how long common tasks took and wrote down where people became confused.
+
+He learned that some employees had created their own spreadsheets because the company's system was too difficult to use. Others had developed unofficial shortcuts. One department had hired a part-time assistant whose main job was correcting mistakes caused by the software.
+
+The company had been measuring how many people logged in each day.
+
+It had not been measuring how much work people had to do after logging in.
+
+Daniel put together a report with examples, numbers, and recommendations.
+
+He sent it to Peter on Wednesday.
+
+Peter replied almost immediately.
+
+This is good. Let's discuss it tomorrow.
+
+On Thursday, they met again.
+
+Peter had invited two people from the product team.
+
+One of them, a woman named Laura, looked through the report carefully.
+
+"This is useful," she said. "We knew there were complaints, but we didn't have this kind of detail."
+
+Daniel pointed to a section about duplicate data entry.
+
+"That one is especially common."
+
+Laura nodded.
+
+"We could probably fix that."
+
+The other product manager asked, "Do you have any idea how many hospitals are affected?"
+
+"Not yet. But I can find out."
+
+Peter smiled.
+
+"Then let's do that."
+
+For the next month, Daniel worked with the product team to investigate the problems. They fixed several small issues and redesigned one of the most confusing screens.
+
+The changes were not dramatic.
+
+There was no big announcement. No company-wide celebration. No award.
+
+But the hospitals noticed.
+
+One administrator sent Daniel a message saying that her employees were finally using the system without complaining.
+
+Rebecca sent him a note, too.
+
+The new screen is much better. I don't have to enter the same thing twice anymore. Thank you.
+
+Daniel read the message several times.
+
+A few days later, he was sitting in another company meeting when the new organizational chart appeared on the screen.
+
+His team had changed again. Some people had new titles. Others had new managers. Several projects had disappeared.
+
+The company was still uncertain about its future.
+
+Daniel was still unsure whether his job was safe.
+
+But he no longer spent his days wondering whether his work mattered.
+
+He had learned something important.
+
+For months, he had tried to make people use a tool that they didn't like. He had sent reminders, arranged meetings, and measured progress. He had done everything that was expected of him.
+
+But he had never asked the simplest question.
+
+Why don't people want to use it?
+
+The answer had been sitting in front of him the whole time.
+
+On Friday afternoon, Daniel walked past the break room. Marcus was there, pouring coffee.
+
+"How's the new team?" Marcus asked.
+
+"Pretty good."
+
+"Things settling down?"
+
+"Somewhat."
+
+Marcus smiled.
+
+"Any big plans?"
+
+Daniel thought about the question.
+
+"Actually, we're working on fixing some problems at the hospitals."
+
+"Sounds important."
+
+"It is."
+
+Marcus stirred his coffee.
+
+"You know, I've been here six years. Sometimes I think all we do is move boxes around."
+
+Daniel laughed.
+
+"Maybe that's part of the job."
+
+"Maybe."
+
+They stood quietly for a moment.
+
+Then Daniel returned to his desk.
+
+There were still emails to answer. There were still meetings on his calendar. There were still spreadsheets that needed updating.
+
+The company still had problems. His manager still wanted weekly reports. The product team still had a backlog.
+
+Nothing about the world of work had become simple.
+
+But Daniel opened his laptop, looked at the list of hospitals, and began making calls.
+
+This time, he wasn't calling to ask people to attend training.
+
+He was calling to ask what was getting in their way.
