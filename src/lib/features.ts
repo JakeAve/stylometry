@@ -30,13 +30,13 @@ export const AXES: readonly FeatureId[] = [
   "sentenceLength",
   "wordLength",
   "richness",
-  "functionWords",
   "commas",
   "involvement",
   "thirdPerson",
   "contractions",
+  "rhythm",
 ];
-export const RESERVE: readonly FeatureId[] = ["rhythm", "nominalization", "pastTense"];
+export const RESERVE: readonly FeatureId[] = ["nominalization", "pastTense", "functionWords"];
 export const FLAGS: readonly FeatureId[] = ["archaism", "paratacticAnd"];
 
 export const FEATURE_LABELS: Record<FeatureId, string> = {
