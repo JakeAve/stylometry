@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { isWord, tokenize } from "../src/lib/text.ts";
-import { chunkParagraphs, gutenbergBody, readManifests } from "./corpus.ts";
+import { chunkParagraphs, gutenbergBody, htmlText, readManifests } from "./corpus.ts";
 
 const manifests = readManifests();
 
@@ -55,5 +55,26 @@ describe("gutenbergBody", () => {
       "head\r\n*** START OF THE PROJECT ***\r\nbody\r\n*** END OF THE PROJECT ***\r\ntail";
     expect(gutenbergBody(raw)).toBe("body");
     expect(gutenbergBody("a\r\nb")).toBe("a\nb");
+  });
+});
+
+describe("htmlText", () => {
+  it("takes the article, not the nav or footer", () => {
+    const html = `<html><body><nav><p>Home</p></nav>
+      <article><h1>Title</h1><p>First para.</p>
+      <figure><p>caption</p></figure><p class="x">Second
+      para.</p><aside><p>Related</p></aside></article>
+      <footer><p>Copyright</p></footer></body></html>`;
+    expect(htmlText(html)).toBe("First para.\n\nSecond para.");
+  });
+
+  it("falls back to main, then body", () => {
+    expect(htmlText("<body><p>Menu</p><main><p>Only main.</p></main></body>")).toBe("Only main.");
+    expect(htmlText("<body><p>One<p>Two</body>")).toBe("One\n\nTwo");
+  });
+
+  it("strips links and scripts and decodes entities", () => {
+    const html = `<main><p>A <a href="/x">link</a> &amp; &lt;tag&gt;,&nbsp;it&#8217;s &quot;q&quot; &mdash; 1&#x2013;2<script>alert("no")</script>.</p></main>`;
+    expect(htmlText(html)).toBe('A link & <tag>, it’s "q" — 1–2.');
   });
 });

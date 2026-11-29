@@ -80,3 +80,59 @@ export function chunkParagraphs(body: string, n: number, anchors?: string[]): st
   }
   return starts.map((s) => paras.slice(s, take(s)).join("\n\n"));
 }
+
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  ndash: "–",
+  mdash: "—",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  hellip: "…",
+};
+
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] !== "#") return ENTITIES[e.toLowerCase()] ?? m;
+    const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+    return String.fromCodePoint(code);
+  });
+}
+
+/** Inner HTML of the first `<tag>`, balancing nested ones of the same name. */
+export function element(html: string, tag: string): string | undefined {
+  const re = new RegExp(`<(/?)${tag}(?:\\s[^>]*)?>`, "gi");
+  let depth = 0;
+  let start = -1;
+  for (const m of html.matchAll(re)) {
+    if (!m[1]) {
+      if (depth++ === 0) start = m.index + m[0].length;
+    } else if (depth > 0 && --depth === 0) return html.slice(start, m.index);
+  }
+  return start < 0 ? undefined : html.slice(start);
+}
+
+export function htmlText(html: string): string {
+  const cleaned = html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|figure|aside)\b[\s\S]*?<\/\1\s*>/gi, "");
+  const root =
+    element(cleaned, "article") ?? element(cleaned, "main") ?? element(cleaned, "body") ?? cleaned;
+  const paras: string[] = [];
+  // Old pages leave <p> unclosed, so a paragraph also ends at the next <p> or block close.
+  const p =
+    /<p(?:\s[^>]*)?>([\s\S]*?)(?=<\/p\s*>|<p[\s>]|<\/(?:div|td|li|blockquote|section|body)\s*>|$)/gi;
+  for (const [, inner] of root.matchAll(p)) {
+    const text = decodeEntities(inner.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text) paras.push(text);
+  }
+  return paras.join("\n\n");
+}
