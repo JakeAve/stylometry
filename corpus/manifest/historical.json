@@ -1,0 +1,156 @@
+{
+  "type": "historical",
+  "texts": [
+    {
+      "id": "pg1404-federalist",
+      "title": "The Federalist Papers",
+      "author": "Alexander Hamilton, James Madison, John Jay",
+      "year": 1788,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/1/4/0/1404/1404-0.txt",
+      "sha256": "70437e5aac8975fbed95baeb149b76e5e6f03b20da833c80610156f327d4bdba",
+      "words": 192313
+    },
+    {
+      "id": "pg147-common-sense",
+      "title": "Common Sense",
+      "author": "Thomas Paine",
+      "year": 1776,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/1/4/147/147-0.txt",
+      "sha256": "2f5e4ec5f8135b6e2d0d20f8e703074d84f5dcc0a94f48b7d6c15f1eba4e7da6",
+      "words": 22000
+    },
+    {
+      "id": "pg20203-franklin-autobiography",
+      "title": "The Autobiography of Benjamin Franklin",
+      "author": "Benjamin Franklin",
+      "year": 1791,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/2/0/2/0/20203/20203.txt",
+      "sha256": "ac9b3afa26589ef33195c1ac82225c9d586352201ef20cfa9dd443b15a572636",
+      "words": 78579,
+      "anchors": [
+        "Dear son: I have ever had pleasure in obtaining any little anecdotes",
+        "And it being found inconvenient to assemble in the open air"
+      ]
+    },
+    {
+      "id": "pg829-gullivers-travels",
+      "title": "Gulliver's Travels",
+      "author": "Jonathan Swift",
+      "year": 1726,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/8/2/829/829-0.txt",
+      "sha256": "1f67774a12b7132438f53c57057e91f2c786e346fb3eeb238aabc0c31bb3244f",
+      "words": 105665
+    },
+    {
+      "id": "pg521-robinson-crusoe",
+      "title": "Robinson Crusoe",
+      "author": "Daniel Defoe",
+      "year": 1719,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/5/2/521/521-0.txt",
+      "sha256": "002583057540107369da5b13c57c5f6aee09253576e62d4b4aee8f9b30249966",
+      "words": 121785
+    },
+    {
+      "id": "pg131-pilgrims-progress",
+      "title": "The Pilgrim's Progress",
+      "author": "John Bunyan",
+      "year": 1678,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/1/3/131/131-0.txt",
+      "sha256": "156ad18726fa0317403f597927ab1016417040fbaa123c827ad0d594450b5c02",
+      "words": 57410
+    },
+    {
+      "id": "pg6593-tom-jones",
+      "title": "The History of Tom Jones, a Foundling",
+      "author": "Henry Fielding",
+      "year": 1749,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/6/5/9/6593/6593-0.txt",
+      "sha256": "1b0ba273245539db389e287dac195f434c0d8ba6af93701ee08db468579bc112",
+      "words": 352665
+    },
+    {
+      "id": "pg3300-wealth-of-nations",
+      "title": "The Wealth of Nations",
+      "author": "Adam Smith",
+      "year": 1776,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/3/3/0/3300/3300-0.txt",
+      "sha256": "fe05629110d3eafcd4ab86c36511a5b9d4d9b9e8152daaa816cd9cc2dbc603fe",
+      "words": 380092
+    },
+    {
+      "id": "pg731-decline-and-fall-1",
+      "title": "The History of the Decline and Fall of the Roman Empire, Volume 1",
+      "author": "Edward Gibbon",
+      "year": 1776,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/7/3/731/731-0.txt",
+      "sha256": "9d89254f9917b9c7d75e2eaff2571306e4295a227faf94278fad5d398886e93f",
+      "words": 265109,
+      "anchors": [
+        "The number of subjects who acknowledged the laws of Rome",
+        "The government and religion of Persia have deserved some notice"
+      ]
+    },
+    {
+      "id": "pg1564-life-of-johnson",
+      "title": "The Life of Samuel Johnson",
+      "author": "James Boswell",
+      "year": 1791,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/1/5/6/1564/1564-0.txt",
+      "sha256": "5a8f639929e7d0fcfe36bf80e1e421da64cfded0485afe775ff9be08ddca1824",
+      "words": 218065
+    },
+    {
+      "id": "pg3420-vindication",
+      "title": "A Vindication of the Rights of Woman",
+      "author": "Mary Wollstonecraft",
+      "year": 1792,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 2,
+      "url": "https://gutenberg.pglaf.org/3/4/2/3420/3420.txt",
+      "sha256": "6af3a7ac244acae04aca16e8ee2972294d30769b91ddb26c8cf70a119663d177",
+      "words": 89026,
+      "anchors": [
+        "In the present state of society, it appears necessary to go back",
+        "I shall be told, perhaps, that the public have been pleased"
+      ]
+    },
+    {
+      "id": "kjv",
+      "title": "The King James Version of the Bible",
+      "author": "Various",
+      "year": 1611,
+      "licence": "Public domain (Project Gutenberg)",
+      "chunks": 5,
+      "url": "https://gutenberg.pglaf.org/1/10/10-0.txt",
+      "anchors": [
+        "In the beginning God created the heaven and the earth",
+        "Blessed is the man that walketh not in the counsel of the ungodly",
+        "The vision of Isaiah the son of Amoz",
+        "The beginning of the gospel of Jesus Christ",
+        "Paul, a servant of Jesus Christ, called to be an apostle"
+      ],
+      "sha256": "0f1a83cbcdc1d3fae6bcc3daaa496d4fa723fcce9526e84e20df12ae33fda986",
+      "words": 792192
+    }
+  ]
+}

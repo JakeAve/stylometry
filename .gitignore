@@ -36,3 +36,6 @@ dist-ssr
 .claude/plans/
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Corpus cache
+corpus/raw/
