@@ -1,0 +1,369 @@
+So Quinn and I went over to the Internet Archive and interviewed Brewster Kahle about – well, whatever he wanted to talk about. I started with a list of the current Brewster projects I knew about – the Internet Archive, his donation of a copy of the Internet Archive to the Library of Alexandria, the Internet Bookmobile, his plan to light up most of San Francisco with free WiFi, his amicus curiae in the Eldred case, the September 11th archive, the Wayback Machine… he picked the bookmobile, and we talked binding technology, how books on demand now means its a buck-a-book at quantities of one or more, the future role of librarians, the collateral damage of the 1976 copyright law, how to get kids printing Dickens instead of selling drugs, and what happens if he got run over by a bus.
+
+Firstly, the Internet Archive is in San Francisco’s Presidio which is a historic ex-military post that magically turned into a park in 1994. I don’t yet have an easy way of describing the feel of the place, but my notes say “Like a colonial version of ‘The Prisoner'” and “Americana-ville, Federalsburg”. It has its own law enforcement, fire and medical services. It’s very hard to estimate who lives there: my guess was all the ex-presidents, from Washington onwards. I expected to see Thomas Jefferson pass me on a golf cart.
+
+The Internet Archive office looks like the village schoolhouse. I meant to ask Kahle how they snagged an office there, but we forgot. I forgot a lot of things; he’s somewhat of a firehose. Usually it’s pretty hard for an interviewee get a word in edgeways with me, but Brewster managed it.
+
+Remember Rafe‘s blog entry about how 93% of pre-1946 copyrighted films are unavailable? I told Brewster and he said, well, they’re doing better than the world of books. 98% of currently copyrighted books are out of print and effectively unobtainable.
+
+Of course, there’s not much he can do about the stuff imprisoned in copyright. But there’s still the public domain. The Archive has plans to scan 1,000,000 public domain books by 2005. If you’d like to contribute your own, pre-Disney works, just scan ’em in page by page as TIFFs and send them to the Archive. They’ll keep them for you, and for the whole of posterity.
+
+It’s a tragedy that children don’t have access to the whole of the public domain. This is what the Bookmobile jaunt was for – to show people the value of the public domain. (The Bookmobile would drive up to schools, set up their satellite dish, let a kid pick a book, and print and bind it for them, then and there. Cost a buck a book. They paid a dollar, and got to keep a book for the rest of their life.)
+
+He talked about his grandfather’s book collection, how so many of those books are unavailable now. He wants to give the collection to his children. But he has two children. Where is he going to get another copy of these out-of-print books? His grandfathers been dead forty years: his library should have passed onto everyone.
+
+“The history of libraries is this: they get burnt down. By governments. I’m not anti-government: I’m a librarian, not a libertarian. But that’s the truth.”
+
+…and believe it.
+
+I need to record these things on tape and upload them, don’t I?
+
+I got to the Creative Commons launch late (Q and I had to apply CPR to a dead server in Portland), and had to stand near the back, near the avocado dip. My summary of the speeches, therefore, has to be “Mumble mumble mumble (LOUD CRUNCHING NOISES OF MY OWN MOUTH) (APPLAUSE)”. Some elements I gathered through the static: Lessig, to follow up on his triumph of getting Milton Friedman and Ursula Le Guin to join forces in Eldred, got video pledges of support from John Perry “Intellectual Property is an Oxymoron” Barlow and Jack “I 0wnz0r Y0ur C0mm0nw3al” Valenti. Together – AT LAST. DJ Spooky spoke, then played something Quinn described as “19th Century Koyaanisqatsi” and therefore I liked. It is under the MUMBLE MUMBLE CRUNCH license. Aaron Swartz managed to explain RDF well, even as his presentation AV morphed behind him into /dev/random piping into video memory. The Creative Commons team also showed a fantastic Flash movie that explains the whole concept far better than any echo-mumbling I could muster. I can’t find it on the site, but oooohhh when I do, it is so getting redistributed. The brie was nice.
+
+Our replacement Roomba (the previous one died in protest of our lifestyle) arrived. We’re looking for someone else in the area to play Two Robot Vacuum Cleaners Enter, One Robot Vacuum Cleaner Leaves. This is where two Roombas are placed back-to-back in the middle of a room, and set running. First to escape through the one open door wins. Also, when we’re drunker, we’re tying pens to them and making automatic art on the kitchen floor.
+
+It’s been a weird year for me. I say that with the shock of someone who was intending to write “a weird few months”, and then started counting, and then ran out of fingers.
+
+Since October last year I’ve been involved in projects that for one way or another, have discouraged idle gabbling. I’m not sure that’s been good for me. It’s given me a chance to think a great deal and get far ahead on some topics, but now I feel pretty lonely and a little insecure. I don’t feel I’ve done what I should really have done all along, which is bring others along with me for the ride. I know all this extra stuff, and it was delicious learning it all. But now it feels like just a big pile of boiled potatoes in my stomach.
+
+I’m out of practice at being open. Or not completely open, but that half-way state that most people who have online public exposure built into their daily lives, that state of having the doors to their life slightly ajar.
+
+I have an office now. I love having an office; after six months, I still get a little burst of delight when I walk in there. I love being able to close the door when I’m calling people, so I can concentrate on just what they are saying. Often I forget to open the door after the call. A few minutes later, I snap to attention and pull the door ajar again, because I can’t hear the buzz of what’s going on outside, and somehow that drives me a little crazy. I don’t feel like I’m missing anything; I feel like I’m missing.
+
+I feel like when you’re sitting in the forest clearing, and it’s been very peaceful and quiet, but your good sense tells you it’s time to turn around and go back, because it’s a long way home, and it’s getting dark, and you have some friends who are wondering where you are.
+
+Some of you may have been wondering where I’ve been the last few months. Others, idly mulling on why you haven’t seen me much on the Internets for the last year or so. And a few of you might be repeatedly IMing me saying “Where are you? What’s happened to NTK? Did you sell the gossip-packaged-in-horrific-web-design-and-courier meme to Nick Denton or something?”
+
+One and all, thank you for your interest.
+
+A core group of you – we’ll call them Team O’Brien, and give them a special hypothetical bandanna to wear – have known that I’ve been, as the English say, poorly recently. It’s true I’ve been sick, and they have been lovely throughout the last few months, and I have gratefully appreciated sucking their charitable instincts dry.
+
+Everyone else – WHERE WERE YOU? Did you not see the signs? I thought we were friendsters! You were in my third-degree linked-in list, dammit! You clicked the “I care about him/her” checkbutton! Yet you never wrote, you never called.
+
+Oh wait, you did, and I kept not answering or going “Mmmm kind of busy, let’s talk soon.” Almost as though I had a script that wrote that to you. Or was having an in-service-of-denial attack.
+
+Nevertheless. I’m back now to tell you a thing or two. One is that while it’s not all better yet, doctors are now smacking their fists in frustration at not being able to prod me any further: a good sign. I am feeling much better, and I hope to become a threat to myself and others again shortly.
+
+I am also having some fun raising my head above the parapet and discovering how much everything has changed in the last year or so. Apparently the dream of “hacking life” itself has become an industry (rather than the hubristic act against nature I originally believed it to be). Indeed, it transpires that almost any batshit idea anyone devised between 2000-2003 is now an industry. People who when last I saw them were living in cupboards and eating the stuff found in their keyboards are now millionaires. Okay, maybe just Linden Dollar millionaires, but still. Geeks who feared to go out lest anyone talk to them have now turned their social software upon themselves, and are now obliged to go to three or four “camps” a week merely to test the scalibility of the calendaring features. Truly, everything is new again, again. Again.
+
+Well, almost. Some things have not changed. Debian is nearly finished, Firefox is still being rewritten. Perl people are nutty, Python people sensible, Ruby are still sensible within their domain, nutty outside it.
+
+And I’m still burying the lede. The point is that last night I marked as unread 7000 incoming emails in my inbox, and sent them into oblivion. Your mail was absolutely right, and I’ve taken everything you said on board. I can’t make it to your thing. But I do love you. Write back, but not soon. I’m okay. I missed you.
+
+I have had more vivid dreams, but the last one was a long debate between me and my friends because I was using mutt 1.0.2.1 and it was calling “mailbox deadlocks” on their servers. Nothing more draining than waking up after dreaming an imaginary one hour conference call, especially when you realise you have a real one hour conference call in a few minutes. So I shan’t talk about that.
+
+I’ve been spending some time explaining in a hand-waving fashion my instincts about moving to the very edge. Usually I keep this stuff close to my chest until I’ve thought it all out, for fear of looking like an over-obvious idiot. But over time I’ve seen a lot of obvious idiots become fantastically smart just by letting it all hang out online, so I will bore you with my half-baked, poorly styled, not-very-viral ideas as they occur.
+
+Brief summary of the thesis: I’m bored of this current revolution, so I’m doing the cheap trick to help plot out a possible next one, which is to reverse and take to its extreme one of the obvious contemporary trends. My question right now: given that we’re entrusting so much data and control now to the cloud and the server-farm, what happens if we pull the other way, and swing more power out to the edge, and the end-user? How far can we go with that?
+
+Intermediaries have been what I’ve been considering today. Browsing EFFish issues, I see a lot of problems which are caused by the distance between an intermediaries’ goals, and that of its customers. When your hosting provider, includes as part of their terms and conditions that they reserve the right to take you down if you cause problems with them (or even criticise them)
+
+Intermediaries don’t have to be corporate though, nor middle-men. Pooling resources in a communal way can have problems, too (witness my dream, where my mutt process brings down everybody else’s accounts on a communal co-loc). And even having a home server doesn’t seem to fit how I imagine protecting data and providing user power. There are interactions and privacy that exist within a home, and between friends.
+
+I guess what I’m imagining is the single-person server: holding and electively sharing your data with other single-person servers. I don’t see this as substantially different from people having their own phones. Indeed, phones are already powerful enough to support that.
+
+(The 21st century question about this is — what are the energy costs? I’m not going to have that argument for a while, because I want to find out more about the nature of decentralised energy systems.)
+
+Back from a whistle-stop tour (in that it lasted about as long as I can whistle) of University of Michigan-Dearborn, and Reed College, Portland, doing my regular speaking job explaining EFF issues to college students.
+
+I do these gigs about once a month, so if you know any students (or perhaps turn into one after 11AM), contact Samara and get me to come talk at your school. All the monies go to EFF. I like the format; I have a standard pitch, but I have room to throw in extra material or explore topics the audience are interested in. At Michigan, the talk was organised by WUMD, and we had DJs play a set beforehand, so we ended up talking a fair bit about artists’ rights and distribution. At Reed, I was invited by the college’s Free Culture chapter, so we spent some time dissecting public policy. Both times, the audience was fantastic, and we all had a great time. It’s nice to do some more public speaking, after quite a few years of not much performance.
+
+I also liked the more random questions after the main event. We spent a long time at Dearborn talking about Valley culture. In one of the city’s hookah bars (Dearborn has a really distinctive and self-assured arab community, from what I could glean), we meandered over mesh networks and data havens, mainstream game companies and whether it sucked to work for them, why Ruby was better than C++. “Is it true that the guy who wrote BitTorrent wants to live on an oilrig?”, they asked. I explained that was two different people, with entirely different livejournal accounts. The organiser at WUMD runs the radio station, studies at the college, works in his father’s video shop, and then at the weekend runs a clothing company with his cousin. He wants to study law, and is an EFF member. I still love the future, and glad I get to travel to meet it so much.
+
+I grew up in Essex. One of the many exciting things about Essex is that it is tremendously flat. My aunt and uncle lived in Derbyshire, and when we went there for holidays, I marvelled at the ravishing exoticness of real hills. Now I live in San Francisco, and I have my own hill, called Bernal Heights, which has wild flowers, one (1) microwave tower, coyote, lesbians and illegal soap-box derbies. I actually don’t live on Bernal Heights, being none of the preceding: I live in the neighbourhood of Precita Valley, which is about two foot away from Bernal Heights. (San Francisco neighbourhoods are about five feet by ten feet, and are mainly differentiated by differing property prices, native language, and whether their climate is tropical rainforest, saharan, or fogbound arctic tundra.)
+
+Anyway, today Liz wondered what Precita meant in Spanish, and looked it up in a book. “Dude,” she said, “It means ‘damned‘. You live in the valley of the damned.” I refused to believe this, and looked it up on the Internet itself. People who live in Precita deny this, and claim we live in the Valley of the Dammed. The confusion between dammed and damned may have come from the location of San Francisco’s first sewer, which, as explained in this beautiful description of the city’s adventures in sewerage, was both.
+
+We also discovered that Bernal Heights still has a few of the old prefab earthquake cottages that were built to house the homeless after the 1906 quake. We drove to a nearby shack (maps), and hummed and ahhed at its brutal simplicity and hardiness, and I took several photographs. When we got back we realised that we’d got the address wrong and we’d been admiring somebody’s very expensive apartment instead. It’s a fine line between shack and des. res. in SF.
+
+I remember the first time that I, almost accidentally, asked somebody for an opinion on my code, a few years ago. They automatically mailed back with about thirty different suggestions, all correct, and I was mortified. Why had I been such an idiot? And why were they being so cruel and rude?
+
+Actually, thinking back on it, I think the first time that happened was when I wrote some code for .EXE when I was 21, and had to bear about six months of readers writing in with an endless stream of bugs. “Dear .EXE, I spotted yet another error in your ‘Printing in Columns’ program from June”…
+
+I now, at some level, realise that having somebody else go over your code is both humiliating and the best way to learn. And…
+
+You know, this post was going to be about how I thought that was true for most people, and harp on philosophically about how personal and intimate coding is, and how pair programming is fraught with psychological drama. But, if I am honest, as I write this, I must admit that this is mostly a personal bug I’ve had up my arse (weird anglo-american hybrid term) for many years, rather than a common state of humanity. I’ve dodged a lot of things out of terror of criticism in my life. My stand-up career was aborted really before it got started because of an incident with a Scottish lady screaming into my face while standing on a table near the stage. NTK’s wilful obscurity came from, in part, a desire that people not so much be insulted, than as to be unsure what was being said about them, exactly (more on this in a future post). I generally fiddle with projects for months to protect them from even the slightest possibility of a cruel word.
+
+In parallel with this, I’ve noticed something happen online a lot. Some absolute idiot turns up on the Net, and asks absolutely idiotic questions, and generally bumbles loudly to themselves while everyone notes what a clod they are and shoots them down in flames. Then, they start adapting to the criticisms, or facing them down, or disappear entirely and re-appear later in some other guise.
+
+Through any of these processes, they end up transformed. Soon, they’re handing out advice to other idiots, or explaining what was actually utterly arcane to a far wider audience, or alternatively pursuing their dumb ideas to great success. I first noticed this with a guy on Cix, who called himself Nildram, and who was rude, and argumentative, and obtuse and the biggest pain (among a vast community of grumpy patrician carbuncular pains, I should say). At first I patted myself on my back for being quiet and sensitive and afraid to make the kind of humiliating public mistakes he made. And then I watched him just get better and better. I learned from his mistakes too, but at one remove. He ended up being the guy behind Nildram Broadband, which had the reputation of being one of the more responsive and customer-friendly ISPs.
+
+This was what prompted the note I put at the end of Life Hacks, about the value of living some part of your life in public. If you can identify what are the valid criticisms of your code or your ideas or your writing, and who are the trolls, and which are the other people just being temporarily stupid obtuse geniuses-in-waiting, you can parlay all that valid feedback and move from fool to slightly less fool in quick time.
+
+What I don’t know is how to stop the anticipation of that criticism, or the excessive idiocy of some of it, stop good people from becoming better. Today I heard of the existence of a library that is badly needed, but the person who is writing it doesn’t want to release it because “it hasn’t been tested enough”. Release it, and it will be!
+
+I think my biggest encouragement to those who are scared of criticism to enter the public space is that if you don’t, the public space will be filled with people who have no fear of their failings whatsoever. And we all know what fools they are.
+
+Me, I think Harper will still get in.
+
+Ohhhh, those *other* American elections?
+
+So this is all with the proviso that this far out we really can’t predict anything. But, you know, what’s the point of predicting if you already know what’s going to happen? Also, I have to have something to show for my endless obsession with the pollster sites.
+
+First, despite all the freaking out and revelling in the last week or two, Obama is still seen as the favourite. But like 2000, it’s all very close.
+
+Second, the battleground states this year aren’t Florida and Ohio — at the moment it’s more complex than that, partly because Obama’s team want it to be more complex than that. That’s their (and the Howard Dean democratic party’s) “50 state strategy” in a nutshell — don’t throw all your weight into winning a few key demographics in a key state or two, but take advantage of the $$$ and eyeballs of decentralised fundraising to open up as many fronts as you can.
+
+(A brief side-metaphor for the British. You probably all know this from your downloads of “The West Wing”, but one curious aspect to the American party political system is how loosely-joined the parts really are. When someone wins a party’s Presidential nomination, they don’t move into some pre-existing office in a thrumming party machine — it’s more like they plug in their own sentient national network drone into a seat in marked “LEADERSHIP” in a skeletal political mecha suit, and start rapidly re-wiring the whole thing to work the way they work.
+
+This year that booting up was a lot easier for the Democrats, because Obama’s policy is pretty much in accord with the (still controversial) “50 state strategy” of Howard Dean. Dean went from that screaming thing you may remember from 2003 to being the head of the Democratic National Committee (which is, I guess like becoming Chairman of the Conservative Party) and promptly started filling it full of the lessons learnt from his incredibly innovative online campaign (which didn’t do him much good but made him shitloads of money).
+
+Team Obama’s ideas come from grassroots organizing, but mesh very well with the Dean online decentralised approach. McCain’s staff had more trouble, because I sense they had to sit around prodding the zombies that Rove left with sticks to get them to do anything, until eventually Palin energized them to start their engine creaking up to full speed.)
+
+So, thirdly, Obama has a structural advantage this year. The Obama strategy, in a nutshell, is this: keep the Kerry States (which got Kerry 252 votes out of the 269 needed to tie/win in the electoral college last time), and then grab the 17 needed to win anywhere else you can get them.
+
+If you were Obama, you *could* get them by going all out for Ohio (20 votes) or Florida (27 votes), Kerry/Gore/(and Hillary?) style, but Obama and the Democrats’ country-wide push has given them more options in play for longer.
+
+Barring a disaster, Obama has already snagged Iowa (7 electoral votes) and New Mexico (5 votes), which leaves him with 5 more electoral votes to tie, 6 to win outright.
+
+Obama’s strategy has meant that sure, he’s been aggressive pursuing Ohio and Florida, but also Colorado (9 votes), Virginia (13), Nevada (5), Indiana (11), and Missouri (11). Getting any of these would take him over the top, provided he can hold the Kerry states. Conversely, of course, that means that McCain has to hold *all* of these states, and not drop a single one. So, advantage Obama.
+
+But can McCain break into the cache of delicious Kerry states and scrump one while Obama is out hunting for Bush states? Maaaaaaaybe. That’s certainly what he’s been doing with Palin in the last few days. The best targets here are New Hampshire (4 votes), Michigan (a yummy 17), and Pennsylvania (21 votes). These are the states that currently lean most Republican out of the Kerry states.
+
+But they’re really not that accessible. Apart from some weird outliers, McCain has not yet shown much in the way of poll victories in any of these states, whereas Colorado has been leaning to Obama.
+
+The upshot of this (explained in stat-ridden detail here) is that Obama could conceivably snatch Colorado and keep the Kerry states, even if he was losing by 1% in the popular vote. Add to that the fact that if he ties in the electoral college, 269-269, the Democrat-led Congress gets to make the decision of who is President, and you can see why he has a slim structural advantage.
+
+Okay, there, I’ve downloaded my brain to you all. Tomorrow I can talk more subjectively about the actual polling (from the POV of a San Francisco latte-sipping libertarian), and how Palin is doing, and what will happen next — but in the mean time, feel free to ask any questions, particularly if you’re a confused Brit wondering who is going to be your World Tyrant-In-Chief for the next four years. Extra points for queries that require me to stereotype all Americans, or somehow explain why they are so stupid/pliable/religious/have-funny-chins.
+
+We took Ada and friends down to the Computer History Museum this weekend, to see the Difference Engine, on loan from Nathan Myhrvold until April.
+
+The computer museum looks a lot better than when I last gatecrashed it — back then it was just a hangar in the local NASA airfield, and me and the guide had to clamber over its stash of artifacts to find the really good stuff. I’ll never forget him casually handing me a disk of metal, saying “Hold this a sec”. I gave him exactly the right feedline, which was “What is this?” to which the answer was, “Oh, yes, you’re British, you might be interested:It’s a piece of Colossus“.
+
+These days, it’s a slightly more bland, but far more professional building in the sprawling business ‘burbs of Mountain View. It’s pretty tiny, unless they don’t open the whole thing on Sundays. There’s an exhibit on computer chess, one on innovation in the Valley, the temporary exhibit of the Difference Engine — and the treasure chest of the museum, the Visual Storage exhibit.
+
+If you’ve ever wondered how best to understand the effect of Moore’s Law, the Visual Storage exhibit is the place to go. I thought the five-to-seven year olds would be bored by this part of the museum, but they visibly gaped at the size of previous generations of PCs. “LOOK AT THE SIZE OF THIS PRINTER”, screamed Ada in joy. And, then, just to make me feel old, had me lift her up to show her the exhibit I was standing, dwarfed by the room-sized IBMs, DECs and Zuses. “That was your first computer?” she said, staring at the dusty, wooden, Ohio Scientific single board machine sitting under glass. I had that feeling that older people describe, that one day they would be wheeled in to join their belongings in a local museum.
+
+The museum was mostly empty, but their was a little pool of geeks hanging around this display, all frozen with teariness. When I muttered under my breath, “But no BBC Micro”, a guy next to me swivelled around to face me. “I still have one! You turn them on, and beep! Ready to use!”
+
+Really, though, I was hear to show Ada the Difference Engine. At one o’clock and two o’clock on Saturdays, museum volunteers arrive to explain the maths, and crank the engine to produce a table entry or two. As we sat and watched the amazing, DNA-spiralling beauty of Babbage’s carry bits, I prompted Ada to tell the docent her name. The volunteer broke out of her patter and did a marvellous speech directed to Ada about Ada Lovelace, explaining her great imagination, and how her mother had tried to make her mathematician because she was scared she would end up a waistrel poet like her father, but how she was sure in another age, like now, when we have greater freedom to choose who we want to be, Ada would have been able to be both fine mathematician and a fine poet. Ada was wide-eyed: she had clapped her hands in delight earlier in the day hearing about the woman who could imagine computers a century before they were even made, but this sealed the deal.
+
+I was happy, because there was nothing about Lovelace in any of the literature or talks about the Difference Engine (possibly fairly, given she was all about the Analytical Engine, but still). Later, the docent explained to me the extra irony. The building used to be SGI’s headquarters: the first room they re-named in the building was “the Lovelace Room”. When it came to fit the Difference Engine into the building, they had to knock it down.
+
+I studied economics at college at a time when the two great questions of economics was: How Did Stagflation Happen? and How the Fuck Did Monetarism Manage To Fix It When Most of Us Still Believe that Strict Monetarism Was Just Mad Monkey Moon-Juice?
+
+Stagflation is when you have rampant inflation, and low growth. It isn’t supposed to happen. Monetarism isn’t supposed to happen either. Britain and America tried it briefly in the early eighties, and it almost broke the economy, but when things recovered, the stagflation had gone away too.
+
+In some significant ways, you can argue that inflation is a state of mind. Or at least, stagflation was. People had grown so used to inflation in the Seventies that they factored it into their future models of the economy, especially when asking for raises. People would envisage inflation being 10%, so they’d ask for 15% more money this year. Unfortunately, one of the key engines of inflation are wage increases. You can see where this is going: even if inflation was actually going down, the expectation of it caused workers to demand more money, which caused inflation to rise, which made it a self-fulfilling prophecy.
+
+That inflation is largely generated by the belief that it already exists is not a shocking statement for economists to make. Still, it’s surprising to me how rarely they say it out loud. Instead, economists (especially those employed by central banks) spend a lot of time really loudly declaring how inflation is their number one enemy, and that they will do anything to reduce it. The monetarists were particularly emphatic about that. I hope you can see why doing this plays a key part in reducing inflation; why it worked for the monetarists, and why it works now. If you tell everyone you’re going to do everything to reduce inflation, and people believe you, you’ll reduce one of the key engines of inflation. (Especially if you also wipe out the unions and hitch up unemployment so no-one dares to ask for better wages, but that’s another story)
+
+It was the great trick of Reagan and Thatcher to use their ideological fixation to convince the markets that, by gum, they were going to reduce inflation, even doing so meant riots, mass unemployment, and destroying their industrial base. It’s sort of like proving you’re serious by carving “FOR REAL” on your arm in blood.
+
+That sounds incredibly, upsettingly, vague, doesn’t it? But here’s the thing: the main job of the bailout package is to convince the markets that everything is going to be okay, and that if the foreclosures go on, the US government will pick up the tab. If the markets believe that, there’s a vague chance that they’ll stop panicking about the foreclosures, and the economy will unfreeze. If it does that, there’s a chance that the foreclosures won’t happen, because the economy won’t suck as much as it might have done, people won’t lose their jobs, and they can keep up the payments.
+
+In the same way as inflation only goes away if a government can convince everyone that it really is going to do everything to diminish it, so a bailout of this size only works if the government can convince everyone that it’s willing to do anything to save the market.
+
+If the markets don’t believe the bailout is sufficient (or there’s no bailout at all), the markets could collapse in neurotic self-pity, the economy will tank, and the foreclosures will happen. And if the half-baked bailout is around, then the government will have to pay for all those foreclosed mortgage risks.
+
+It is therefore really important that the number be very very big. Insanely big. Far bigger than will actually be necessary. If it’s any smaller than that, then no-one will believe it will be enough to save them, so the market will collapse, and whatever amount it is, it will be necessary, because we’ll have foreclosures up the wazoo. Better to say “Don’t worry, capitalism, my darling, I will save you, even if I have to pay you a quadrillion gazillion dollars”, and successfully reassure the current neurotic marketplace, than say “My darling capitalism, I will save you, but the taxpayers say I can only lend you a fiver.” Chances are in the second case, you will lose your lovely capitalism and your fiver.
+
+No-one says from the administration or Congress, because they can’t, just as no-one could have said at the time “Look, just between you and me, the only thing holding up the Eighties deflation is everyone’s believe that Reagan and Thatcher’s would eat a baby on live TV rather than see inflation go up again”.
+
+That lone Treasury spokeswoman was speaking the truth, but she wasn’t supposed to.
+
+Now, say what you like about Bush, he is capable of displaying Thatcher/Reagan-like pigheadedness when needed, and that’s exactly what is needed right now.
+
+Unfortunately, Bush is the President that cried Wolf. As the Daily Show pointed out perfectly, Bush has already managed to convince the American people to trust him to do something radical, without him really spelling out the reasons why — in Iraq. Now, no-one trusts him, which means that no-one really trusts his bailout package, which means there is no party unity, which means that the bailout plan can’t weave its magical confidence spell.
+
+There’s a reason FDR said that the country had nothing to fear but fear himself. And there’s a reason why FDR refused to help the lame duck Hoover in the months leading up to his inauguration. To truly pull off a return to confidence when the country has lost confidence in almost everything, you need to have a sharp break, a clean pair of hands, with a message of hope, and a figurehead whose job is largely just to calm everyone down.
+
+I have to say that America may be fairly screwed right now, but if it votes the right way this election, I think it may be in with a chance. Looking at the polls and the current choice, I can see why Bismarck once said that “a special Providence protects fools, drunkards, small children and the United States of America.”
+
+Or at least, I hope I can.
+
+Even though I end up being the person at the party who is (almost literally) contractually obliged to defend a fairly radical set of positions with regards to the Net, I’m often far more fascinated in probing other people’s views on how the Net works, and how it should work — even when they appear to agree with me. Of course, there have been alternative points of view since the Net began: it’s not everyone who was comfortable with the individualist libertarian free-speech default settings that dominated the early Net. But beyond the surface policies, I think there might be a deeper divide in expectations about the future of the net, even among believers in a common set of values. Those who believe in the positive values of having an open Internet, with unencumbered free communication, with non-proprietary solutions to most problems, often have diverging ideas about how those positions should best be defended.
+
+The first, and earliest stance, is technological determinism, which is the stance that assumes that the technology just naturally rolls along to maximize the right degree, and kinds of freedom. The internet is genetically immune to censorship; privacy is provided by encryption, and those who don’t use it deserve to lose theirs; corrupt empires are always stupid, and always fall. If you feel this way, then you probably don’t feel much of a need to overtly defend anything, apart from in Slashdot comments. If a particular situation occurs, you might even argue that its existence gives it a kind of moral credibility (Huge privacy violation? Inevitable consequence of sharing too much online). A lot of people still hold with this position. If you become disillusioned with it, you often end up with a far more sceptical position of the Nets benefits than average. I often read critiques of the Net that starts with a personal voyage of discovery that begins with this stance, and ends with wholesale cynicism of the corporatist, ad-ridden, society-undermining filth of the interwebs. It’s also the most common position to project onto your opponents if you’re criticising “techno-utopianism”.
+
+A modified version of technological determinism states that while the Net and allied systems doesn’t always provide positive values, it can certainly protect its best values when assaulted by alternative models. I guess the earliest model for this is the pragmatically-arguedThe Cathedral and the Bazaar. In this, open systems are presented alongside more closed systems, and it’s posited that they while there’s no inherent technological inevitability about them, their benefits are such that they can hold their own in a free market against other technological futures. There’s still a touch of determinism: Windows’ market share was always going to be eaten away a little by little by Linux; but only by virtue of the fact that Linux’ openness provided key advantages against a more closed system. AOL and TCP/IP can do battle, and AOL could win, but TCP/IP would more likely to, because its’ values of openness provided for better solutions than AOL. Call it open exceptionalism: the open solution will triumph, not because it’s right, nor because it’s built into the nature of technology, but because it has an unassailable market advantage. I think that open exceptionalism is probably the default position of the Google/Linux generation. It implies a greater degree of activity in the world in order to achieve good results than technological determinism, but not by much. It’s sort of the difference between salvation through faith alone and salvation through faith and good works.
+
+And then you have a Lessig-like pessimism about the inevitability of those positive values. Openness is good, but the Net doesn’t always show it, and the preservation of its best attributes requires constant vigilance against vested interests that would undermine it. There’s no exceptionalism here: the Internet was incredibly lucky to reach the place it did quickly enough before anyone realised it would be a threat. It existence is a good in itself, but it can always be bent to bad ends, and may already be collapsing without us realising. We must use all our political tools to protect it, or risk losing any benefits it might once have offered us: a defensive politicisation of the Internet’s basic values.
+
+it’s surprising how these frames of mind can put similarly-thinking people on the opposite sides of policy decisions; think about net neutrality, ISP filtering, DRM, open standards for government in any of these contexts and you’ll see what I mean. I personally oscillate between defensive politicisation and open exceptionalism.
+
+And of course like everyone else I spend a lot of time trying to clarify the often incredibly vague ideas of “open” and “free” that muddy any of these stances.
+
+It’s awful to say that there are parts of recessions that I rather like. Maybe it’s just familiarity: I came of age in the early eighties, and left college in the 1990-1994 recession. My sense of what’s important gets confused in upturns: everyone is talking all at once about matters that I just can’t get excited about, but I feel somewhat silly for even thinking they might be wrong. Then the recession comes, and all my clever cynicism is (selectively) rewarded. In a recession, the signal to noise ratio seems greater. It’s easier to pick out promising ideas, and it feels better for the soul if you can express optimism when everyone else needs some extra.
+
+I bumped in Jake Applebaum today, and we talked a little about NoiseBridge, the San Francisco Hacker Space that he is helping to launch. It’s a little surprising that SF hasn’t had one before, but I think that’s partly because there are lots of informal, ad hoc spaces, and also because during boom times, there’s little need. Every start-up has a tiny piece of what you need to make a hacker space, and won’t give it up.
+
+The timing to me seems perfect, though. It’s a good time to pool both resources and ideas: gather together everyone to work and talk together about their projects, and co-operate on relieving some of the burdens of getting ideas off the ground. I’ve already thought about how, given that I’m probably going to be moving into an even smaller space myself, how I could deposit some of my most valuable textbooks at NoiseBridge: saving me space, and increasing their use. A lot of people will be wanting to broaden their skills, or spryly cross over to wherever there is a demand for hackerish minds (I remember well the great Perl hacker bioinformatics migration of 2001), so crossover technology like a chemistry lab and dark room is useful.
+
+Something I noticed about the old recessions – the eighties, the nineties, the noughts, was that technology became a route out of poverty and dead-ends: there’s a huge proportion of system administrators and programmers who never made it through college, or high school, and found themselves in Silicon Valley, being airlifted to a sustainable life by one another’s efforts. I imagine this will happen again in this recession too. If we hunker down to build what comes next, it’ll be good to do it in a place where teenagers can help lead the charge.
+
+Now I’m thinking of backspace on the banks of the Thames: an engine that seeded excitement behind a bunch of art and business projects (especially those that could not decide which they were). Is there a new hacker space imminent in London, Edinburgh, Manchester or elsewhere? I think it’s about time. Plenty of city business spaces going spare and empty, soon! Lots of advice available!
+
+Good news: I stumbled upon an exhaustive and self-consistent set of economic and political explanations, together with deeply-documented statistics and examples that instinctively match my own observations and gut-instincts about how the world works!
+
+Bad news: the conclusions reached are shared about a few thousand other obscure eccentrics, most of whom hover around my age, gender and social demographic, profoundly lowering the chances that we are right about anything!
+
+More good news: Simultaneously in my field of view, I note lots of people are pondering the same broad topic area: the size of the corporation, regulatory transaction costs, and the true level of corporate economies of scale. We near a trend.
+
+Bad news: that means you will be bored of this topic, and snarkily saying so, on MetaFilter in a matter of hours. Soon, your closest friends will link to an insightful Clive Thomas piece they have read on the subject. Doug Rushkoff will claim he invented it. Time passes. A Newsweek cover story appears.
+
+Good news: you still have a few minutes to be ahead of the curve!
+
+What if the Firm is The Wrong Size?
+
+More leadingly, what if the libertarians and the lefties are both right? What if big faceless corporations are the primary benefactors of the misalignment of power relationships in our modern world; but those warped power relationships have largely been created by, and lopsidedly benefit from, the coercive intrusions of the State? And what if those intrusions — sometimes at the behest of capitalists puffing on big cigars, sometimes well-meaning Fabians — have led to an oligopolistic growth in corporate size that is way beyond the point of maximum efficiency that they would naturally shrink to in a freed market? What if all those suspicions you harboured about how horrendously inefficient any major corporation, or government department, you’ve ever worked for, were actually vindicated and documented by research?
+
+That’s the delicious and dangerously self-confirming pleasure I gained from reading Organization Theory by Kevin Carson, a doorstop of a book that assembles a wide-ranging selection of literature, from Keynesians to Austrians, Benjamin Tucker to Galbraith, econometric studies to Marx, Wobblies to Murray Rothbard to argue that Big Capitalism has been feeding off Big Government for centuries, and that it is way past time we liquidated them both.
+
+Carson is a left-libertarian, which is sort of like saying you’re a whale-hunting Greenpeace supporter. In polite company, it gets you a lot of pointed questions, followed by a distinct lack of future polite company. I stumbled on this book, because, like many people my age, I’ve been jamming my tongue onto the very same two-pronged fork at dinner parties for years. I’m old enough to remember the stultifying mouldiness of socialist dogma and managed markets consensus in the seventies and early eighties, as well as the cold heartless vacuum of Thatcherite/Reagan economics that gutted it. I like free markets because they remind me of all the best new ideas in my lifetime: decentralised, individualist-driven and reciprocal. On the other hand, the distance between that fast-moving, can-do solution space and the defensive flailing of the fat-catted, smug, Tessier-Ashpool plutocrat-run oligopolies you see on CNBC implies to me that free markets are about as far from the real world as the communist utopia was from East Germany, 1988.
+
+Carson manages, as no other author I’ve read, to mesh these left and libertarian together. To do so, he has to stitch and mend much of the traditional narrative of both. Organization Theory reads, in parts, like one imagines the rest of Emmanuel Goldstein’s Book in 1984 might read: a rapid and abbreviated account of an centuries-long ahistorical and ongoing atrocity where no-one is quite on the side you imagined.
+
+But this is no secret conspiracy. Carson, as the book’s title implies, is a theorist of the self-defeating nature of conspiracy: of organizational reaching too large to survive on a human scale, but too big to fail. Here, history is a repeated farce of correct economical instincts overridden by the temptation to take a coercive shortcut. Merchants commandeer the state and force land-enclosure as the quickest method to leverage labor and capital into the free market, thus guaranteeing the decrepit market inefficiency of both their labor exploitation and land use. Free trade globalists use military power to pry open up international markets, thereby subsidising trade with one-sided externalities that benefit only crony corporations. Progressive reform shores up the very cartels they seek to unseat, just at the point that those monopoly’s internal contradictions have begun their own demise. Well-meaning bureaucrats devastate working-class self-organization by their professionalization of social welfare. Management fads take obvious truths about incentive and sabotage in the workplace and turn them into saccharine parodies of real reform.
+
+The results of this are an obsession at the top with targets that can be measured and an indifference to local understandings of how work may best be done. Profitability crises are managed by thinly-veiled attempts to make people work harder for less, by “downsizings” that cut measurable costs while destroying intangible patterns of human capital, greater incentives to management to restore profitability, and an interest in fad management theories that talk of “empowerment” and decentralised control, but are just shifts in legitimising ideology to jolly the workers along.
+
+Strikes and other forms of industrial action should not be seen as mindless wrecking, or attacks on property or violations of contract. Rather, they are often attempts by the workers to claw back some of the humanity stolen by them.(Emphasis mine).
+
+You see? This is a book that can turn even die-hard libertarians wobbly.
+
+Like Gabb, I don’t necessarily agree with every pinion that Carson meshes together to form his argument. The problem with being a left-libertarian is that it’s pretty much idiosyncracy squared, so Organization Theory’s conclusions are almost guaranteed to have something you’ll disagree with: worker-owned production, free contracting, steroidically strong unions, no public transport subsidy, land property reform, FidoNet (yes, FidoNet).
+
+But for all its sprawl, Organization Theory is the first book I’ve read in a long while that, while it only occasionally tangentially touches my domain knowledge, nonetheless manages gets the facts and policy implications right every time. I’ve read technical articles that have got both the details and the gist of the United State’s IP provisions in its Free Trade Agreements wrong (hint: they have nothing to do with free trade). And rarely have I seen anyone make the link between DeCSS and the lack of innovation in the DVD market since its introduction, let alone in the same volume as a detailed discussion of soil management (a gardener of my acquaintance says he got that right too). It’s one of those books where, if you disagree, you start scribbling in the margin. And when you agree, you start cutting and pasting into the top of your quotes file, and the bottom of your email sig.
+
+And you’d be perfectly free to do so. Let me also point you to the draft PDFs of the book itself, which is copyrighted under the “Woody Guthrie license” (“anybody caught quoting or copying this book without our permission will be mighty good friends of ours”).
+
+I’m still processing what I’ve read, and I’m sure I’ll end up re-processing and critiquing it here. In the mean time, I hope Carson’s book gets many more good friends, and worthy opponents. We’ve all had these thoughts about the inefficiency and the cruelty of the modern firm and the modern state. Perhaps instead of blindly picking one to support, we should consider the ties that bind them together.
+
+All of these conversations I’ve been having online (as opposed to the dramatic monologues here) have had me thinking about the nature of online discussion, and confronting my own behaviour in them.
+
+What are you like when you’re deep into an argument online? I have two sides: the one which you can see with my postings, which are long, mostly fiercely polite, quasi-grammatical, and, if I may say so, devastatingly reasoned.
+
+You have to imagine me writing these, though, pacing around madly in my bedroom, muttering little speeches to myself and visualizing the horrible death of my correspondent in a hail of unavoidable saucepans. Also I drool, but only a little bit, and only from the mouth.
+
+Is everyone like this? I don’t know, because people don’t like to talk about it. Recently, I’ve been looking at how people manage their own emotions when discussing online. It’s complicated, because the unwritten rules of much online discussion is that “if you emote, you lose”, and others that “if you emote, you win”. Either way, bringing emotions into it changes the game. But what the hell does winning and losing mean?
+
+People talk about the disrespect and ferocity of online flame wars. I think it’s about audience. I think the novel nature of online discussions is that you have a passive, silent audience out there. I think that’s far significant than all that talk of anonymity, or the death of civilized discourse.
+
+The closest equivalent to Internet discussion forums for me when I was young was Paddy, who I lived with. Paddy was a man who could argue for hours without coming up for breath. You’d say your triumphant logicbuster, and magically by the time you’d finished, he’d already have (verbally) posted a five page reply up in your face. I remember one night when I got so mad with him for his relentless logical verbal one-upping that the only snappy come-back I could devise with was to quietly leave the room, go upstairs to the bathroom, spray my entire face with shaving foam so I looked like a giant Michelin head, and then creep up behind him and go “ARRGH!”. I hold that I won that argument squarely and fairly. (You occasionally see this rhetorical device at Prime Minister’s Question Time.)
+
+Anyway, what was annoying with Paddy, as I finally got him to admit one day, was that he wasn’t trying to convince you he was right: he was trying to convince a mysterious third-party.
+
+There was no third-party in our arguments. When we got started both of us could empty a room faster than karoake-ing opera singer.
+
+But on the public Internets, you’ve always got an eye to the third-party. Every talk you see online has an imaginary crowd around it, imaginarily clapping or stomping. Either way, you can’t just communicate these side-line emotions with the person you’re talking to, except by stumbling off into private email. Which is usually about as calming as going outside the bar for the fight. Actually, private email isn’t even private, because there is always this sense it will be magically reforwarded into the public view, exposing your vulnerability to the same audience.
+
+Every discussion is a group monkey dance.
+
+For a moment, climbing out of the too-fresh sunshine and with the taste of a farewell Guinness still on my tongue, slumping into the creaky old couch in the slightly grimy, Noisebridge to write something from scratch, San Francisco felt like Edinburgh in August, a day before the Festival.
+
+Edinburgh for me was always the randomizer, the place I hitched to every year, camped out in, and came out in some other country, six weeks later, with hungover and overdrawn, with a new skill or passion or someone sadder or more famous or just more fuddled and dumber than ever.
+
+Today was my last day at EFF. Just before our (their? Our.) 20th birthday party in February, where I had the profoundly fannish pleasure to write and barely rehearse a 30 minute sketch starring Adam Savage, Steve Jackson, John Gilmore, me in my underpants, and Barney the Dinosaur, I callously told them I was leaving them all for another non-profit. We commiserated on Thursday, in our dorky way, by playing Settlers of Catan and Set and Hungry Hippos together. They bought me money to buy a new hat. I logged off the intranet, had a drink, and wandered off into a vacation.
+
+In April, after a couple of weeks of … well, catching up on my TV-watching, realistically … I’ll be kickstarting a new position at the Committee to Protect Journalists as Internet Advocacy Coordinator.
+
+I’ve known the CPJ people for a few years now, talking airily to them about the networked world as they grimly recorded the rising numbers of arrested, imprisoned, tortured, threatened and murdered Internet journalists in the world. Bloggers, online editors, uploading videographers. Jail, dead, chased into exile. As newsgathering has gone digital, it’s led to a boom in unmediated expression. But those changes have also disintermediated away the few institutional protections free speech’s front line ever had.
+
+CPJ has incredible resources for dealing with attacks on the free press on every continent: their team assists individuals, lobbies governments at the highest levels, documents and publicizes, names and shames. They were quick to recognize and reconfigure for a digital environment (you have to admire an NGO that knew enough to snag a three letter domain in ’95). Creating a position for tackling the tech, policy and immediate needs of online journalism was the next obvious step.
+
+The question I had for them in my interview was the same that almost everybody I’ve spoken to about this job has asked me so far. On the Internet, how do you (they? We.) define who a journalist is?
+
+The answer made immediate sense. While “journalism” or “newsgathering” or “reportage” as an abstract idea might seem problematic when cut from its familiar institutions, and pasted into the Internet… nonetheless, you know it when you see it. When someone is arrested or threatened or tortured for what they’ve written, if you can pull up what they said in a mailreader or a browser, it really doesn’t take long to identify whether it’s journalism or not.
+
+What’s harder is untangling the slippery facts of the case — whether the journalist was targeted because of their work, or other reasons; whether it was the government or a criminal enterprise that did the deed; where the leverage points are to seek justice or freedom.
+
+In those fuzzier areas, in the same way as EFF uses its legal staff to map the unclear world of the frontier into clear legal lines, CPJ uses its staff’s investigative journalist expertise to uncover what really happened, and then uses the clout of that reinforced and unassailable truth to lobby and expose.
+
+Honestly, I’m still only beginning to map out how I might help in all this. I spent a week last month in New York where CPJ is based, listening to their regional experts talk about every continent, all the dictators, torturers, censors and thugs, all the bloggers and web publishers and whistleblowers.
+
+I know I am starting on that ignorance rollercoaster you get when striking out into new territory. I can tell these people about proxies, AES encryption and SMS security, but I still can’t pronounce Novaya Gazeta, or remember what countries border Kenya. You surprise yourself with how much old knowledge becomes freshly useful, at the same time as you feel stupid for every dumbly obvious fact you fail to grasp.
+
+I think part of my usefulness will come from writing more, and engaging more with the communities here I know well to explain and explore the opportunities and threats their incredible creations are creating today. At the same tie, I’m already resigned to taking a hit in my reputational IQ as I publicly demonstrate my ignorance (my friends in Africa and Russia are already facepalming, I can tell). Hope you’ll forgive me.
+
+In the mean time, I’ll be setting up my monthly donation to EFF. I’ve said it before and I’ll bore you again, EFF are an incredible organization, made up of some of the smartest and most dedicated people I’ve ever met. I smugly joined in 2005 thinking I understood tech policy, and spent the next few years amazed at what it was like to live as the only person who didn’t have an EFF to help me understand what I was looking at and what to do about it. I guess I finally got the hang of juggling five hundred daily emails, a dozen issues refracted through dozens of cultures across the world. And I guess that’s aways the cue to switch tracks and reset to being dumb and ready to learn again.
+
+Incidentally, EFF is looking for an IP attorney right now. I don’t know how many lawyers read this blog, but if you know a smart IP legal person who wants to randomize their life for the opportunity to become even smarter for a good cause, get them to apply. They won’t regret it, not for a minute.
+
+This year, I have a really good idea, which at some point I must write down properly. It’s such a good idea, I tried to pitch it to SXSW as a keynote. (It’s okay, you can’t vote any more.)
+
+This raised a problem: how do you tell the SXSW people “Look, I’m not a wanker or anything, I just think I could give a good keynote?”. Because, really, if you’re pitching yourself for a SXSW keynote, I think you’ve pretty much established a high Bayesian prior of being a wanker.
+
+And what I ended up writing to the SXSW people, in the same gabbling way as those letters you write to the exam marker when you have nothing to say and two hours more of examination time, was a sort of spirited defence of why they hadn’t heard of me. I can’t remember what I wrote, but I think I may have said that I’d spent the last few years being “economical with celebrity”.
+
+But the thing is, the more I think of it, the more it’s true. I have this internal governor of fame, which I crank up and down depending on how threatened I feel. I’d already taken a strategic risk in even pitching the keynote. I remember thinking to myself “Yeah, I could do this, I think, without being universally reviled.” And at this point, I’m actually quite proud of my ability to surf obscurity, apparently on command.
+
+Nothing brought home the value of doing this as joining Google Plus fairly early on. I’m not proud of this — I think I got an invite from Skud (who ironically is now the Neo of G+, as far as I can see, and was hunted down by Google assassination bots until she fleed to Australia, where the bandwidth caps mean that every house has a protective robots.txt file).
+
+But one of the side-effects of joining early is that you get thousands and thousands of followers, out of a fairly obvious founder effect I’m sure a lot of them are just spam accounts, but because it’s G+, you can’t tell which are the spam accounts because they’re all got names like “Reginald McFarlane” and “Evita Tavistock”. It’s a civilised place in that respect. But unfortunately, while G+ encourages spambots to at least adopt WASPy names, it transformed me — me of all people! — into a horrible, horrible person.
+
+The problem is this: if I had blogged this entry on G+, the comments would have instantly be full of people either asking me what Bayesian probability was, or arguing with me about whether I’d used it properly. That and/or “founder effect’.
+
+Let me say now that this is not one of those debates about civility online, and the rights of pseudonymous people, and whether it’s your fault you have such horrible commenters and such. I have different obsessions.
+
+And let me also add that now I have touched elliptically on all of those topics, if this was G+ we’d end up talking about those topics instead, also.
+
+This is an allied issue, which I still don’t think people pay enough attention to; which is that if you have seven thousand people following you, a good six thousand of those are going to be people you don’t particularly like. Even if you were Jesus, you can’t love those people. (And actually if you read the Gospels, you can see that Jesus is a pretty good example of this. He spends his whole time going WTF in the comment threads of his own parables. WTF, Peter, did you even RTFP?)
+
+If they comment all over your posts, you will end up hating them, and shortly, mankind.
+
+The problem, as ever, is — how do you pick out the other thousand? Especially when they keep changing?
+
+I firmly believe that one of the pressing unsolved technological problems of the modern age is getting safely away from people you don’t like, without actually throttling them to death beforehand, nor somehow coming to the conclusion that they don’t exist, nor ending up turning yourself into a hateful monster. And that this problem invisibly creeps on people as their level of fame increases. And that the Internets continues to be amazingly good at randomly bestowing non-linear amounts of fame on people, in a remarkably well-distributed way.
+
+Which comes to why I’m writing here. There’s a good chance – a good Bayesian chance, my friend – that you’ve been whittled down in some way. I’m hoping you’ve found this because I’ve been stuck in your RSS reader since whenever it was that RSS was hip (2004?). I’m pretty confident that you’re reading this because we have something better in common than just sharing the same web browsing protocols. Unless somehow I’ve accidentally crafted link-bait. Shit, well, fortunately my server crashes whenever I do that. (Yet another great reason to self-host!)
+
+It’s a stupid way to filter people, but I really don’t know how else to do it, short of just posting this to my friends. Which of course is exactly what you’re supposed to do on Google+, via some sort of endless pal-pruning interface.
+
+But really, posting public or private isn’t a question of narrow strategy, it’s a question of personality. I’m not going to post privately, am I, because, really, what’s the point? I clearly crave having this linked to by millions of people, even if some of them might not say the right things.
+
+Similarly, scores of my friends in their private Twitter accounts agonize over every added follower, and every one who leaves. And people of those two personality types will just spend the rest of time lecturing the other on how they should be more private, or how they should spurn obscurity. We both want our audiences hand-picked, we just don’t want to be our hands doing it.
+
+Well, anyway, what I meant to post was that I have a ton of writing to do in the next few weeks, and the only way I know of writing more, is to write a lot more, so hopefully you’ll see me here more often.
+
+And that you’re all my special friends, but you knew that.
+
+Be sure to post something really dumb in the comments.
+
+I think about Steve Jobs these days on average about once a day. I’d like to pretend I think about Apple, because I could then say that it’s because I’m pondering the future of the post-PC world, and get to stroke my chin in a punditly fashion, but it’s mostly about Steve Jobs.
+
+One of the Jobsian moments I’ve thought about a lot is from this Walt Mossberg interview (back when Steve was only talking publicly to people called Walter). In this clip (starting at 0:36:41; it should jump straight there), Jobs talks about the origin of the iPad, and mentions how he gave the prototype tablet hardware to “one of our really brilliant UI folks”, and they created inertial scrolling and rubber-banding.
+
+Honestly, I’ve thought about that one really brilliant UI person a lot since that interview. I wondered what it must be like to have created part of the iPad’s interface, but never to be really be known as the creator of this thing, or even co-creator. I think about movie credits, and how I sit around until they get to the system administrators, because it’s still a novelty to me that films have system administrators, and that they too get a credit. (I also love that in Silicon Valley, sometimes, when you got to this bit in the film on premiere night, there would be this little cluster of cheers from a corner of the theater).
+
+I’d think of the previous obscurity of people like that, and the little growing embers of fame that started glowing when people like jwz and Andy Hertfeld could actually speak to you, rather than just be sealed names in an About box somewhere. And, like much of Apple, I couldn’t quite work out whether the return of the impresario auteur in the form of Jobs was a throwback to some earlier age of Peter Norton and Dan Bricklin headliners hiding a relatively anonymous team, or the future. Was it that engineers had got too much power, and were going to get eclipsed? Or was it that individual geeks had had a brief moment of uncharacteristic rockstarriness, and there would be a return to the mean of shy, backgrounded engineers working on projects far vaster than them?
+
+As anyone who has heard me speak recently knows, I’d be happy with geeks getting a little less power in the world, or at least realising the ramifications of the power and status they currently do wield. But I think I’d feel a little saddened if their ideals or goals were subsumed into the will of someone else, or a corporate direction.
+
+Anyway, I don’t think Bret Victor was the engineer that Steve Jobs no-name-checks in that interview. Apple employees aren’t entirely without credit, and looking at the inertial scrolling patent, I’d guess that maybe it was Bas Ording who built that first demo. The time line doesn’t work either — Victor wasn’t around at Apple when those first experiments were going on.
+
+But in this video, Victor, who used to work for Apple, not only made me feel like he embodies in his work all the best bits of the iPad’s innovation, but also the example of principled, individual, direction that I miss from never meeting or hearing from Apple’s engineers.
+
+If you don’t see a video up there, you can visit it directly here.
+
+It’s an hour long, but if you’re like me, you’ll be drawn in by the first fifteen minutes, and then be surprised and heartened by the last fifteen.
+
+In the last day or so, I’ve thought a lot more about Victor and the role models he cites than about Steve Jobs, and I think that’s a healthy thing for me. It sounds like it was a healthy thing for Victor too.
+
+It was in the main room of CCC in 2006, and Aaron and Peter and I had just had a wide-ranging discussion on Wikipedia’s WP:AUTO guidance that people shouldn’t edit their own Wikipedia pages. For pernickety rule-followers with bad faith motives, it was trivially circumventable, of course: one could simply enter a pact to edit one another’s Wikipedia pages. We tried to work out ways to improve it, drill down into how it had arisen, eke out what it meant as a rule about Wikipedia and systems like it. How it could be gamed; how its spirit could be better defended.
+
+Somehow, though, in middle of that deep discussion, we ended up editing each other’s wikipedia pages. In an impromptu pact, we edited each other to death. Aaron, Wikipedia suddenly noted, sadly died in an elephant stampede. I’d died years ago, apparently, but no-one had noticed until now.
+
+Both entries were swiftly reverted, of course, with the long-suffering tolerance of Wikipedia’s guardians. Giggling with the transgression, we celebrated our return to life. At the time, I confessed to a momentary fear that as he edited my page, I might suddenly vanish.
+
+Last night, I checked Twitter one last time, and caught people’s early elliptical references to Aaron. Panicking, guessing already, I jumped out of bed and searched for his name. His Wikipedia snippet came up first, with a new date where I had edited the old.
+
+Almost everyone who has spoken about Aaron has spoken about his genius, his extraordinary impact, his youth, his depression and his troubles. I want to just say, very briefly, what Aaron would have wanted me to say, which was he was also very very funny.
+
+He never had the mock seriousness one associatiates with precocious children. He was a child prodigy who understood the ridiculousness of being a child prodigy. It was one of the reasons why he seemed so grown-up.
+
+Like many of us, being funny was how Aaron got to be a kid again. He took on so many responsibilities, and he seemed often so unable to shrug them off. Sometimes he could though, and when he did, he would laugh so contagiously, and be so funny. When Ada came along, he played with her a lot, and delighted in being able to just riff with her on crazy, silly stories. Accustomed to being the youngest person in the room, he loved seeing a new generation emerging, perhaps a generation that gave him more hope than the ones he’d seen through so effectively.
+
+When I heard, I went offline, as Aaron had done once. I knew, like Quinn knew, that the Internet was about to mourn his passing, and that it was more than I could take. Going online briefly now, every page I open has his name on it. Every tweet is someone’s memory of his help, his love, his fears.
+
+Aaron’s art was an amazing ability to focus on the truly important. When he left, just as when Len left, he left an obligation on the rest of us to keep what each of us have of him, and put it to good use. Between us, I believe we still have a massively parallel, distributed version of Aaron, one unique part of his life shared with each of us alone. The part I’ll remember for us is just how funny he was, and how serious change sometimes requires a light touch, and a sense of the absurd.
+
+But not now. Nothing’s funny right now. Now I have to go tell Ada. It feels like asking her to grow up too fast. And that seems such a crazy legacy for Aaron to have left any of us.
+
+(Update: We talked. Ada cried, then we hugged, then Ada suggested we have a goodbye party, with ice-cream and sprinkles and a movie, and make a board where we could pin all our memories. We laughed at funny he was. Aaron taught her so well.)
+
+I’m tentatively excited about keybase’s new filesystem, but I wonder if some of that excitement is simply because their directory structure — where I have a /keybase/public/<identifier> hierachy that can be mounted by anyone, and a /keybase/private/<me> folder that is synced only between machines I attest as controlling — maps so well to the structure I’ve been trying to use in my own home directories for, gosh, over a decade.
+
+The top-level directory in my ~danny/ has a Private and a Public folder. The Private directory is encrypted, and is linked into by a menagerie of symlinks whenever I find something that I wouldn’t want the world to see, from configurations to tax documents. The Public folder, in theory, contains everything I wouldn’t care the world seeing. My ideal was that I’d just share ~/Public on a webserver, and I’d try to err on the Public side. In practice, I’ve never actually been brave enough to open up all of ~/Public. Too much private stuff gets emitted, even accidentally. As I was writing this, for instance, I realized that I had half-written a script that could be used to derive a relatively important password, and it was still slumped around in Public (I’ve always tried to keep all my ongoing code repositories on the Public side). Just the idea of auditing the vast stash that has mounted up in there has lead to me growing ever more cautious.
+
+I wish there was some middle ground between those two folders. But there isn’t, and that’s the world we live in. Unless I should mkdir ~/Obscurity one of these days.

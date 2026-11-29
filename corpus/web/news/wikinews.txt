@@ -1,0 +1,873 @@
+A technology entrepreneur in northeastern Washington asked a doctor to implant an RFID chip into his hand in order to experiment with the technology. Amal Graafstra, who runs a technology company in Bellingham, WA, asked a doctor to place the chip under the skin of his left hand, and posted pictures of the procedure to the photo-sharing site, Flickr. Graafstra plans to use the chip for keyless entry to his car, home, or as a login for computer systems.
+
+Implanting RFID chips is a relatively old technology. Professor Kevin Warwick of the University of Reading, UK implanted a 23mm RFID chip into his left arm in August 1998. It allowed him to open doors and turn on the lights in a room as he entered. Further European research in the area was recently dealt a blow when the European Group on Ethics in Science and New Technologies made a presentation to the European Union raising privacy concerns over the potential for such chips to be used to track members of the public.
+
+In mid-2004, about 160 Mexican officials received RFID implants for security purposes, and scientists in the past have implanted themselves with such chips for research purposes. In October 2004, the U.S. Food and Drug Administration (FDA) approved the implantation of Verichip technology for medical purposes.
+
+An implantable RFID chip is a minuscule capsule containing a microchip and an antenna, all enclosed in glass. The chip that Mr. Graafstra had implanted was 12mm long and 2mm in diameter — about the size of a grain of rice. RFID chips work by storing a unique identification number in the microchip. This number can be retrieved by a special RFID reader that is held within close proximity. Graafstra notes that his chip can be read from a distance of about 2 inches (5cm), and only provides the single identifying number.
+
+Describing himself as a long-time tinkerer, Graafstra's comments do not show much of a hesitation to perform this process. "I like to mod things, and I guess it was only natural that it extended to my own body," he wrote in an email to Wikinews.
+
+Graafstra appears to have been impressed by the process, too. "It was odd feeling it [the chip] being pushed under the surface of my skin... without feeling pain, I was able to really get a feel for just how utilitarian our bodies actually are and how... separate the skin layer really is from the muscle layer under it," he told Wikinews. He was able to use his hand to perform technical computer maintenance just an hour after the procedure.
+
+RFID is a controversial technology. Privacy advocates fear that the technology might be abused by governments and used to track people. Microchip implants have been used for years for tracking lost pets.
+
+The pictures that Graafstra posted spurred commentary in the blogosphere, with some assuming that the pictures — or the process — were faked. Graafstra denies this, and posted a short video of himself triggering the RFID reader with a swipe of his hand.
+
+Three bomb explosions have hit London Underground trains, and a further bomb destroyed a bus in the city centre. The Metropolitan Police Service has initially confirmed that 33 people have been killed in the four explosions on London's transport system this morning, and said the overall number of wounded was as high as 700, in what are believed to be terrorist attacks. (See later reports in the box at the side for later announcements made on following days.)
+
+The first reports were of an explosion at 08:49 BST (UTC+1) on the Hammersmith & City Line between Liverpool Street station and Aldgate East. Explosions also occurred on a train between King's Cross and Russell Square and another at Edgware Road. The explosions are currently being reported, and described by Prime Minister Tony Blair, as being "terrorist attacks." Traces of explosives were found at two of the sites according to the BBC.
+
+Scotland Yard has confirmed one explosion onboard a double decker red London bus travelling south outside the British Medical Association on Tavistock Square. Police cannot confirm whether this bomb was intended for another train and accidentally detonated aboard the bus instead.
+
+Pundits are speculating the attack was co-ordinated by al-Qaeda. Dr. Shane Brighton, an intelligence expert at the Royal United Services Institute for Defence, claims that, "If what we are looking at is a simultaneous bombing — and it does look like that — it would very certainly fit the classic al Qaeda methodology." Two militant Islamist groups are reported to have claimed responsibility for the blasts.
+
+In a special news conference at 15:30 BST, July 7, Deputy Assistant Commissioner Brian Paddick of the Metropolitan Police confirmed 33 fatalities so far, 45 critical/serious injuries and approximately 300 minor injuries.
+
+At 08:51 BST a bomb exploded on a Circle Line Underground train 91 metres/100 yards into the tunnel from Liverpool Street. Seven are known to be dead.
+
+At 08:56 BST a bomb detonated on a Piccadilly Line train between King's Cross and Russell Square. Twenty-one are dead; it is believed more bodies remain in the tunnel, which is one of the deepest on the Underground network.
+
+At 09:17 BST a bomb exploded on another Circle Line train between Edgware Road Station and Paddington. The blast blew a hole in a wall, and another train was hit by debris from it. A third train is also involved. Five are known to be dead.
+
+At 09:47 BST a No. 30 bus (Hackney - Marble Arch) blew up at the junction between Tavistock Square and Woburn Place outside the BMA building. It has been estimated that thirteen people died.
+
+Earlier, quoting the Associated Press, Yahoo News had reported "at least 40 people were killed and more than 350 wounded". Also, the same report says "two U.S. law enforcement officials said at least 40 people were killed".
+
+Several hotlines have been set up for those concerned about friends or relatives. A list of these numbers are below. The agencies setting up these hotlines stress that callers should try to reach their friends or relatives first before contacting the hotline. In addition, to prevent swamping, they also have asked that only genuine callers use the hotlines.
+
+The first reports that came in were from London's Liverpool Street station talking of an explosion on the Metropolitan Underground line and the station being evacuated. Later a BBC and a Wikinews reporter spoke of a bus being destroyed by a bomb blast in Tavistock Square outside the British Medical Association offices.
+
+The initial reports of explosions were believed to have been the result of power surges. This was because the first indication of any disturbance was the opening of circuit breakers in the Underground, which was observed in the control room. This is usually due to a power surge, but in this case the actual cause was damage to the track circuits by bombs.
+
+At approximately 10:50 BST reports were made that there was an additional, as yet unidentified explosion along Houndsditch, near Liverpool Street Station. Police were also warning pedestrians at Russell Square that a series of controlled explosions would be made shortly.
+
+BBC News 24 has reported additional unspecified incidents at Brighton, Luton, and Swindon. These stations have been closed and there has been no official confirmation of the nature of the incidents, if any actually occurred.
+
+The Metropolitan Police Commissioner, Sir Ian Blair told London Live that there have been "events" at Edgware Road, Kings Cross, Liverpool Street, Russell Square, Aldgate East and Moorgate.
+
+At 11:30 BST (UTC+1) St. Mary's Hospital released a statement that they have admitted 4 critical, 8 severe and several minor injures. Injuries are limb damage, cuts, burns, head injuries and chest problems.
+
+The exact causes of the explosions are still unknown. Initially, it was thought that it was some technical fault. However, the police later suspected terrorist attacks. Police are still unsure if the bombs were simply left in packages or whether there were some sort of suicide attacks.
+
+According to the Associated Press, a senior Israeli official said Scotland Yard told Israel minutes before the explosions that it had received warnings of possible "terror attacks". Sky News says this has been denied by Scotland Yard. Sir Ian during his interview with Sky stated that there had been no specific intelligence.
+
+German news magazine Der Spiegel (as well as unconfirmed information from CIA) has reported that a letter from an organization calling itself "Secret organization - Al Qaeda in Europe" has appeared, claiming responsibility for the bombings. See our related story for more details.
+
+A broadcast interruption on MTV Thursday at 16:00 UTC said a group naming itself "Al Jihad Network in Europe" claimed responsibility for the bombings.
+
+A police spokeswoman has confirmed two deaths at Aldgate station. Television and radio reports are now saying there have been four separate incidents with up to 150 casualties, speculating that the blasts may be related to terrorist activity.
+
+The Associated Press is reporting that a US law enforcement official has put the toll at 40 killed.
+
+Emergency Services press conference at around 15:15 BST (UTC+1) confirms at least 33 fatalities, not including those resulting from the incident on the number 30 bus.
+
+The CBC reports at least 52 fatalities, including 17 from the incident on the number 30 bus according to media reports.
+
+It has been reported that in the early stages of the attack, information was only distributed to civilians within the center of London, and authorities had a specific policy of not providing information to the global media, in case any information provided to the media could be used by additional terrorists to target vulnerable locations during an evacuation procedure. This was probably partly to blame for the early confusion amongst the media.
+
+Emergency services are also attending King's Cross and Liverpool Street Station.
+
+The entire tube network and all buses within zone 1 have been suspended and many buses are now being used to ferry the 'walking wounded' to the hospitals. The underground will be closed for an indefinite period of time, but according to Fox News Channel United States, the closure will last at least for all of today.
+
+All emergency services are responding en-masse to a "major incident" and are responding only to life-threatening emergency calls. Patients are being turned away at hospitals to free room for those injured by the attacks.
+
+The London Congestion Charge has been suspended for the 7th and 8th of July.
+
+The Jerusalem Post reports that the Army was dispatched to seal off the Israeli Embassy as Israel's Finance Minister is present for a conference. The army have reportedly been involved with rescues at Covent Garden. Police have denied this report (originally made on Sky News).
+
+The police have cordoned off roads around Upper Woburn Place following a massive explosion on a bus in the vicinity. Traffic is at a standstill in many places in the capital. Defra's security branch are reporting that police are advising everyone in London not to use any public transport and the Cabinet Office are advising staff to remain in offices until further notice. A further email sent to all staff by Defra's permanent secretary indicates that Charing Cross and Waterloo mainline railway stations have been closed down for police searches, and that other stations could close for similar reasons later today.
+
+As at 09.30 BST, Kings Cross Thameslink was experiencing delays and overcrowding but no serious difficulties.
+
+Businesses have been hit by the uncertainty of the events – the FTSE had fallen almost 3.5% by 11.47UTC ([1]), but started to recover a little by early afternoon. The value of the pound has dipped, and the London crude oil price has dropped. International markets are also suffering, with falls in share indexes felt as far as South Africa. See our related story for more details.
+
+According to Fox News Channel United States, all London schools are in lockdown and students are being kept in schools.
+
+The Authorities are asking people in London to stay where they are, indoors if possible. Take inside any bins or bags of rubbish they have left out for collection, providing they check their contents first. Arrangements are also being made for when schools finish as schools have been asked to keep pupils safe inside until the usual school closing time.
+
+The UK Highways Agency has stated that at the request of the police, the message "Avoid London - Turn on Radio" is being displayed on electronic motorway message signs on the M25 and other major routes approaching London.
+
+The US Homeland Security Department asked authorities in major cities for heightened vigilance of major transportation systems. Department spokesman Roehrkasse indicated that the department had not received any indications of plans that this type of attack is planned in the United States. Later, the department raised the terror alert level to orange. See our related story for more details.
+
+A joint statement of the G8 leaders was made by Tony Blair at a press conference, also attended by US President George Bush and Russian President Vladimir Putin. See our related story for more details.
+
+The Queen and many other world leaders have also issued statements. See our related story for more details.
+
+Marking the anniversary of an incident at Tak Bai police station which led to 78 people suffocating while being detained by the Thai army, relatives of the deceased plan to file a lawsuit with the Pattani provincial court seeking 80 million baht (approx. US$2 million, 1.6 million euro) in compensation.
+
+Utt Bueraheng, the lawyer representing the families is confident they will win their case as an investigation into the incident took some disciplinary action against involved senior officers.
+
+The suit will name the Thai Defence Ministry, Army, Royal Thai Police Office, Interior Ministry, and Narathiwat provincial authorities as defendants. Earlier in the week other lawsuits were filed in relation to the incident; in all cases the named defendants are the same.
+
+The Tak Bai incident is one of the most publicised events of the South Thailand insurgency. On October 25, 2004 six local men were arrested, accused of supplying defence force weapons to insurgents. Villagers organised a protest, demanding that the police release the accused. Instead, the police called in army reinforcements who used tear gas and water cannons on the crowd; shooting started, and seven people were killed.
+
+Hundreds of local citizens, mostly young Muslim men, were arrested. They were made to strip to the waist and lie on the ground. Their hands were bound behind their backs and later in the afternoon they were loaded into trucks to be taken to an army camp where they were to be detained. The prisoners were stacked on top of each other in the trucks, and by the time the three-hour trip to the camp was completed, 78 men had suffocated in the heat.
+
+The incident provoked widespread protest, not limited to Muslims in the south. Many non-Muslim Thais were shocked by the army's behaviour. However the Thai Prime Minister, Thaksin Sinawatra, gave his full support to the army and until these lawsuits were brought, very little disciplinary action had been taken against those responsible. Thaksin's response in defending the army's actions was to say the men died, "because they were already weak from fasting during the month of Ramadan."
+
+The lawsuits brought earlier this week against the five state agencies seek a total of more than eighteen million baht (approx. US$ 440,000 or 370,000 euros) in compensation. The first lawsuit was filed on behalf of relatives of five of the seven protesters killed outside Tak Bai police station; this suit seeks 5.8 million baht. The second lawsuit was filed by a group of seventeen of the protesters who were injured in the clash with police and security forces; this suit seeks 12.4 million baht compensation for injury and loss of property. All of the lawsuits have been brought with the assistance of the Law Society of Thailand.
+
+The aftermath of the Tak Bai incident saw many of the protesters seeking asylum in neighbouring Malaysia. Recently forty of those who had fled across the border returned after they had been given assurances by authorities regarding their safety.
+
+The leadership of the insurgents remains unclear, with no clearly identified organisational structure, or announced objectives. However, there have been separatists in the former Malay sultanate since the 1930s. Under military rule, they were firmly suppressed and only since early 2004 has violence flared in the troubled provinces. The government reacted to this by declaring Martial law in January of 2004.
+
+Despite the imposition of Martial law, attacks on police, government officials, schools and military compounds continued unabated. This prompted the Prime Minister to introduce an executive decree for administration in emergency situations early in 2005. Additional troops were dispatched to the troubled provinces bringing the total in the area to 30,000; however, lack of counter-insurgency training and experience meant they have done little in the way of quelling the violence. In the past six months the army has reported that 298 have been killed, and over 300 injured in attacks. The estimated total killed since the start of 2004 is claimed to be over one thousand.
+
+Supporters of convicted Australian drug trafficker, Van Nguyen, gathered outside the State Library in Melbourne yesterday to display thousands of messages of opposition to his death sentence.
+
+Callers to talkback radio in Melbourne were overwhelmingly against the death penalty of Nguyen, who immediately admitted his guilt and has cooperated with authorities since being caught smuggling heroin into Singapore. Many called for a boycott of Singaporean products.
+
+25-year-old Nguyen was arrested at Changi Airport in 2002 for carrying heroin and sentenced to death in March. Nguyen claims he carried the 396 grams of heroin strapped to his body in an attempt to pay off his brother Khoa's $30,000 legal debts.
+
+The Singapore government have announced they will execute Nguyen at dawn on December 2nd. Singapore President S. R. Nathan rejected Nguyen's clemency four weeks ago. The Melbourne salesman was sentenced to death under Singapore law which determines a mandatory death sentence for anyone found guilty of possessing 15 grams of heroin or more.
+
+Nguyen's mother was informed on Thursday by registered mail from the Singapore prisons service of the execution date. The letter stated that she should start making funeral arrangements. She will get to see her son in the three days leading up to the execution.
+
+Despite repeated pleas for clemency from many thousands of supporters; religious groups; human rights organisations; the Pope; and the Australian Government - including Prime Minister, John Howard - Singapore officials have said Nguyen's execution is irreversible.
+
+Mr Howard had argued that Nguyen should be spared, citing mitigating circumstances in his case which pointed to the fact that he was not a serial drug trafficker but had merely been trying to pay off his brother's debts.
+
+The Victorian Attorney-General, Rob Hulls, says the Singaporean Government has shown no compassion whatsoever in its treatment of Van Nguyen and his family.
+
+"What's happening is brutal, is inappropriate. I, and the Victorian Government, vehemently oppose the death penalty in any circumstances", he told ABC Radio. "This is a young kid who has assisted the police all the way... In any other country, he would get a discount in relation to the penalty. But because there is a mandatory death penalty for drug offences in Singapore, this young man may well be executed. It is just grossly inappropriate."
+
+"Singapore maintains that capital punishment is a criminal justice issue; it is the sovereign right of every country to decide whether or not to include capital punishment within its criminal justice system," a Foreign Ministry spokesman said.
+
+Singapore argues that there was no international consensus that capital punishment should be abolished. At the most recent meeting of the UN Commission on Human Rights, 66 countries dissociated themselves from a resolution calling for the abolition of capital punishment.
+
+Prime Minister Lee Hsien Loong affirmed Singapore's position by saying that it has to "stand firm on drugs to protect its citizens from the scourge and to ensure the country does not become a conduit for the trafficking of illicit drugs."
+
+In reply to a letter appealing for clemency from his Australian counterpart Alexander Downer, Singapore Foreign Minister George Yeo said: "Mr Nguyen imported almost 400gm of pure heroin which would have supplied more than 26,000 doses to drug addicts."
+
+No one will be permitted to see Nguyen on the morning of his execution. His body will be released to his mother.
+
+On Thursday, a letter informing Nguyen's mother of the Dec 2 date was accidentally sent earlier than intended by the Singapore authorities. As a result, Australian Prime Minister John Howard was caught offguard when asked by reporters on Thursday if he knew that Nguyen would be executed on Dec 2.
+
+Australian Foreign Minister Alexander Downer yesterday admitted he had been told several days ago that a letter would be sent this week to Nguyen's mother. Mr Downer said his Singapore counterpart, George Yeo, had told him on Monday night, when they were both in Busan, that the family would be sent a letter which they would receive yesterday.
+
+"So the Singapore Prime Minister had assumed that the letter would arrive on Friday," Mr Downer said. "The letter arrived a day earlier than they had anticipated."
+
+Australian Prime Minister John Howard said yesterday the differences between Australia and Singapore over the planned execution of convicted drug smuggler Nguyen Tuong Van would not damage relations between the two countries.
+
+"It is not an issue where we agree but our disagreement on the treatment of Mr Nguyen is not going to contaminate the very good relationship between Australia and Singapore," Mr Howard was quoted as saying in an AAP report.
+
+Mr Lex Lasry, QC, who heads Nguyen's Melbourne legal team, recently told Singapore's high commissioner in Canberra that the "regime" of the mandatory death penalty would have to change.
+
+"At some point, the Singapore Government must realise as a First World country it can no longer continue to impose mandatory death sentences. They simply can't keep doing this to people," he said. He described as an "outrageous injustice" the Singapore law that denies lawyers the chance to argue to a judge why a client should not be hanged.
+
+"Let the rest of the world know we are not prepared to tolerate it and ultimately they will have to change their minds," he said.
+
+"Even if our client is executed as he probably will be, the campaign against Singapore's mandatory death sentence will continue," Mr Lasry said.
+
+Mr Lasry said the fight to save Nguyen would continue over the next few weeks.
+
+Nguyen Tuong Van may be the last person to face the hangman in Singapore after a review of execution methods in Singapore. The nation's chief hangman, Darshan Singh, has told prison officials he wants to retire, but finding a replacement has been unsuccessful. One of two candidates picked to replace Mr Singh was unable to complete his first execution. A second left the prison service.
+
+Mr Singh, a veteran of over 850 hangings, is reportedly unhappy with the new machinery, which is prone to malfunction. The Australian newspaper reports that Singapore officials have been studying other methods of execution and are considering the lethal injection technique used in the United States.
+
+The lethal injection method being considered by Singapore officials as an alternative is modelled on the procedure introduced in 1977 in Oklahoma. The prisoner is strapped to a gurney and an intravenous tube is inserted into each arm with a flow of harmless saline solution. At the warden's signal, 5g of sodium pentothal is administered, which renders the prisoner unconscious.
+
+It is followed by pancuronium bromide, a muscle relaxant that paralyses the diaphragm and lungs, and finally potassium chloride, which causes cardiac arrest.
+
+A series of large explosions have occurred close to Hemel Hempstead Hertfordshire, UK. The source of the explosions has been confirmed as the Hertfordshire Oil Storage Terminal (HOSL), Hemel Hempstead, known locally as the Buncefield complex. Up to 150 fire fighters are reported to be at the scene with 10 fire appliances and 1 specialist foamer.
+
+The first 'blast' was heard near Hemel Hempstead on Sunday 11 Dec at 6 am. Further smaller explosions followed at 6:24am , 6:26am, 6:30am. BBC News 24 reported an additional, fourth large explosion. Hertfordshire Police Constabulary are currently treating the explosion as an accident.
+
+Reports say the explosion, which registered 2.4 on the Richter scale, was heard as far away as Oxford, and Whitehall, Central London which is 60km (38 miles) away. Eyewitness statements report that the explosion was heard from at least 160km (100 miles) away and as far away as France and The Netherlands. Pilots reported noticing the blast from the North Sea and the West Country area of the UK. The M1 motorway which runs close by has been closed in both directions near the blast which is causing travel chaos as other roads become congested.
+
+Malcom Stewart, a BBC News24 eyewitness who is a tanker driver for the site has reported that the site supplies several oil companies and is a joint operation between Total UK and Texaco, it is also used by BP, Shell and the British Pipeline association. The complex is not a refinery but a storage facility for refined petroleum awaiting distribution to airports and filling stations. The eyewitness reports that the depot has approximately 20 tanks which can hold about 3 million gallons (11 million litres or 70,000 barrels) each. Another News24 eyewitness has just reported that he has seen at least 5 of these tanks on fire.
+
+The depot operates on a 24 hour basis and is split into 2 parts - aviation fuel and domestic fuel. A number of eyewitnesses have reported on UK news that the aviation fuel side appears to be the part of the site that has been affected.
+
+Local authorities were not immediately available for comment but there have been reports of casualties.
+
+Some reports on live television state that, "Several other neighbours said they did see a plane go into the depot." BBC News 24 were also discussing the idea a possible plane crash as the cause of the explosions. Hertfordshire police have now gone on the record to say that there is no plane involved (BBC News24).
+
+The police have issued a contact number 0800 096 0095 and asked that people do not call the emergency services in Hertfordshire directly unless it is an emergency.
+
+In addition to being an oil storage depot, it is a major hub on the UK oil pipeline network with pipelines to Killingholme Lindsey Oil Refinery (LOR), Humberside (10 inch), Merseyside (10 and 12 inch), Coryton on the Thames Estuary (14 inch) and Heathrow (6 and 8 inch) and Gatwick airports radiating from it.
+
+The disaster is believed to be the worst explosion at a petrochemical plant in the UK since the Flixborough disaster of 1974. Hertfordshire's Chief Fire Officer Roy Wilsher said: "This is possibly the largest incident of its kind in peacetime Europe."
+
+A firefighting press officer said that they are stock piling foam from neighboring regions for a prolonged attach which they hope will stop the spread of the fire, however, the inferno itself will have to burn out which could take between 24 hours and a few days.
+
+Despite the authorities saying that there is no need to panic buy petrol, filling stations have had above average queues since this morning and some small garages have ran out.
+
+Deputy Prime Minister John Prescott has visited the scene.
+
+Police are discounting the reports of a small plane being heard nearby just before the explosion.
+
+An oil industry specialist reported on BBC News that a vapour leak could have built up to explosive concentrations because of the ground frost in the area keeping vapour concentration at ground level. This would have resulted in a fuel-air explosion. Eyewitnesses report seeing vapour and smelling petrol just before the explosion, leading experts to speculate that there may have been a fuel spillage or vapour leak. A BBC News 24 interview with a petrol tanker driver, who was about to load his tanker at 6am, reported a cloud of mist rolling in from the tank farm area behind the loading bay. All electric lights were turned off and they were ordered to leave the site on foot. As he was doing so a blast blew him off his feet. In another interview a security guard in a nearby office building reported an unusual smell of petrol inside his building before the explosion.
+
+NASA is awaiting the arrival of very precious cargo from space.
+
+The Stardust Spacecraft is scheduled to land at around 5:12am (eastern time) on Sunday January 15, 2006. Onboard are dust particles that have been collected from the comet Wild 2.
+
+When the capsule gets to Earth and enters the atmosphere, at about 5am (eastern time), it is expected to put on quite a light show for folks in Northern California, Oregon, Nevada, and Utah. The capsule will look much like a shooting star going across the sky. The capsule will be traveling at about 12.8 km or 8 miles per second, fast enough to go from San Francisco to Los Angeles in one minute. Stardust will set a new all-time record for being the fastest spacecraft to return to Earth, breaking the previous record set in May of 1969 during the return of the Apollo X command module. “It will move over the west coast of northern California and will light the sky from California through central Oregon and on through Nevada and Idaho and into Utah,” Tom Duxbury, Stardust's project manager said.
+
+The capsule will then release a parachute approximately 32 km (105,000 feet) and descend into the Salt Flats of Utah. If weather is permitting, it will be recovered by helicopter teams and taken to a cleanroom at the Michael Army Air Field, Dugway Proving Ground, for initial processing.
+
+The capsule itself, only weighs 45.7 kilograms (101 pounds) and resembles a mini Apollo capsule.
+
+Not only will it break the record for the fastest spacecraft to return to earth, Stardust Principal Investigator Don Brownlee of the University of Washington, Seattle, says “We are nearing the end of quite a fantastic voyage – our spacecraft has traveled further than anything from Earth ever has – and come back. He also added that “We went half-way to Jupiter to meet the comet and collect samples from it. But the comet actually came in from the outer edge of the solar system, out beyond the orbit of Neptune, out by Pluto."
+
+If the capsule makes it safely back to earth, scientists hope to unlock many secrets about the formation of our universe.
+
+"Locked within the cometary particles is unique chemical and physical information that could be the record of the formation of the planets and the materials from which they were made," said Dr. Don Brownlee, Stardust principal investigator at the University of Washington, Seattle.
+
+"Comets are some of the most informative occupants of the solar system. The more we can learn from science exploration missions like Stardust, the more we can prepare for human exploration to the moon, Mars and beyond," said Dr. Mary Cleave, associate administrator for NASA's Science Mission Directorate.
+
+Stardust is bringing back the first samples of contemporary interstellar dust ever collected, and is also the first mission to return samples from a comet, as well as the first sample return mission from the Galaxy. Not one grain of contemporary interstellar dust grain has ever been examined in a laboratory before.
+
+"We think a significant fraction of comets will be stardust particles actually older than Earth and older than the Sun, and for drama the stars, and the way you identify those is by their isotopic ratios," Stardust Principal Investigator Don Brownlee said. "There are fabulous tools now to analyze these and a very anxious group of scientists waiting for these samples."
+
+Stardust's main mission was to capture dust particles from comet Wild 2, but it is also believed to have captured dust from distant stars, perhaps created in supernova explosions less than 10 million years ago.
+
+The dust can only be found using using a high-magnification microscope with a field of view smaller than a grain of salt.
+
+But now they have the difficult task of trying to find all these millions of particles, which takes more time and man power that NASA has. That's where NASA decided to try Distributed Computing.
+
+Distributed computing has been a huge success. Most of the credit of the success of distributed computing, can be given to the scientists at the University of California, Berkeley. Scientists there have had and continue to have huge success with a program they created called SETI@home, which now uses the distributing platform BOINC.
+
+"Like SETI@home, which is the world's largest computer, we hope Stardust@home will also be a large computer, though more of a neural network, using brains together to find these grains," said Bryan Mendez of the Center for Science Education at the Space Sciences Laboratory.
+
+But, the project is not for everyone. First, you will go through a web-based training session and then you must pass a test to qualify to register and participate. In the test, the volunteer is asked to find the track in a few test samples. To judge the reliability of the user, they also plan to throw in some ringers with and without tracks.
+
+If at least two of the four volunteers viewing each image report a track, that image will be fed to 100 more volunteers for verification. If at least 20 of these report a track, UC Berkeley undergraduates who are expert at spotting dust grain tracks will confirm the identification.
+
+After passing the test and registering, you will be able to download a virtual microscope (VM). The VM will automatically connect to their server and download so-called "focus movies" -- stacks of images that we will collect from the Stardust Interstellar Dust Collector using an automated microscope at the Cosmic Dust Lab at Johnson Space Center. The VM will work on your computer, under your control. You will search each field for interstellar dust impacts by focusing up and down with a focus control.
+
+The other neat thing is that there are no limitations and the more images you examine, the better chance you have at finding an interstellar dust grain.
+
+Any interstellar dust particles that you find, then you will appear as a co-author on any scientific paper by the Stardust@home collaboration announcing the discovery of the particle.
+
+Currently the project is only accepting pre-registration and will be available to the public in mid-March, even before all the scans have been completed in a cleanroom at Houston's Johnson Space Center. In all the project is expected to need at least 30,000 person hours, to go through all the images, at least 4 times by 4 different participants.
+
+Berkeley will host and maintain the project, but it is unlcear as to whether or not the project will use the BOINC platform.
+
+The virtual microscope was developed by computer scientist David Anderson, director of the SETI@home project, along with physics graduate student Joshua Von Korff.
+
+The Stardust spacecraft was launched on February 7, 1999, from Cape Canaveral Air Station, Florida, aboard a Delta II rocket.
+
+The Stardust project is expected to cost $170-million-dollars with a journey that will have lasted over 7 years and actually went around the Sun three times, and "back in time to 4.5 billion years in time to gather these primitive samples that just were released from a comet’s nucleus," Duxbury later added.
+
+New South Wales Premier Morris Iemma has proposed strengthening the states anti-cannabis laws. The government is undertaking a complete rewrite of such laws in response to concerns voiced by some health professionals about the link between the drug and mental health issues. The proposed legislation will also increase jail sentences for those convicted of growing cannabis hydroponically.
+
+"There is growing evidence of a link between long-term cannabis use and the incidence of severe mental health problems," said Mr Iemma.
+
+Under the plan the current cannabis cautioning system, introduced in 2000, is to be reviewed. Cannabis users would be required to attend counseling to "understand the link between cannabis use and mental illness" to avoid being charged for their first offence. At present those issued with their second cautioning notice are required to call a counseling service.
+
+Those found hydroponically growing cannabis will be hit particularly hard by the new laws. Mr Iemma defended the government's proposals by referring to expert advice on the effects of this type of cannabis on users. "Regular cannabis use can exacerbate mental illnesses and associated criminal activity. Experts tell us that potent, hydroponically grown cannabis is a particular problem," he said.
+
+The content of THC in cannabis changed sharply in the 1970s with the rediscovery and spread of the sinsemilla technique, wherein the material used by the unfertilized female plant to create seeds is diverted to the production of trichromes, which contain THC. Potency rates have risen slowly but steadily since then with the refinement of various cultivation techniques. These techniques also have resulted in much greater yields.
+
+The concentration of THC in cannabis as related to genetics, correct nutrient supply and precise lighting may be controlled by hydroponic cultivation, however these conditions are also regularly met using soil-based growing techniques.
+
+Under the new laws hydroponic cannabis houses will be subjected to the same search and warrant powers as those which are used for the manufacture of amphetamines and heroin.
+
+Dr John Currie from Drug and Alcohol Services at Sydney's Westmead hospital supports the government's position, telling ABC "there is growing evidence that the long term use of cannabis can cause mental illness, whether you're predisposed to it or not".
+
+"Equally as worrying for us is that just ordinary people who don't have a mental health problem can still get trouble when they do have long term use of cannabis" said Dr Currie.
+
+The Prime Minister has also accused cannabis of playing a role in Australia's mental health problems. "I think we are paying a dreadfully heavy price for the abuse of what was so called recreation and socially acceptable drugs despite the clear evidence, unaccepted until a few years ago, that these things were doing massive damage within our community," Mr Howard has said in parliament.
+
+Mr Howard signaled that he supported the move in New South Wales to increase penalties for cannabis, especially hydroponic cannabis which the NSW government claims is stronger. "I welcome the change in direction of many of the states," he said.
+
+The Mental Health Council of Australia has warned the government of over-estimating the role of cannabis in mental health. John Mendozza, the Councils Chief Executive, told ABC "I don't think we should overstate the role of cannabis in the nation's mental health crisis. It is a factor, but it is not the reason that we now face a mental health crisis."
+
+The government's claims are based in part upon an Australian study conducted in 2002, which found regular use of cannabis among teen-age girls to be predictive of later anxiety and depression, though not that among boys. A different study published in 2005 actually found that those who suffer with depression and use cannabis "for medical reasons" reported less depressed moods.
+
+Research has shown that cannabis use is risky for adolescents with an abnormal COMT gene (which occurs in about 25 percent of the population of Northern European descent). Compared to the rest of the population, those with the abnormal gene and who smoke cannabis regularly during adolescence have an increased risk of developing schizophrenia later in life, though none of these factors separately predicts the illness.
+
+On the other hand, New South Wales' government proposals has been met with stiff opposition from various factions, including parts of the medical community. Doctor Alex Wodak, of the Australia Drug Law Reform Association in an interview with Australian Broadcasting Company said "I think many people, not just me, see this as more motivated by concern about the March 2007 elections than any public health measure."
+
+"If governments were really serious about cannabis and in favour of draconian responses for a drug which after all, doesn't cause any deaths, then what would they do about a drug that causes 19,000 deaths in Australia a year - namely tobacco?" asked Dr Wodak.
+
+The NSW laws contrast with calls from the Australian Democrats in South Australia for a relaxation of anti-cannabis laws. State leader Sandra Kanck said, "politicians and media commentators are getting on the bandwagon, saying we need to recriminalise the personal use of marijuana. That would make around 476,000 South Australians - 40 per cent of the population - retrospective criminals. About 75,000 people in the state would break the law each week if marijuana was criminalised. We need to recognise that drugs are used, and have appropriate policies to deal with that. Prohibition didn't work in America in the 1920s and it won't work now".
+
+South Australia, Western Australia and the Australian Capital Territory already distinguish between cannabis which is grown hydroponically or using artificial light and conventional cannabis for possession offences.
+
+South Australia also goes one step further by having separate penalties for cannabis possession in public and in private. In South Australia possession of up to 20 cannabis plants for personal use is punishable by a $500 fine.
+
+When compared to other jurisdictions the Australian Capital Territory has the lightest penalties for cannabis offences. Penalties for cannabis possession range from $100 for possessing 25 grams of leaf or 2 or less "non-artificially cultivated" plants to a $5,000 fine and/or 2 years gaol for possessing an amount of cannabis not covered by the above.
+
+The Northern Territory has some of the toughest anti-drug laws in Australia when contrasted with other states. A person can receive a 25 year gaol sentence for having more than 20 plants in their possession.
+
+The NSW government's decision to introduce tougher penalties for cannabis cultivation and possession comes at a time when other Western countries are relaxing their laws in this regard.
+
+In the United States, anti-cannabis laws vary greatly from state to state with respect to personal use, medical cannabis and cultivation. Cannabis is still broadly prohibited under the federal Controlled Substances Act, and the federal government selectively enforces the law so as to frustrate various forms of legalization at state and local levels, for example in Gonzales v. Raich.
+
+Personal cannabis use in the Netherlands is subject to a policy of official tolerance, though it remains technically illegal. The Netherlands regulates the sale of cannabis in coffee shops, though the non-tolerance of cultivation above five personal plants creates an irregularity of supply (the so-called "back-door problem"). Legislation is under consideration to address this by regulating commercial cultivation. The current Protestant government has sought to limit the number of coffee shops, and in border towns bar sales to foreigners.
+
+Certain provinces of Canada have adopted a policy of non-enforcement of anti-cannabis laws against personal use, to the point that in the Vancouver and Toronto areas, operation of cannabis cafés is tolerated, though they are not permitted to sell. Cultivation is still aggressively interdicted. The city of Vancouver has drafted a licensing model similar to the Netherlands, which has not yet gone into force. The recent elections have brought a minority Conservative government, which may bring reversals in liberalization of cannabis laws.
+
+In the United Kingdom cannabis has been reclassified as a Class C drug, making it less likely for an individual to be arrested for possession. There is political pressure in the UK to either schedule strong cannabis separately or reverse the rescheduling altogether, citing the alleged dangers. On the dangers of strong cannabis, there is a similarity of public discourse especially between the UK and Australia.
+
+The military commissions set up by the Bush administration to try Guantanamo detainees may order indefinite detention of suspects based on evidence secured by torture, concluded an amicus curiae brief filed by seven former federal judges before the D.C Circuit Court of Appeals.
+
+Lawyers for Guantanamo detainees also filed separate briefs arguing that the Military Commissions Act of 2006 (MCA) does not prevent the court from hearing habeas corpus petitions from detainees.
+
+A court uses the writ of habeas corpus to examine whether a person is lawfully imprisoned by the government, and to compel release if the imprisonment is not legal. In common law countries, habeas corpus is an important instrument for protecting an individual's freedom against arbitrary state action.
+
+The United States has detained 759 men as "illegal combatants" at the Guantanamo Bay detention camp, of whom about 250 have been released or transferred to the custody of other countries.
+
+After the Supreme Court ruled in Rasul v. Bush (2004) that detainees are entitled to challenge their detentions in federal court, the Defence Department set up the Combatant Status Review Tribunal (CSRT) to review the determinations that the detainees were "enemy combatants". The detentions of 558 were reviewed by the CSRT, which confirmed all but 38 of the detainees as "enemy combatants". John B. Bellinger III, Legal Adviser to the State Department has indicated last month that the administration plans to try only 60 to 80 of the 435 men currently detained.
+
+In December 2005, the Detainee Treatment Act (DTA) was signed into law under which, the habeas petitions of the detainees were to be transferred to the CSRT. The Supreme Court held in Hamdan v. Rumsfeld (2006) that the DTA did not apply to pending habeas petitions that challenge the legitimacy of the tribunals themselves. This led to the Military Commissions Act of 2006 to be signed into law, under which the administration seeks to strip federal courts of jurisdiction over the detainees' habeas petitions. Instead, detainees can challenge their detention at the CSRT and appeal only for a limited review by the D.C. Circuit Court.
+
+Previously, two district courts have given contradictory rulings over the issue of whether the petitioners, who have not been charged but have been detained indefinitely, can petition for habeas rights in federal courts.
+
+On Wednesday, attorneys for detainees filed the first full court briefings challenging the administration's interpretation of the detainee laws at the US District Court of Appeals for the District of Columbia Circuit, in the cases Al Odah v. United States and Boumediene v. Bush and Khalid v. Bush.
+
+Separately, seven former federal judges filed an amicus brief in support of the detainees' brief.
+
+The Justice department is scheduled to file a response by November 13.
+
+Seven former Federal Circuit and District judges, Shirley M. Hufstedler, Nathaniel R. Jones, Abner J. Mikva, Patricia M. Wald, and retired District Judges George N. Leighton, Frank J. McGarr, and Timothy K. Lewis filed an amicus brief supporting the petitioners' claim, saying that the "court-stripping" provisions of the MCA "challenges the integrity of our judicial system".
+
+The brief argued that the government's interpretation of the DTA and MCA would force the court to condone the use of evidence obtained by torture to sentence detainees to indefinite imprisonment, which is prohibited by common law and the Constitution.
+
+The brief pointed out that the CSRTs failed to consider whether evidence presented to them was obtained by torture. The brief cited several cases where records of the tribunal proceedings showed that many of them did not address evidence of torture, some cross-examined detainees about torture allegations, but to distance U.S. forces from the alleged torture. Even when the CSRT referred torture allegations for investigation, it did not wait for results before ruling based on the evidence.
+
+Based on rules that compelled the tribunal to accept the government's evidence against prisoners as presumptively "genuine and accurate.", the tribunal relied on incriminating statements by detainees, even though they testified that the statements were obtained by torture and that medical records and other reports confirm the use of torture.
+
+The government has maintained that investigating allegations of torture was not "the CSRT's role" and has claimed that the tribunals are permitted to rely on evidence "obtained through a non-traditional means, even torture" to determine that a prisoner was an enemy combatant.
+
+The brief listed several instances where prisoners have alleged the use of torture to extract incriminating statements.
+
+The Australian citizen Mamdouh Habib, who was captured in Pakistan in 2001 was "rendered" to Egypt, where he alleges he confessed to several terrorism related crimes after being subjected to "horrific abuse" by the Egyptian authorities. The tribunal simultaneously found enough credible evidence to order an investigation into the torture allegations and found Habib an enemy combatant based on the same evidence.
+
+The brief outlined the case of detainee Mohammed al Qahtani whose interrogation, the Defence Department has said, produced "detailed information about 30 of Osama Bin Laden's bodyguards who are also held at Guantanamo". Interrogation logs showed al Qahtani was interrogated for about 20 hours per day for seven weeks, subjected to isolation, intimidated with military dogs, sexually humiliated, and subjected to sleep and sensory deprivation.
+
+Since the CSRT rules permit secret evidence, suspects implicated by al Qahtani's statements will not be told who accused them or under what circumstances and the accusations will be presumed accurate.
+
+The brief pointed out that it was not aware of a single CSRT that allowed a prisoner to develop an evidentiary record to support the allegations of torture. But according to the government's interpretation of the DTA and MCA, the appeals court cannot consider facts outside the CSRT's record when reviewing the CSRT's decision.
+
+The briefs filed by lawyers for the detainees argues that the text of the MCA does not strip the courts of authority to hear pending habeas petitions and does not permit indefinite detention without charge.
+
+The briefs argue that if the MCA did indeed repeal habeas rights, then the law is unconstitutional. This, because the CSRT hearings and the limited review by the D.C. Circuit court, which are meant to be the substitute for a habeas review under the Act, are not "adequate and effective" to test the legality of the detentions, and hence would violate the Suspension Clause of the U.S. constitution.
+
+The briefs further argue that the MCA does not prevent the detainees claiming rights under the Geneva Conventions.
+
+A 9 Carriage Class 390 Pendolino train, with as many as 180 people onboard, operated by Virgin Trains has derailed and crashed in Cumbria, England.
+
+The train was the 17:15 service from London's Euston Station to Glasgow Central. Witnesses said that several passengers have broken bones. All but one carriage have slid down the embankment and all of the carriages were derailed. 5 people are still seriously injured in hospital, including the driver Ian Black, and 11 people altogether are still in hospital. Hospital reports early on Saturday morning indicate 1 death, 84 year old lady Margaret Masson from Glasgow.
+
+"It's our understanding there are a number of people injured on the train. We think there are numerous injuries," said a spokesman for the Cumbria Fire and Rescue squad, Brian Mitchelhill.
+
+"A train has crashed between Oxenholme and Tebay, but that is all we know at the moment. We have got two cars travelling there now and local police are attending," said a spokeswoman for the British Transport Police.
+
+At least twelve ambulances and at least five fire trucks are at the scene, along with 3 Royal Air Force Sea King helicopters, two mountain rescue teams and one police helicopter. The rescue effort was hampered by limited access to the remote site and poor weather conditions.
+
+"At the moment, we have reports of various injuries, from leg injuries to back injuries and head injuries -- ranging from minor to quite serious," said an unnamed ambulance official.
+
+"The carriage I am in is completely on its side, it did a sort of bump - and I was thinking don't worry this fine - but then the swaying became very dramatic," said a BBC executive, Caroline Thomson. "Where I am there are some injuries - a woman with a very badly hurt back but I suspect further up the train it's a bit more serious."
+
+First reports suggested that the train hit something on the track at 20:15 near Grayrigg, between Oxenholme and Tebay, derailed and slid down an embankment. Early investigators reports say a set of points will be the primary focus of the investigation. All but one of the train's carriages are said to have totally come off the tracks, a spokeswoman said.
+
+So far 12 passengers have been taken to The Royal Preston Hospital, where three casualties are said to be in a "critical condition" and one serious. 3 passengers with limb injuries are at the Royal Lancaster Infirmary. People with minor injuries were taken to a nearby farm before being transferred to a Kendal hotel.
+
+As of 22:16, Sleeper services over the affected line have been suspended. Other major services are terminating at Preston or Carlisle according to (UK) National Rail Enquires. A five mile cordon has been set up to seal the crash site as investigators from the Rail Accident Investigation Branch attempt to determine the cause of the crash.
+
+Virgin owner Richard Branson came to the site from his holiday in Switzerland and held a press conference at a safe distance, roughly 200 meters, from the site. Branson stated that the Virgin Train Pendolino was "built like a tank", and believed the track was to blame. All of the carriages retained their integrity and none of the windows broke. Mr Branson also praised the driver of the train for attempting to stop the train and not leaving the cockpit.
+
+Network Rail has checked 700 sets of rail points in response to the accident, though no speed restrictions have been imposed.
+
+A rupture in the underground stormwater drain system opened a huge sinkhole on February 23, killing three people and bringing down twelve houses in Guatemala City.
+
+Teenagers Irma and David Soyos and their father, 53-year old Domingo Soyos were killed when their house collapsed into the sinkhole. Nearly a thousand people were evacuated from the San Antonio neighborhood after the collapse.
+
+Wikinews interviewed Eric Haddox, a civil engineer who has visited the site of the sinkhole and spoken to the engineers working on fixing the drain. Mr. Haddox, who specialises in the building of earthworks, roads, water supply and sewage systems, and is working as a missionary in Guatemala, visited the site following the collapse to help in the recovery effort.
+
+Mr. Haddox told us that the size of the hole is much smaller than the 330 feet depth originally reported and that the erosion causing the collapse is believed to have happened over a long time, and not just during the recent rains as initially suspected.
+
+There are also concerns that a four-story building less than a metre from the edge of the hole may collapse as the earth under the building continues to be eroded.
+
+Before the collapse, a junction box linked two collector pipes to a 3.5m main pipe leading to a nearby canyon in a system believed to be 20 to 50 years old. The surrounding earth had been filled in artificially to level the ground, but the fill was not well compacted before being built upon. Such leveling of the ground is widespread in Guatemala city.
+
+It is thought that, at some point in the last 20 years, either one of the collector pipes ruptured or was detached from the junction box, possibly because of seismic activity. Water gushing out of the break following rainstorms gradually eroded the loosely compacted soil, creating an expanding cavern around the junction box. On February 23, the roof of this cavern collapsed, creating the sinkhole, 20m wide at the top and tapering out towards the bottom, which is about 60m (204 feet) deep, not 330 feet as originally reported.
+
+"Things like this don't happen often and there are many interesting engineering lessons to be learned with them", Mr. Haddox said.
+
+The sinkhole has continued to expand even after the collapse, since the collector pipes continue to carry water, which cascades 15m down the sinkhole to the main pipe, further eroding the sides of the sinkhole. The hole was about 25m wide at the top and 40m wide at the bottom a week ago.
+
+A bypass pipe is being laid to divert the water away from the junction to arrest further erosion. The sinkhole will then have to be drained before repair work can begin.
+
+Authorities are also concerned that similar breakages and undermining may be happening at other locations, Mr. Haddox said. Muddy water has been seen coming out of the main collector pipes, but it is not certain whether this is due to ruptures elsewhere or simply mud from the surface that has been washed into the drainage system.
+
+Results are coming in for the Northern Ireland Assembly election held on Wednesday 7 March. With all first preference votes counted, both the Democratic Unionist Party (DUP) and Sinn Féin have made gains: the DUP received 30.1% of first preferences, an increase of 4.4 percentage points on the 2003 election, while Sinn Féin won 26.2%, up 2.6 percentage points. This means that the two parties have gained more than half of the vote. The Social Democratic and Labour Party (SDLP) came third with 15.2%, the Ulster Unionist Party fourth with 14.9% and the Alliance Party fifth with 5.2%.
+
+The election is a crucial step in restoring devolved government to Northern Ireland, which has been under direct rule from Westminster since October 2002, when the Assembly was suspended after allegations that an IRA spy ring was operating there. The resulting court case collapsed. Attempts to get the leading unionist and nationalist parties to resume power-sharing had failed until the St Andrews Agreement was reached in October 2006. This agreement commits Sinn Féin to accepting the Police Service of Northern Ireland and the DUP to accepting power-sharing.
+
+All 108 seats have now been filled. The DUP are the largest party with 36 seats, followed by Sinn Féin with 28 seats. Their combined total of 64 seats gives the two parties a majority of ten in the Assembly, assuming that they are willing to work together. Among others, DUP leader Ian Paisley has been elected in North Antrim, as has Sinn Féin leader Gerry Adams in West Belfast. DUP deputy leader Peter Robinson topped the poll in East Belfast, where Naomi Long of the Alliance Party was also elected. The leaders of the other two main parties were also elected: Mark Durkan of the SDLP was elected on the first count in Foyle, while Ulster Unionist leader Sir Reg Empey was elected on the third count in East Belfast. Alliance Party leader David Ford was elected in his constituency of South Antrim on the fifth count. Dawn Purvis, leader of the Progressive Unionist Party (PUP), was elected on the last count in East Belfast. The Green Party won their first ever seat in the Northern Ireland Assembly, when their Northern Ireland chairperson Brian Wilson was elected on the tenth count in North Down with 2839 first preference votes.
+
+Anna Lo of the Alliance Party has become the first candidate from an ethnic minority background to have been elected to the Northern Ireland Assembly, winning a seat in South Belfast with the fourth highest first preference vote in the constituency, 3829 votes. She said her decision to stand had been an extension of her community work, and that she wanted to give a voice to Chinese people who never felt they had any part to play in Northern Ireland politics. She also said she hoped that indigenous voters who were fed up with "tribal politics" would give her their support, and that she was determined "to be much more than a candidate for ethnic minorities".
+
+Counting the votes cast in the 600 polling stations continued through to Friday 9 March. Turnout was 63.5%, down 0.5 percentage points on the previous election. Assembly elections use the Single Transferable Vote (STV) method of proportional representation, with each constituency returning six MLAs.
+
+A new power-sharing Northern Ireland Executive is to be formed by 26 March, according to the St Andrews Agreement. The election of a First Minister and Deputy First Minister requires the support of a majority of unionist MLAs and of nationalist MLAs ("parallel consent"). In practice this means that the largest unionist party and the largest nationalist party must agree to share power. If they cannot agree by the deadline the Northern Ireland Assembly at Stormont will be suspended again and MLAs will have their salaries and allowances stopped. Though there has been criticism of the deal reached at St Andrews by elements within both the DUP and Sinn Féin, the government in Westminster believes that these dissenters are in a minority.
+
+Northern Ireland Secretary Peter Hain said to CNN: "I'm optimistic that we can achieve a working government on March 26, but it's a very stark choice for them — get into power, or shut up shop". But he also warned that "if this falls over on March 26, there is no prospect of another settlement for a very long time, maybe years". On Friday 9 March Mr Hain began separate meetings with the leaders and deputy leaders of the DUP and Sinn Féin.
+
+Sinn Féin leader Gerry Adams said he had "no problem" with working with the Unionists and shaking the hand of Ian Paisley: "I think it is very, very important in terms of representing a community that for a long time was marginalized and excluded. We're about reaching out to the Unionists".
+
+But Ian Paisley claimed that Sinn Féin's decision to support the police had been "qualified", and said, "you can't pick and choose how far you are prepared to go for peace." He also said that Sinn Féin had to "turn from their evil ways". To the BBC he said: "We will enter into talks tomorrow with the Secretary of State, we will be meeting the Prime Minister next week, and the hard negotiations are now going to start. Sinn Féin are not entitled to be at the table until they declare themselves for democracy. I am a democrat, I don't speak to loyalist paramilitaries, I don't speak to Sinn Féin".
+
+On Friday 9 March British Prime Minister Tony Blair and Irish Taoiseach Bertie Ahern made a joint statement. They said, "The message of the electorate is clear. After so many years of frustration and disappointment, they want Northern Ireland to move on to build a better future together through the restored institutions. Many of the practical issues which have been raised in this election campaign can and should be resolved locally." They said that they would work closely with the Northern Irish parties to restore devolved government by the deadline of 26 March and praised the progress already made in this direction. "The people of Northern Ireland have suffered grievous pain and loss. But enormous progress has been made and there is now no good reason why we should not be able to complete this historic process. All must now take responsibility in government for building and consolidating peace, this is what the people of Northern Ireland want. They deserve no less."
+
+Four people are reported killed in Kampala, Uganda, amidst protest marches organised against a government proposal to cut down 7,000 hectares of forest land to expand a private company's sugarcane plantations.
+
+Two men of Asian descent were stoned to death by a mob, and the deaths of two others were under investigation, according to police sources. A witness said that one of the Asians was attacked after he ran his motorcycle into a crowd. BBC News reported that a looter was shot dead and a bystander wounded by security guards.
+
+Asian businesses and a Hindu temple were attacked by rioters; in response, police deployed armoured cars, used tear gas, and opened fire to quell the violence. A group of Asians trapped in the temple by a mob were rescued by police.
+
+The sugar company is owned by the Mehta Group, established by Indian immigrant Nanji Kalidas Mehta. Asian immigrants formed a prosperous trading community in Uganda before they were expelled by Idi Amin in 1972. Many returned following Amin's downfall, but some Ugandans view their presence and business with suspicion.
+
+The Mabira reserve forest in south-east Uganda covers about 30,000 hectares and is home to several rare species; it has been a reserve forest since 1932. A primatologist working in the area announced in February that monkeys in the forest previously thought to be Gray-cheeked Mangabey (Lophocebus albigena) were in fact a new species.
+
+President Yoweri Museveni's government is considering a proposal to de-notify and transfer 7,000 acres of land to the Sugar Corporation of Uganda Limited (Scoul) to expand its sugarcane plantations. A cabinet paper says the plan will generate 3500 jobs and will contribute 11.5 billion shillings to the treasury.
+
+Scoul bills itself as the largest employer in East Africa, with 7,300 employees manufacturing sugar and industrial alcohol at its 10,000 hectare Lugazi estate. The Ugandan newspaper Monitor reports that Scoul's plantations have been reduced in acreage after it failed to reach agreement over existing leases with various landlords.
+
+Scoul says that plantations at the Mabira forest will help double its annual production to 110 metric tonnes, and in a newspaper advertisement published on Thursday, said that "anti-development lobby groups" were misleading the public about the Mabira plan. In its environment policy, the company says it is committed to a managing land and wetlands resources in an environmentally sensitive manner.
+
+The plan is opposed by Ugandan MPs because of its environmental impact. An official from the Ugandan National Forestry Authority told the news agency AFP that the plan will destroy the area's biodiversity and affect locals' livelihood.
+
+Scoul says the forest land is already being encroached upon by subsistence farmers.
+
+Meanwhile, the group has been offered land in Mengo and by the Anglican church in Mukono as an alternative to the Mabira plan. Scoul Chief Executive S.C Khanna says that he will consider such an alternative if the land is fertile, free of "squatters" and close enough — within 30 km of the sugar factory — so that the cost of transporting sugarcane is viable.
+
+Scoul has increased security after multiple fires destroyed crops at its plantations.
+
+Officials say that a Kenya Airways Boeing 737-800 with 8 crew members, 106 passengers and a flight engineer on board, has crashed in Cameroon.
+
+Flight KQ 507 was traveling from Abidjan to Nairobi. It made a stopover in Douala, Cameroon where more passengers got on the plane, before it continued on its flight.
+
+It is not known if there are any survivors, but Kenya Airways says that there were passengers from at least 23 different countries on the plane (list below).
+
+Reports say that 3 referees heading to an African Confederation Cup game were also on the plane along with Anthony Mitchell a British journalist who is based in Nairobi, and Amol Chauhan the director of Parle Products.
+
+"Flight 507 was coming from Abidjan via Douala. The aircraft unfortunately has not arrived. The last message was received in Douala after takeoff and thereafter the tower was unable to contact the plane," CEO of Kenya Airways, Titus Naikuni said earlier in a statement.
+
+Reports say that the plane sent a distress signal at 2:00 a.m., just after it took off from Cameroon, but it is not known what triggered the distress signal. The plane was supposed to land at 6:15 a.m. local time. It left Abidjan at 11:05 p.m. local time in Nairobi.
+
+"The distress call came from a machine, not a pilot. The latest information that a distress signal was picked up on the west coast of Africa and a search and rescue mission initiated by Cameroonian authorities was initiated at 1105 (0805GMT) this morning, that is Nairobi time. So far no report has been received from this mission," added Naikuni. The Cameroonian military is using helicopters to search the area around the Cameroonian capital Yaoundé, near the town of Douala, Niete and Lolodorf. Ambulances in Lolodorf are ready to treat anyone they might find during the search.
+
+The plane is believed to be in an "area [of] very dense forest," said Alfred Mutua, a spokesman for Kenya's government. The United States is also assisting in searching for the plane.
+
+Jim Proulx, a company spokesman for Boeing, said that the distress signal would have been activated "in the event of a rapid change in velocity." Proulx also expressed his sympathies saying, "we express our profound concern for the passengers and crew on board on the Kenya Airways flight that went missing."
+
+According to Kenya Airways, bad weather is causing delays in efforts to locate the plane and any possible wreckage. "We are trying to get to the area of the crash, but the weather is really bad. We are getting help from the army," said Naikuni. Nothing was found during a search of the area by air on Saturday, but rescue workers are planning to resume the search Sunday morning. Because of the bad weather and heavy rains, the search has only been concentrated in the air.
+
+Witnesses from towns near where the signal is being reported say that they heard a "large boom" and then saw a "flash of fire."
+
+According to a Kenya Airways news release, a crisis management center in Embakasi, a location close to the airport, was setup to monitor the situation and additional details will be provided when received. Relatives of those on board the plane are being asked to stay at that location and wait for further details.
+
+Despite the search, the TurkishPress.com, which quotes AFP, an unnamed official says that they have located the wreckage.
+
+"The plane has crashed. We have located the plane ... and we cannot talk about it," said the unnamed official with the Kenyan Civil Aviation Authority.
+
+Despite the AFP's report, Naikuni says he cannot confirm that the plane has crashed or if anything was found. "Until we see the plane -- until then, it's missing." Naikuni also added that the distress signal could have been triggered by something other than a crash.
+
+The last Kenya Airways flight to crash was on January 30, 2000. Flight 431 was traveling from Abidjan to Lagos when it crashed into the Atlantic Ocean during bad weather. 179 people were on board and 10 survived.
+
+As per a Kenya Airways press release, information may be obtained through the following contact.
+
+Wikinews has learned at least six of the United Kingdom's main Internet Service Providers (ISPs) have implemented monitoring and filtering mechanisms that are causing major problems for UK contributors on websites operated by the Wikimedia Foundation, in addition to 1,200 other websites. The filters appear to be applied because Wikimedia sites are hosting a Scorpions album cover which some call child pornography. Scorpions are a German hard rock band who have used several controversial album covers and are perhaps best known for the song Rock You Like a Hurricane.
+
+The measures applied redirect traffic for a significant portion of the UK's Internet population through six servers which can log and filter the content available to the end user. A serious side-effect of this is the inability of administrators on Wikimedia sites to block vandals, and other troublemakers, without potentially impacting hundreds of thousands of innocent UK contributors who work on WMF sites in good faith.
+
+The filtering is in response to the Internet Watch Foundation's list of websites that host content reported to contain inappropriate images of naked children. The IWF considers those images child pornography. However, in the United States, where the websites of the Wikimedia Foundation are hosted, it is not considered obscene under the criteria of the Miller test, which requires that an obscene work lack "serious literary, artistic, political or scientific value" - as album art is used to "brand" the album, it is considered to be artistic.
+
+Contributors or individuals attempting to view an affected image or file, depending on their ISP, may get a warning saying, "we have blocked this page because, according to the Internet Watch Foundation (IWF), it contains indecent images of children or pointers to them; you could be breaking UK law if you viewed the page." Other ISPs provide blank pages, 404 errors, or other means of blocking the content. Due to a configuration mistake at one Internet service provider, some users have reported being totally unable to access Wikimedia sites to the Wikipedia technical help desk.
+
+"The Protection of Children Act 1978 as amended in the Sexual Offences Act 2003, makes it an offence to take, make, permit to be taken, distribute, show, possess with intent to distribute, and advertise indecent photographs or pseudo-photographs of children under the age of eighteen. The 'making' of such images includes downloading, that is, making a copy of a child sexual abuse image on a computer, so, in the UK, accessing such content online is a serious criminal offence," says the IWF on their website in an article updated on November 28. The IWF say there are at least 800 to 1,200 websites on the list of those who host or contain offensive material. The list is not public and the IWF never notified Wikimedia Foundation about the blocking of Wikipedia content. The affected page does not display any message informing the user about blocked content on most ISPs, instead, a technical error message is shown.
+
+However, Demon Internet redirects users to a block message on the IWF's site explaining that the page was blocked as the organization suspects child porn or links to it to be present. The IWF states that, "we do not notify site owners that their websites are on our list."
+
+The concern for Wikimedia is for some images like an album cover from a 1976 record of the Scorpions titled Virgin Killer. It displays an underage girl, posing nude, with a lens crack crossing over her genitals, but nothing blocking out her breasts. The girl appears to be around ten years old. In the U.S., the band later replaced the image with one of the group. The cover was uploaded to Wikipedia in 2006, but Wikinews learned that on May 9, 2008 at (21:17 UTC), despite a result of strong consensus to 'keep' in a deletion request, the image was deleted, however for a different reason. It was deleted due to a claim by an administrator that it violated Wikipedia's policy for dealing with copyrighted images, which require that any images used under the doctrine of fair use must alongside other criteria, "significantly increase readers' understanding of the topic, and its omission would be detrimental to that understanding", with the administrator claiming that the article "lacked meaningful discussion" of the album art. This result was overturned using the deletion review process. Earlier, on December 6, the image was put back up for a deletion request, but it was later closed as Wikimedia "does not censor".
+
+Another image that is questionable could be a screenshot from the 1938 film Child Bride. Its goal was to bring to light the attempts at banning child marriages. In the article on Wikipedia, a screenshot appears of then 12-year-old Shirley Mills partially naked after skinny dipping. In the photo, at least one of her breasts can be seen.
+
+Other albums featuring nudity below the age of sixteen have previously caused controversy; Blind Faith attracted criticism as did Houses of the Holy, and Nirvana's Nevermind.
+
+Multiple companies have gone public stating that they implement the recommendations of the Internet Watch Foundation. Not all of these are known to have implemented measures against Wikimedia sites; the major UK ISPs thought to have affected Wikimedia sites are Telefonica O2/Be Unlimited, Virgin Media, Easynet, Plusnet, Demon, and Opal Telecommunications (TalkTalk).
+
+Wikinews has contacted Wikimedia's legal counsel, Mike Godwin and the IWF for a statement, but neither have replied as of this time.
+
+Investigators with the National Transportation Safety Board in the United States have issued an 'urgent safety recommendation' in connection to their role alongside the United Kingdom's Air Accidents Investigation Branch in investigating loss of power in Rolls-Royce engines on Boeing 777s, with the AAIB following suit. One of them resulted in British Airways Flight 38 crashing short of the runway at London's Heathrow Airport last year. The NTSB and the AAIB want Rolls-Royce to redesign the engines.
+
+Both events occurred on Boeing 777-200ER airplanes powered by Rolls-Royce RB211 Trent 800 Series engines. On January 17, 2008 British Airways Flight 38 experienced a dual engine rollback (reduction of engine power) on final approach to Heathrow and crashed, leaving one passenger seriously injured, eight passengers and four of the flight crew with minor injuries and the airplane written off.
+
+The second event occurred on November 26, 2008, when a Delta Air Lines Boeing 777 experienced a single engine rollback during cruise flight over Montana, United States while en route from Shanghai to Atlanta. Normal operations resumed after the flight crew followed Boeing's published procedure to recover engine performance and the airplane landed safely in Atlanta.
+
+Boeing has already developed new procedures after the crash to prevent ice from building up within their 777 fuel systems after it became apparent that icing may have been a factor, and it was some of these that the Delta flight crew had followed. Boeing modified these further after the Delta incident. As part of the recent releases by the NTSB and AAIB it has become apparent that investigators from both bodies, which are collaborating, have found ice buildup in the fuel system caused both rollbacks.
+
+In both cases a build-up of ice (from water normally present in all jet fuel) developed on a component called the fuel/oil heat exchanger. This restricted the flow of fuel to the engine, resulting in the uncommanded engine rollback. Investigators initially struggled to produce enough ice under test conditions but have now found that at high concentration, fuel can form ice at very low temperatures in enough quantity to seriously restrict fuel flow, according to a new interim report by the AAIB. This does not occur when fuel demand is lower, as the hot oil then becomes sufficient to entirely melt the ice. The British jet experienced very low temperatures over Siberia.
+
+The vigorous tests are thought to be the first of their kind. They have also confirmed that while ice may have formed elsewhere in the airliner's fuel system fuel was probably not restricted at any other location. Instead, it is thought 'soft' ice formed in the pipes and then broke off, travelling to the fuel/oil heat exchanger and restricting it.
+
+The NTSB has now revealed that they have advised Rolls-Royce to redesign the fuel/oil heat exchanger, and Rolls-Royce have stated that they are indeed working on a replacement part that will be available within twelve months. The AAIB advised Boeing and Rolls-Royce to jointly review the problem across the fuel system, and both companies responded that they 'accepted' this recommendation and repeated that a replacement part was being developed.
+
+Both the NTSB and the AAIB also sent letters to the US Federal Aviation Administration and the European Aviation Safety Agency requesting the installment of the modified component be mandatory. The NTSB suggested this should be either the next maintenance check or within six months. There are 220 Boeing 777-200s - the only type using the affected engine - with Trent 800 series engines.
+
+The fuel/oil heat exchanger is a dual purpose part designed to simultaneously melt fuel ice and cool down engine oil.
+
+The AAIB further noted that it is unclear weather other aircraft designs are at risk, and advised the FAA and EASA to look into increased use of de-icing additives and investigate both the accumulation and sudden movement of ice in aircraft fuel systems and the actual formation of ice in the fuel itself.
+
+New cases of the swine flu virus have been reported around the world in recent days, prompting fear of a global influenza pandemic. As a result, the World Health Organization (WHO) raised the pandemic alert level to 5. The United Nations has warned that the disease can not be contained. At least 91 confirmed cases of the flu have been reported worldwide.
+
+In a special report, Wikinews takes a look at the reaction to the outbreak, and how different countries around the world have been affected by it.
+
+The disease, which is believed to have originated in Mexico, has now spread across the globe, with confirmed cases having been reported in Canada, the United Kingdom, Spain, New Zealand, Costa Rica and Israel. The United States has also reported its first death from the disease in a toddler. South Korea and France both had probable cases.
+
+The WHO said on Tuesday that while it was not yet certain that the outbreak would turn into pandemic, countries should prepare for the worst. "Countries should take the opportunity to prepare for a pandemic," said the acting assistant director-general for the WHO, Keiji Fukuda.
+
+"Based on assessment of all available information, and following several expert consultations, I have decided to raise the current level of influenza pandemic alert from phase 4 to phase 5," said Margaret Chan, the Director-General of the WHO, in a statement on Wednesday. "...All countries should immediately activate their pandemic preparedness plans. Countries should remain on high alert for unusual outbreaks of influenza-like illness and severe pneumonia." After the announcement was made, Wikinews learned that the WHO website had crashed for several minutes, presumably due to high traffic volume.
+
+There is no vaccine for swine flu. In 1976 during an outbreak of the virus, at least 500 people became seriously ill, and of them, 25 had died when inoculated with an attempt at a vaccination. The 500 that became ill developed a neurological disorder called Guillain-Barré syndrome (GBS) which caused paralysis "and is characterized by various degrees of weakness, sensory abnormalities and autonomic dysfunction." Those who developed the disorder did so because of an immunopathological reaction to the drug. Nearly 40 million US residents, including then US president Gerald Ford, were inoculated.
+
+Screening measures at Canadian airports have been raised on Tuesday to screen passengers returning from Mexico for symptoms of swine flu. The measures come amid reports that thirteen people have now been infected in the country, in four different provinces.
+
+The Public Health Agency has recommended Canadians who have booked flights to Mexico to delay them if possible. Those who choose to fly anyway will be asked questions about their health after they return, such as whether they have had symptoms of the flu, like diarrhea, coughing, or a sore throat. If anyone answers in the affirmative, they may be further assessed and perhaps transferred to a quarantine officer, who will suggest that they seek medical help, or isolate themselves at home.
+
+"These measures will help to prevent further spread and protect the health of Canadians and we thank you for your patience and co-operation with this process," said the chief public health officer, David Butler-Jones.
+
+Several Canadian airlines have also limited or cancelled flights to Mexico. Air Transat and its partner tour companies, Nolitours and Transat Holidays, have cancelled all flights bound to Mexico until June 1. West Jet has also stated that it will suspend all vacation planning and air flights for Cancun, Mazatlan, Cabo San Lucas, and other destinations in Mexico.
+
+Egypt, which has not yet reported any cases of the flu, has recently begun a campaign to slaughter all 300,000 pigs in the country, despite assurances by health officials that the disease is not transmitted from animals to humans. "It has been decided to immediately start slaughtering all the pigs in Egypt using the full capacity of the country's slaughterhouses," Egypt's health minister, Hatem el-Gabaly, told reporters.
+
+Farmers have been protesting the measure. At one pig farming area in the country, crowds of farmers blockaded the roads to prevent health officials from entering to slaughter their pigs. Some of the farmers hurled stones at officials' vehicles, and the latter was forced to retreat without killing any of the animals.
+
+In Mexico, the epicentre of the outbreak, officials have announced up to 159 suspected deaths from the virus, out of a total of 2,498 suspected cases. The Mexican cabinet has announced that all flights departing from Mexico City will be suspended, while Argentina and Cuba have both cancelled all flights to the country. The European Union and the US have both issued warnings against traveling to Mexico.
+
+The Royal Caribbean cruise line has suspended all stops in Mexico indefinitely, while Norwegian Cruise Line announced that its vessels will not make stops at Mexican ports until September of this year.
+
+The government has ordered all restaurants in the country's capital to serve only carry-out food, and closed archaeological sites with the intent of limiting large groupings of people. Churches, gyms, pool halls, and other institutions in Mexico City have been asked to close. School classes across the country have been suspended until May 6.
+
+The Mexican government has estimated that the epidemic is costing companies in the capital at least US$57 million per day, and that tourism revenue has dropped by 36%. The finance ministry has set up a special fund of $450 million to fight the disease.
+
+Thirteen confirmed cases have been known in New Zealand. All of them have been prescribed the antiviral drug Tamiflu.
+
+New Zealand airports have now started to screen at least ten thousand people who arrive in the country from flights from Northern America. Those who display symptoms of the flu are taken aside by health authorities and placed into a quarantine.
+
+"The number of suspected cases is likely in increase," said Fran McGrath, the Deputy Director of Public Health. "While the numbers in any category will fluctuate, this is a pattern to be expected from an influenza outbreak. It is important to note that the 13 people we are treating as confirmed cases have all had mild flu symptoms, have received treatment and are all on the mend of have recovered."
+
+Spain's health minister Trinidad Jinenez announced on Wednesday that a total of 53 persons in the country are under observation for the influenza. The number of confirmed cases in the country has been risen from four to ten, including one person who did not obtain the illness by traveling to Mexico.
+
+Until now, Jimenez said that all of Spain's confirmed cases involved persons who had recently visited Mexico, where the outbreak is believed to have began.
+
+British Prime Minister Gordon Brown announced that five people who recently visited Mexico are now ill with the swine flu in the United Kingdom. “All of them have traveled recently from Mexico,” he said. “All of them have mild symptoms. All of them are receiving and responding well to treatment.”
+
+The school of one the infected people, a twelve-year-old girl from Torbay, has been shut down and its 230 pupils given the drug Tamiflu, Brown said.
+
+The Prime Minister said that the country is preparing for a possible pandemic. It has increased its stocks of antiviral drugs, enough for fifty million people, and ordered additional face masks for health workers. The government has encouraged all British residents to avoid travel to Mexico.
+
+A 23-month-old boy from Mexico died at a Houston, Texas hospital on Wednesday, the first casualty from swine flu in the United States. The child had arrived in Brownsville, Texas, near the border with Mexico, with unspecified "underlying health issues" on April 4. Several days later, he presented symptoms of swine flu, and was hospitalized on April 13. The next day, the boy was transferred to a Houston hospital, where he remained until dying on Monday night of pneumonia brought on by the virus.
+
+In response to the epidemic, Texas governor Rick Perry has given a disaster declaration. Schools have closed down statewide. Californian governor Arnold Schwarzenegger has also declared a state of emergency in his state.
+
+The Centers for Disease Control and Prevention (CDC) updated the number of incidents of swine flu in the country to 64 on Tuesday.
+
+President Barack Obama has asked Congress for a fund of $1.5 billion to fight the outbreak, saying that it is needed for "maximum flexibility to allow us to address this emerging situation."
+
+US health authorities have warned that more cases and fatalities from the flu are probable. "We expect to see more cases, more hospitalizations, and, unfortunately, we are likely to see more deaths from the outbreak," said Kathleen Sebelius, the Health and Human Services secretary.
+
+China has offered Africa concessional loans worth US$10 (€6.5) billion as part of a host of new measures aimed at improving the economy of African nations. The announcement was made at the opening of the Forum on China-Africa Cooperation (FOCAC) in Sharm el-Sheikh, Egypt. Leaders of nearly 50 African countries are attending the two-day conference.
+
+China had already stated today at the 3rd Conference of Chinese and African Entrepreneurs, held immediately before the FOCAC, that Chinese firms would be encouraged to invest in Africa, while both sides would work together to improve the tourism, telecommunications and finance industries. China also said that governments should work with businesses to ensure co-operation between China and Africa.
+
+As well as the loans, made over three years, China will write off the debt of Africa's poorest countries, build 100 African green energy facilities and systematically lower import duties on 95% of all African products exported to China. Another promise is a loan of one billion dollars aimed at small and medium sized businesses in Africa. There will also be efforts to promote each other's culture and increased medical assistance to Africa. Medical assistance comes in the form of 500 million yuan (US$73.2 million) of goods for the 60 hospitals and malaria centers China has already built, as well as 3,000 doctors and nurses. Roads will also be improved.
+
+China also plans to assist with satellite weather monitoring, to help combat desertification and work within the urban environment, all aimed at reducing global warming. The new energy facilities will focus on solar, biogas and small-scale hydroelectrical installations. Another new measure is a promise to aid African farmers to ensure the continent is fed, increasing the number of demonstrations of agricultural technology in Africa to 20 and sending 50 teams of agricultural technology experts to the continent. Training in agricultural technology will be provided to 2,000 people.
+
+"The Chinese people cherish sincere friendship toward the African people, and China's support to Africa's development is concrete and real," said co-chair Chinese Premier Wen Jiabao as the FOCAC opened up, adding "Whatever change that may take place in the world, our friendship with African people will not change." He described this friendship as 'unbreakable'. Two years ago China pledged US$5 (€3.37) billion at the last FOCAC in Beijing and now, according to Jiabao, "China is ready to deepen practical cooperation in Africa."
+
+China has fulfilled its 2006 pledge, investing a total of US$7.8 (€5.26) billion in Africa last year alone. 49 African countries are represented at the FOCAC, which was created in 2000, although Jiabao noted that relations between China and Africa go back fifty years. China had already forgiven or reduced the debt for thirty nations at that FOCAC summit.
+
+According to Chinese state-owned paper China Daily, trade between China and Africa increased by 45% last year, to give a total value of US$107 (€72.1) billion, a tenfold increase since 2001 and up from US$491 (€331) million in 2003. The Chinese have a 9.8% market share, the largest of any nation, according to the U.S. Commerce Department. China has paid for schools, hospitals, malaria clinics and Chinese scholarships for African students. 50 more schools are to be built and 1,500 people trained to staff them.
+
+Since 2006 Chinese energy firms have committed to spend at least US$16 (€10.8) billion securing African oil and gas. China's Sinopec Group, an oil giant, bought up Addax Petroleum Corporation from its Swiss owners that year, gaining control of oilfields in Nigeria, Cameroon and Gabon. China promised earlier this year to spend US$9 (€6) billion on infrastructure in the Congo in exchange for mineral deposits for mining operations.
+
+Jean Ping, leader of the African Union, said the told those at the conference that the money is coming at an opportune time, because African growth was "totally compromised" by the global financial crisis. Ping said one of the lessons learned is that the world is paying for "the irresponsible and lax behavior" of large financial companies whose philosophy was to make short-term profits.
+
+Not all Africans are happy with China's increasing involvement in their continent. Trade practices are a concern for some, with a view that China exploits Africa for raw materials before selling back finished goods. Among these are Egyptian Trade and Industry Minister Rachid Mohamed Rachid. Egypt is the richest nation in the Middle East and is discussing this perceived issue with China. Rachid told Bloomberg "What is a worry for me is if competition is unfair. That is where we are unhappy." Jiabao described the trade as being based on "win-win programmes... and transparency."
+
+Others in Africa are delighted with the situation. "We want more investment from China," Tanzanian President Jakaya Mrisho Kikwete told the forum. Egypt's own President Hosni Mubarak talked of "peace, security and growth," and of "boosting cooperation between China and Africa."
+
+Jiabao also used his speech to respond to criticisms that China worked with nations regardless of their human rights record, such as Sudan, whose President Omar al-Beahir is wanted on a warrant issued by the International Criminal Court for war crimes. "Africa is fully capable of solving its own problems, in an African way," he said, adding that "China has never attached any political strings […] to assistance to Africa."
+
+Beshir thanked China in a speech for diplomatic work in Sudan, including working to defuse the Darfur conflict, which the United Nations says has left 300,000 dead. "We express our deep appreciation for China's efforts in backing the comprehensive peace agreement in Sudan and its peace efforts in Darfur," he said, referring to a peace deal between the northern and southern parts of his country. "We thank China particularly for backing efforts by our countries to achieve peace and stability in Africa's zones of conflict." Jiabao said China was willing to work towards "the settlement of issues of peace and security," in Africa.
+
+A further criticism has been that China has brought in Chinese workers and used their own knowledge, instead of training locals. Jiabao's speech indicated an intention to co-operate better in the fields of science and technology, as well as improve training for African students on technical courses.
+
+"Why do some only criticise China?" asked Jiabao. "Is this a view representing African countries, or rather the view of Western countries?"
+
+The Icelandic Prime Minister Jóhanna Sigurðardóttir and her coalition government narrowly escaped a commitment to resign as a €3.8 billion bill to repay British and Dutch savers following the collapse of Icesave online banking passed. The vote margin was only three votes.
+
+Only a matter of hours before the anticipated final vote, Wikileaks announced the disclosure of one of 23 documents suppressed by the Icelandic Minister of Finance: an apparent legal summary of meetings between Icelandic and EU representatives held in Brussels in November 2008. The leaked document discusses the then-assessed liabilities of Iceland at 60% of GDP, considerably higher than the reported 40% which repaying Icesave deposit holders entails.
+
+Amongst the other details in the report is emphasis of the deep-seated anger of the Icelandic people at the situation around the financial collapse, particularly the UK's use of anti-terrorism legislation in its approach to the country's banks. Iceland's interpretation of the situation, and its financial treaty obligations with the EU, considered foreign deposits lost through force majeure. All 27 EU members disagreed with Iceland's interpretation and Peter Mandelson, although he resigned from the Barroso Commission in October, presented the legal position that Iceland could not pass legislation that did not ensure treaty-mandated minimum balance returns from failed Icelandic banks.
+
+Leaked private communication from Ingibjörg Sólrún Gísladóttir, Iceland's then-foreign minister, compared the potential liabilities the country faced with the reparations imposed on Germany by the Treaty of Versailles in the wake of World War I.
+
+Three banks failed in the financial crisis: Kaupthing, Glitnir, and Landsbanki. As the list of creditors emerged it was found that, among others, UK councils had around £900 million with the banks. Landsbanki agreed to repay the majority of funds held, giving council depositors priority status. Approximately £200 million on deposit with Glitnir is at-risk; the bank has stated the councils will be treated equally with all other creditors seeing them likely to only recover 30% of the amount Glitnir held.
+
+Kaupthing faces other difficulties. The UK's Serious Fraud Office began an investigation earlier this month into the bank's UK activities. At issue are allegations savers were misled into selecting one particular account type, plus suspicious financial activity suggesting substantial amounts were moved out of the bank in the days prior to its collapse.
+
+At present, UK councils have received little more than ten percent of their over £900 million deposits. They are among over 8,500 creditors claiming a staggering total of £20 billion. The largest single claimant is the British Depositors' and Investors' Guarantee Fund seeking €5 billion, and, of some note, Formula One racing team Williams claiming around £10 million in unpaid sponsorship from Glitnir who took on the liability from the Icelandic buyers of Hamleys.
+
+Debt to 84% government-owned Royal Bank of Scotland (RBS) by Glitnir stands at around £500 million; much of the actual debt written off in 2008 as RBS posted £24 billion losses. Further write-offs by the bank are expected to total less than £50 million.
+
+Icelanders resented the discovery that fifteen senior ex-employees of Landsbanki claim €14 million between them, including a single claim of €2.7 million. Suspicion exists that the banks arranged substantial interest-free loans for various of their shareholders and executives.
+
+Today's announcement of the Icelandic government's agreement to pay out €3.8 billion keeps their application for EU membership on-track, although each one of the country's 320,000 citizens effectively faces a €12,000 debt.
+
+The UK's Communication Workers' Union have effectively rejected a belated revised pay offer by telecoms giant British Telecom. Their statement, released early this evening, indicates a formal ballot on strike action is inevitable – unless the company revises their two percent offer for 2010.
+
+The deadline set by the Communication Workers' Union (CWU) passed at noon last Friday, apparently unheeded by BT. The union's announcement of their intent to ballot members apparently resulted in the offer — one with no new money on the table for this year.
+
+Last week, when their ultimatum was ignored, CWU deputy secretary general (DSG) Andy Kerr expressed deep disappointment, citing the substantial profits made by the company in the last financial year: "[w]e're obviously very disappointed that BT has not improved its pay offer of 2% despite their healthy profits this year."
+
+The turnaround from losses of £244 million to a billion-pound-plus profit has, the union claims, galvanised their membership into seriously considering industrial action. Reports of senior directors receiving million-pound bonuses, and former Labour minister Patricia Hewitt landing over over £50,000 extra per-year, are characterised as "directors' 'snouts in the trough'". Hewitt was suspended from her parliamentary party in March over cash-for-access accusations, and works two to three days each month on BT's remuneration committee.
+
+The UK's Press Association described the now-rejected offer as being worth 2% this year, and an additional 3% in 2011 with staff bonuses of up to £250. The package supposedly contains pledges on no compulsory redundancies and the return of call centre and non-frontline work from outsource companies in India.
+
+Wikinews called both the Communication Workers' Union, and British Telecom, seeking clarification on a number of points. Richard Knowles, a BT press officer in London, forwarded their terse sub-400-word statement, refusing to be drawn on reports that the offer includes the repatriation of call centre and back-office jobs. When challenged on this work being carried out in a jurisdiction with less-stringent data protection, and computer misuse legislation, our reporter was referred back to the company's statement.
+
+Sian Jones of the CWU's Press Office, commenting prior to the union's evening statement, remarked that repatriation of call centre work was an issue that the union had prior, unrelated, discussions with BT about; she gave no indication to Wikinews this was, or was not, part of BT's revised offer.
+
+The press release, shortly after 1630 BST, expressed clear intent to carry on with the process of balloting members on strike action. In the statement, CWU DGS Andy Kerr states, "[w]e're very disappointed that BT's revised offer remains materially unchanged for this year in terms of pay."
+
+Continuing, he emphasised, "[...] we've made clear, 2 per cent is unacceptable for our members as it does not reflect the reward they expect given the contribution they have made to cost savings of £1.75 billion and profits of over £1bn. In addition, inflation is at 5.3 per cent and staff are comparing this offer with the large salary rises and bonuses for senior executives which expose the blatant double standards being adopted by the company when it comes to remuneration."
+
+The CWU statement also expresses concern over BT's disclosure of details within the offer; "BT's decision to leak their offer to the media today has also raised trust issues for us with the company."
+
+Any sustained action by CWU members in BT's employ could have a major impact on the country's communication infrastructure. Millions of UK households and businesses are reliant on BT for internet access – in addition to telephony services.
+
+Following the release of their statement, the CWU's Sian Jones confirmed that the union had not, as-yet, given BT the formal seven-days notice of balloting members on strike action.
+
+Any ballot would run for a two-week period; following such, the union would, again, be required to give seven days notice to BT; this time of their intent to take workers out on strike. She emphasised, "nobody wants to be on strike", stressing that the union last took such action in 1987, and would prefer round-table discussions and an improved offer.
+
+The structure of BT's privatisation, and breakup to permit level playing-field telephony and broadband competition, would see other Internet service providers who rely on the ageing, once GPO-owned, copper POTS infrastructure unable to resolve customer faults. According to the CWU, BT has been querying managerial staff on their skillsets – as a form of preparation for any industrial action. A union spokesperson described this as "laughable".
+
+When called for comment on the union's rejection of their revised offer, the BT press office declined to comment at this time.
+
+Yesterday's release of more US diplomatic cables by Wikileaks covered pressure on governments, Spain's judiciary, and buying foreign assistance with detentions at Guantanamo Bay. El Pais, one of five mainstream papers partnering with Wikileaks' release of documents, examined key output from Madrid's US embassy.
+
+The latest cables focus on US–Spain relations, particularly during the George W. Bush presidency, with Eduardo Aguirre serving as ambassador in Madrid. He is cited as having "personally exerted" pressure on Spain's government and judiciary; this leading to at least three investigations being dropped.
+
+Of concern to the press is the death of José Couso in 2003. The Spanish cameraman was killed during the battle for Baghdad; the Spanish judiciary intended to prosecute three US servicemen over the fatality.
+
+American use of Spanish air bases for 'extraordinary rendition' was a second concern the US embassy in Madrid pressured the government on. Spanish prosecutors had been keen to pursue 13 CIA officers over the illegal flights.
+
+Repeatedly, concern over Spain's independent judiciary invoking 'universal jurisdiction' appears in leaked cables. Reports at the time showed magistrates considered actions at Guantanamo Bay torture, and seemed keen to pursue ex-US government officials on grounds of "criminal responsibility".
+
+Cable 06MADRID1914 highlights the cases of Hamed Abderrahaman Ahmed and Moroccan Lahcen Ikassrien; respectively transferred from Guantanamo Bay, to Spanish custody, in February 2004 and July 2005.
+
+Describing conditions at the Cuban detention centre as "impossible to explain, much less justify", Hamed — better known as the "Spanish Taliban" — saw a July 2006 ruling by the country's Supreme Court annul his six-year prison sentence, granting him an immediate release. The ruling cast doubt on the reliability of evidence against Lahcen, who was released on bail.
+
+Hamed and his family, at the time, announced their intent to sue the US government over his suffering in Guantanamo Bay.
+
+Later cables illustrate how concerned the Bush administration were over possible prosecution by Baltasar Garzón. Citing an op-ed he penned for a Spanish paper in March 2007, and this subsequently being picked up by Socialist Party secretary José Blanco Lopéz. Pronouncements by the two, and others, on "criminal responsibility" were met with a diplomatically stern response; cable 07MADRID546 states that the government of Spain was "cautioned that continued statements on this issue by senior Spanish figures would be viewed negatively."
+
+Garzón, best-known for indicting former dictator Augusto Pinochet, seemed to still trouble US diplomats when planning high-level defence talks in March 2007. Mention is made to a possible investigation, and indictment of, Donald Rumsfeld. Spain had informed the US embassy in Madrid the judge in the case was working to dismiss it.
+
+As recently as March last year, Garzón sought to prosecute officials from the Bush administration.
+
+Named as potential defendants in a Reuters report, John Ashcroft, John Yoo, William Haynes II, Jay Bybee, and, aide to Vice-President Dick Cheney, David Addington were all being investigated by Garzón.
+
+Come April this year, Garzón himself faced prosecution. A probe into Franco-era war crimes saw him suspended, possibly to be tried for acting contrary to an amnesty extended to Franco supporters. It is alleged he "acted without jurisdiction".
+
+At present, the former Spanish Supreme Court judge is working at the International Criminal Court. Reports based on El Pais' investigation around the leaked cables suggest the country's judiciary has been politicised to suit American interests.
+
+With a price of US$85,000 cited for each former Guantanamo Bay detainee that Spain was to take, recent reports assert other countries have been offered financial incentives to help empty the camp.
+
+Belgium, alongside Spain, was supposedly offered more influence within the European Union in exchange for cooperating with US plans.
+
+Kuwait's interior minister is said to have refused to take any of their citizens from the camp. Describing inmates as "rotten", DPA alleges he told the US to "get rid of" detainees in an Afghan war zone.
+
+Yemen, in exchange for agreeing to take Guantanamo detainees, is said to have asked for US$11 million for the construction of a centre to rehabilitate Muslim extremists.
+
+So far, only a tiny fraction of the documents in Wikileaks possession have been made public.
+
+A two-year trial concluded yesterday in Cyprus with the court in Nicosia clearing former senior staff of Helios Airways of manslaughter. They, alongside the defunct airline, had been accused of responsibility for killing 119 in a crash near Athens.
+
+All 121 on board Flight 522 were killed but the prosecution did not charge manslaughter in relation to the two flight crew, deeming them partially responsible for their own deaths. The accident remains the worst air disaster to befall both Greece and Cyprus. Most victims were Cypriot tourists.
+
+The Cypriot jet left Larnaca on August 14, 2005. It was headed for Prague in the Czech Republic. Contact was quickly lost with the aircraft, which flew itself as far as the Greek capital on autopilot.
+
+The Boeing 737's pressurisation system is believed to have been incorrectly set by maintenance and oxygen starvation had knocked out German Captain Hans-Jurgen Merten and Cypriot co-pilot Pambos Charalambous. They never checked the system before takeoff, which had undergone testing prior to flight.
+
+An alarm had sounded both on the ground and in the air but had been ignored by those flying, as the same alarm was used for a different problem and the pilots therefore misinterpreted the alarm. This design would later be cited by victims' relatives in a civil case against Boeing.
+
+As the unresponsive jet entered Greek airspace two F-16 fighter jets intercepted. The air force reported back that the civilian craft's pilots were slumped over the controls. Passengers were similarly incapacitated. The plane reached Athens International Airport — an intermediate stop in Athens was planned — by itself and then began circling the area awaiting human input.
+
+That input eventually came in the form of a trainee pilot working on-board as a flight attendant. Investigators believe Andreas Prodromou had used multiple crew oxygen cylinders to be the last conscious person on board. The fighter pilots were able to watch him enter the cockpit.
+
+F-16 pilot Panayiotis Athanasopoulos was the last person to see Prodromou alive. He previously told the trial of initially receiving no response when signalling the jet in an attempt to get the pilots to follow him, then discovering the flight crew unconscious. The captain was out of sight. He testified he also signalled people wearing oxygen masks in the passenger cabin with similar lack of response. Prodromou, 25, entered the cockpit as the jet began losing altitude.
+
+After trying but failing to resuscitate Merten, the fighter pilots saw the trainee pilot take over the controls himself in a bid to save the plane. He was out of time. By then the aircraft had been in the air for two hours, and it ran out of fuel before it could reach the runway. Although many were deeply comatose from lack of oxygen, everyone on board was still alive when the plane crashed into a mountain at Grammatiko, north of Athens.
+
+Athanasopoulos says he gesticulated to Proprodomou and signalled him to land upon getting his attention. The trainee pilot simply pointed downwards, after which he "looked ahead and did not look towards me again as the plane went down". The airliner struck the ground levelly on its underside after straightening out moments before impact. It was torn apart.
+
+The following year saw an air accident report primarily citing human error, and an inquiry by ex-Judge Panayiotis Kallis. The Kallis report was never made public. Helios, which was renamed Ajet Airways, closed down in 2006. Helios and Boeing were sued by victims' relatives; they sought €76 million but reached a settlement for an undisclosed sum. The accident report had also blamed Boeing for an "ineffectiveness of measures" over the dual-purpose alarm system.
+
+The five defendants were charged in 2008. The defunct airline and four senior staff members each faced 119 counts of manslaughter, and alternative counts of causing death by a reckless, thoughtless or dangerous act. This gave a total of 1,190 charges. Manslaughter carries a potential life sentence with up to four years available on the lesser charge. "The charges concern two of the three most serious offences under the Cyprus penal code," deputy attorney general Akis Papasavvas said at the time.
+
+The prosecution case was that the pilots were unfit to fly and the defendants were negligent in letting them at the controls. The state prosecutor therefore needed to prove the actions of Merten and Charalambous caused the disaster, as well as that those in the dock were responsible for their employment and aware — or ought to have been aware — of inadequacies in their competence.
+
+The prosecution had noted the accused failed to seek references from Jet2, Merten's last employer. He lost that job owing to failings in his duties and was later the subject of Helios co-pilots' complaints. Charalambous was considered unlikely to achieve promotion to pilot and his ability to handle stress was questioned at trial.
+
+In reaching a majority decision, two of the three judges noted Helios chief executive Andreas Drakos and managing director Demetris Pantazis would be acquitted even if the prosecution proved its case as they were not responsible for employing the pair. This fell to co-accused operations manager George Kikkides and chief pilot Ianko Stoimenov.
+
+In any event, the verdict described "a dead-end for any procedure of identifying the competence of Merten" with only Jet2 among his previous employers being known to have a negative view of him. Subsequent official evaluations rated both him and Charalambous suitably competent to fly.
+
+"The lack of any causal association between the defendants and the negligence they were charged with for the fatal accident completely disconnects the defendants with the accident," said the 170-page verdict. "Regardless... [of] how the charges are viewed, they remain groundless and without supporting evidence. It's judged that this reason is sufficient to dismiss all charges and acquit all defendants."
+
+Assize Court President Charis Solomonides read the decision: "we conclude, without reservation, that no case has been proven prima-facie against all the defendants in all the charges they face and therefore, all the defendants are acquitted and charges are dropped." Solomonides made repeated mention of an inability for the prosecution to link the pilots' actions to those on trial, and noted that therefore no assessment had been made of their performance that day.
+
+Judge Nicolas Santis dissented. Nonetheless, he too had criticisms of the prosecution. He said they failed to properly define 'competence' and called very few experts to testify. Victims' relatives shouted in the courtroom after he finished reading his opinion; cries included "killers!" and "is this justice?".
+
+Victims' relatives had in fact predicted the acquittal and blamed the state for what they characterised as a poorly presented case. Relatives’ Committee president Nicolas Yiasoumis said "It was common knowledge that proceedings were weak due to the phrasing of the charges." There were also renewed calls for publication of the Kallis report. Yiasoumis claimed the Kallis report reached different conclusions to those used at trial, and said "We did not believe they could be convicted on the basis of the argument that they had not employed the appropriate staff."
+
+Attorney General Petros Clerides initially said an appeal will be decided upon once the decision has been read, and that the Law Office was presently studying it. Yiasoumis said relatives may take Cyprus to a European court over the case once Cypriot legal matters are concluded. Clerides has now confirmed an appeal will be filed, which the prosecution has two weeks to do. He defended the performance of those who prosecuted "this titanic case". The appeal would be to the Supreme Court.
+
+Three nations in three continents have seen attention focused on high suicide rates this week. A study found Scotland's suicide rate to be increasing away from neighbouring England, Russian press and politicians are examining the world's third-highest teen suicide rate, and new figures showed increasing Aboriginal children's suicides in Australia's Northern Territory.
+
+"Until the highest authorities see suicide as a problem, our joint efforts will be unlikely to yield any results," Boris Polozhy of Moscow's Serbsky psychiatric center said yesterday. Only fellow ex-USSR nations Belarus and Kazakhstan have higher teen suicide rates than Russia, which is at around 20 per 100,000 nationally. Tuva, Siberia and nearby Buryatiya have rates of 120 and 77 per 100,000 respectively. Thursday saw national children's ombudsman Pavel Astakhov say 4,000 youths kill themselves each year.
+
+Top Health Ministry psychologist Zurab Kekelidze yesterday responded to expert calls for action, promising to "very soon... start implementing" a plan of action to tackle the issue. He said Russian schools, which are criticised for understaffing and perceived inattention to bullying, should teach psychology.
+
+Kekelidze asked the Russian Orthodox Church to help the suicidal, and severely criticised popular online forums dedicated to suicide, where methods are compared. "I have seen websites that offer a thousand ways of killing oneself," he claimed. Astakhov wanted schools to offer assistance via a social networking presence and tackle online bullying.
+
+The overall national suicide rate is decreasing — down from 42 per 100,000 in 1995 to 23.5 two years ago. The high rate amongst teens is attributed to both school problems and violence at home. Recent high-profile cases include yesterday's death of a twelve-year-old who hung himself at home in Krasnoyarsk, Siberia, and two fourteen-year-olds who jumped hand-in-hand to their ends from a building in Lobnya, Moscow.
+
+Researchers from the Scottish cities of Edinburgh and Glasgow, and Manchester in England, have been looking at data from 1960 to 2008. Although Scotland had the lower rate until 1968, England and Wales has had the lower rate since. Both areas had increasing rates until the southern side started to fall in the '90s, and in recent years the gap has significantly increased.
+
+Data was sorted by age, gender, and method; marked increases were seen among Scotsmen aged from 25 to 54 with hanging increasing in popularity. The female rate has remained largely static.
+
+"This study adds to our understanding about patterns of suicide in Great Britain by producing sound evidence on divergences in long-term trends in Scotland compared to England and Wales," said Professor Stephen Platt, a lead researcher from Edinburgh University's Centre for Population Health Sciences. "In a future companion paper we will suggest explanations for the persisting higher rate of suicide in Scotland."
+
+Fellow joint lead researcher Roger Webb of the Centre for Suicide Prevention of Manchester University said the high Scottish hanging rate was "of particular concern as hanging has high case-fatality and is difficult to prevent, except within institutional settings." He noted "a public information campaign about hanging" could be one way of reducing the rate. Paid for by the Scottish taxpayer, the results appeared in the British Journal of Psychiatry.
+
+In an incident with parallels to the recent Moscow deaths, in 2009 Scottish and British media publicised a high-profile case in which two teenagers leap together from the Erskine Bridge, a famed suicide spot over the River Clyde where an estimated fifteen people kill themselves each year.
+
+This week also saw Howard Bath, Children's Commissioner for Australia's Northern Territory, suggest the area had the highest proportion of Aborignal girl suicides in the West. There has been a significant increase since an emergency intervention five years ago in response to a report titled Little Children are Sacred which documented widespread sexual abuse of Northern Territory children and failures by authorities to adequately respond.
+
+A national government-backed Northern Territory suicide inquiry is ongoing and due to report next month. The inquiry has heard clusters of deaths occurred around East and West Arnhem, Katherine, and the vicinity of Alice Springs. The Tiwi Islands had a very high rate from 2000 to 2005, but has now not had a suicide for a year.
+
+Female suicide rates have greatly increased to account for 40% of Northern Territory suicides amongst those aged less than eighteen. "We now have a situation in the territory where there are almost as many female as male suicides," said Bath. Lack of information is a problem; the all-party inquiry has heard evidence of much under-reporting and poor data collection. The Menzies School of Health's Gary Robinson called for a Queensland-style register of suicides.
+
+Robinson suggests cannabis-induced psychosis to be a contributing factor but laments "The big problem is nobody keeps any data. Everything is based on impressions." He also suggested bullying, as in Russia, is a problem while Bath notes violence against women may also take a role. "Aboriginal women are being hospitalised for assault at 80 times the rate of other women... Exposure to violence greatly increases the risk of a person taking their life." He also notes "I am concerned, as the commissioner, about children who are frequently exposed to violence in the home or in the immediate family."
+
+As with Scotland, hanging is a popular choice. "The method chosen is usually hanging and it is a particularly lethal method, far more than an overdose," said Bath. New South Wales, with the nation's largest indigenous population, has a suicide rate of one per 100,000 but the Northern Territory rate is over 30 per 100,000.
+
+Saturday, January 18, 2014 Media organisations in the United Kingdom have been focused on Edinburgh this week following the disappearance of three-year-old Mikaeel Kular. With the discovery of a body today Wikinews has found evidence suggesting media has been caught out by Scottish contempt of court law.
+
+The BBC College of Journalism notes the differences. "...dock identification is a more important part of court procedure [in Scotland] and therefore pictures of the accused cannot be published until the trial is over. Scottish judges consider it contempt to publish pictures of the accused." Despite this, many sources, including the BBC, have named a person detained by police and published their photograph. The BBC did this online, in addition to naming the detained individual on Radio 4.
+
+Our correspondent is based in Scotland and has been advised by a lawyer not to identify anybody detained until they have appeared in court, even if they have been arrested and charged. The Contempt of Court Act 1981 is designed to prevent prejudicial material going in front of juries before trial. Although UK-wide legislation, the law is interpreted differently north of the border than in England and Wales.
+
+The BBC College of Journalism advises Scottish legal advice be sought before publishing images of the accused. Channel 4's Producer's Handbook notes "the law has tended to be interpreted more strictly in Scotland" but does not advise on how so. Images of arrested persons in high-profile cases are often published in cases south of the border.
+
+Channel 4 is also amongst organisations to have named the detained person and put an image of them online. Police announced last night that a body believed to be the missing child had been found in Fife and that an individual had been detained. The boy had been missing since Thursday morning although there was a possible sighting of him then. Hundreds of volunteers have assisted police searching the Scottish capital for the boy.
+
+Wikinews has also found the following organisations publishing material that may prove problematic as the case becomes a major media story.
+
+Some Scottish publications have also been publishing similar material.
+
+The articles rank amongst the most-read items on many of the news websites. Unlike in England and Wales, where only the Attorney General can prosecute contempt of this sort, in Scotland the media organisations can be charged by an accused person. Wikinewsies in Scotland have noted remarks made about the named person's alleged wrongdoing on public transport and Facebook, suggesting widespread knowledge of their identity.
+
+Several of the organisations involved are no stranger to being prosecuted for contempt over cases in neighbouring England. In 2011 The Sun and The Daily Mail were successfully prosecuted for contempt by Attorney General Dominic Grieve after they published a photo of a murder defendant posing with a gun. The case did not involve firearms and Grieve spoke of "seriously impeded or prejudiced" proceedings if any jurors saw the photos. The trial was not stopped as the photo was removed from circulation before the jury saw it and the defendant was found guilty.
+
+In 2011 The Sun and Mirror were fined for reporting negatively about an arrested suspect in the high-profile Jo Yeates murder investigation. Chris Jeffries, landlord of the victim, was subsequently released from police custody and proved to be entirely innocent. Jeffries also pursued libel action against a number of publications. Politicians subsequently considered a law banning the naming of arrested persons who have not been charged throughout the UK as a direct result of this case.
+
+The Daily Mail and Mirror were back in court the next year for their coverage of a trial involving serial killer Levi Bellfield. The two papers were again fined after Dominic Grieve told the High Court in London of an "avalanche" of "seriously prejudicial" stories. The papers published their stories after Bellfield was convicted of abducting and murdering schoolgirl Milly Dowler. The trial was not yet over, however, as the jury was still considering an additional charge relating to another alleged attempted abduction. That charge was dropped because of news coverage.
+
+Wikinews is awaiting comment from several prominent Scottish professors of law on the issues raised by this article.
+
+An Indonesia AirAsia jet vanished over the Kumai region today. The flight carried 162 people.
+
+Among the 155 passengers and seven crew flying from Surabaya to Singapore are three Koreans, one Malaysian, and one person variously reported as a French or UK national. The rest are Indonesians. There are sixteen children and an infant. The plane was diverting around weather formations over the Java Sea when contact with air traffic control (ATC) in Jakarta was lost.
+
+Local search and rescue have been told the flight last spoke to controllers at 6:12 local time seeking to climb from 32,000ft to 38,000ft. The flight vanished from radar at 6:17. The transponder ceased to be received a minute later. ATC issued a series of escalating alerts in response. It was due to enter Singaporean airspace at 6:52 and land by around 8:30.
+
+The Indonesian Navy, police forces, and National Search and Rescue Agency are focusing on an area 20 nautical miles from East Belitung. The plane went missing in the vicinity of Pulau Belitung Island. A rescue boat with a crew of 22 has been dispatched, with water police providing an additional vessel. The Indonesian Civil Aviation Authority is overseeing the efforts. Searches are presently suspended until morning.
+
+The Civil Aviation Authority of Singapore is "ready to provide any assistance to support the search and rescue effort" according to a statement. The Singaporean military has sent two C-130 aircraft to assist. The Indian Navy has reportedly placed three ships and a Boeing P8-1 on standby to help.
+
+Australia has also offered assistance. Australian Foreign Minister Julie Bishop telephoned her Indonesian equivalent, Retno Marsudi, to offer support. Bishop has also offered Australian assistance to South Korea, Singapore, and Malaysia. Australian Prime Minister Tony Abbott contacted Indonesian President Joko Widodo to offer sympathies and a P3 Orion plane.
+
+Areas for families and friends have been set up at Changi Airport where the flight was headed and at Juanda International Airport where it departed. The airline said in a statement they would "keep all parties informed as more information becomes available" about "the status of the passengers and crew members on board".
+
+"I hope I can get information soon on the whereabouts of our family members," one weeping woman at Juanda told Antara. She said she has four relatives on board and heard about the disappearance from news reports.
+
+The area where the plane vanished around 40 minutes into its trip was experiencing thunderstorms. Some clouds were as high as 50,000ft. The aircraft, Airbus A320-200 registration PK-AXC and serial number 3648, was six years old. It was undertaking flight designation QZ8501 and last underwent maintenance in November. Management company Doric own and lease the aircraft.
+
+Pilot Iriyanto and co-pilot Remi Emmanuel Plesel have over 8,000 hours experience between them. Airbus released a statement saying the plane had accumulated 23,000 flying hours on 13,600 flights. The French-based airframer said it would assist investigators. The BEA, which investigates aviation mishaps in France, is liaising with their Indonesian counterparts at the National Transportation Safety Committee to provide assistance.
+
+The engines were built by CFM International, a joint enterprise between US firm General Electric and French engineering company Safran. The US connection means the US National Transportation Safety Board (NTSB) can also join the probe.The NTSB says it is ready and willing to assist if required.
+
+A screenshot apparently leaked from an ATC radar screen shows the flight ascending through 36,000ft with a ground speed of 353knts. The aircraft would normally be travelling faster, with an Emirates jet also on the screen showing a ground speed of 503knts at 36,000ft.
+
+"My only thought are with the passengers and my crew" said AirAsia boss Tony Fernandes. He said he is heading to Surabaya and thanked Malaysian, Singaporean, and Indonesian authorities for emergency efforts. Fernandes bought AirAsia for a symbolic price from the Malaysian government in 2002. By 2010 it had expanded from two aircraft to 86.
+
+"I am touched by the massive show of support especially from my fellow airlines" said Fernandes. "This is my worst nightmare." He urged staff to "Pray hard. [...] Our priority is looking after all the next-of-kin for my staff and passengers."
+
+Djoko Murjatmodjo, acting head of transportation in Indonesia, said "We don't dare to presume what has happened except that it has lost contact." Singaporean Prime Minister Lee Hsien Loong said he is "saddened" and his "thoughts are with the passengers and their families". Pope Francis used today's address in St. Peter's Square, the Vatican to say he was praying for the missing. Malaysian Prime Minister Najib Razak called the news "Very sad to hear[...] My thoughts are with the families. Malaysia stands ready to help."
+
+The British Embassy in Jakarta has acknowledged reports a UK citizen may be missing. US President Barack Obama has also been briefed. Initial reports claim AirAsia did not include British when listing the nationalities missing, but the UK Foreign and Commonwealth Office say a UK victim's next of kin have been informed.
+
+The present version of AirAsia's statement lists a UK passenger and a French crewmember. France24 identifies co-pilot Plesel as French.
+
+AirAsia is based in Malaysia. 2014 has been a year of air disasters for the country; Malaysia Airlines flight 370 has been missing since March with 239 on board and in July Malaysia Airlines Flight 17 was shot down in Ukraine with 298 casualties. Both involved Boeing 777 aircraft.
+
+AirAsia has a good record with no previous major crashes.
+
+In late December, Indonesian cargo ship MV Namse Bangdzod vanished in local waters. The tanker, gross tonnage around 1,150 and loaded with crude palm oil, had over ten crewmembers. Wikinews examined data and contacted experts and local authorities in an effort to establish further details.
+
+The exact date of disappearance is unclear, with industry publications reporting either December 27 or December 28. Crew totals are also unclear, with both eleven and twelve reported by industry sources while The Jakarta Post reports a captain and eleven other crew. Wikinews has contacted the Command and Control Centre of the Coast Guard seeking to clarify, among other things, the date of the disappearance and is awaiting a response.
+
+Wikinews is also awaiting responses from both the Coast Guard and the National Search and Rescue Agency detailing the efforts being made to find the ship, which was last known to be in the Java Sea. MV Namse Bangdzod sailed with cargo from Sampit, a port town on a river in Borneo; it was last bound for Jakarta. It is owned and operated by Indonesian companies and also registered in Indonesia. The 75 m (250 ft) ship was built in 1993 in Japan.
+
+Ships broadcast their position and other information via both the Automatic Identification System (AIS) and the Long Range Identification and Tracking (LRIT) system. AIS is a ship-to-ship safety system, but can also be detected from further afield by satellites. Marine Traffic's AIS tracking database shows a reestablishment of AIS contact by MV Namse Bangdzod on January 6, with a pattern described by Marine Bulletin as "rather hectic and kind of confused". In addition to asking local authorities, Wikinews sought expert input on the AIS data.
+
+Dr. Tristan Smith of University College London, a shipping researcher with expert experience interpreting AIS results, explained to Wikinews that crews might turn their AIS transponders off on purpose for security reasons, such as "in certain sea areas where piracy is a risk" in order to "avoid attracting unwanted attention. This can involve them being turned off for several days at a time." Doug Miller of Milltech Marine, a firm specialising in AIS, told our correspondent an AIS transponder will broadcast automatically provided it has power and antennae, even if the crew abandoned the vessel.
+
+Baslan Damang, a security official from the port of departure, on Tuesday told The Jakarta Post radio broadcasts were being used to alert other traffic such as fishing vessels to look out for MV Namse Bangdzod. He added authorities "are still waiting for updates on the tanker's condition, so please refrain from speculating that it had been hijacked". As of yesterday, no oil slicks or other evidence of accidents have been found along the scheduled route the vessel was due to take. A major search continues.
+
+Miller and Smith both acknowledged faults with the AIS system on-board as possible explanations, with Miller describing issues with the signal between the transponder and the satellite receiving it as one potential scenario for intermittent data reception. He too suggested a hypothetical scenario, in which "the AIS equipment has been tampered with or has been turned off for some of the time — either intentionally or accidentally or due to a power malfunction." Smith called the disappearance an "interesting" case; Miller said "It is a little hard to definitively say what's going on". Miller explained that while transponders generally transmit every ten seconds "even if the transponder is transmitting there is no guarantee that other vessels or MarineTraffic can see it". "It could also be a power supply issue or faulty transponder", said Smith.
+
+Smith told Wikinews "There are also some operations done on ships containing hazardous cargoes[...] where all risks of sparking/arcs need to be removed and radio transmitting equipment is sometimes turned off for this reason." He said this applied to product tankers, but the long duration of AIS downtime would in this instance be unusual if this is the reason. Smith had one more theory: Namse Bangdzod could be the victim of identity theft, with a second vessel conducting manoeuvres it wished to conceal while falsely transmitting information identifying itself as Namse Bangdzod. Smith told Wikinews this might happen in cases of illegal fishing. He stated "In this scenario, it would normally be expected that both the legal and illegal transmission would be received but depending on how Marine Traffic handle this, it's possible the two signals could be confused."
+
+Smith drew attention to LRIT as another method for search and rescue personnel to find the tanker. Unlike AIS, which is a safety and tracking system, LRIT is used for maritime security by seagoing nations. Created under the auspices of the International Maritime Organization, LRIT allows states to examine data about ships bearing their flag, visiting their ports, or in or near their waters.
+
+Like all vessels exceeding 300 tons, Namse Bangdzod is required to transmit LRIT data. Search and rescue bodies can also access this information; Smith told Wikinews he believed this would include foreign navies with ships in the Java Sea. Singapore, India, and Australia have in the past conducted emergency searches of the Java Sea: All three nations offered military assistance after Indonesia AirAsia Flight 8501 vanished in December 2014.
+
+Marine Traffic's website's most recently publicly available AIS result, as of Tuesday, showed the ship underway a few miles off Jakarta. VesselFinder listed no AIS results for the last month. Vessel Tracker's database had no sighting of the ship within the last 59 days on Tuesday; the website noted the AIS signal received from Jakarta but declared the ship was not actually there. Maritime Connector has an entry for the ship in its database but has no location data available.
+
+Local authorities, according to Maritime Bulletin, have noted other unusual AIS data. The website yesterday suggested piracy, perhaps to obtain the valuable cargo, is now the most prominent theory. The Indonesian Palm Oil Producers Association reports a value of US$473.60 per metric ton of crude palm oil as of November 2018, with the price decreasing that month. "Its plausible that an explanation [why] the AIS transponder is not transmitting is that it had been turned off by pirates who wanted to hamper the efforts of a rescue mission" Smith told Wikinews yesterday.
+
+Yesterday the Search and Rescue Agency told The Jakarta Post it was intending to end its search on the basis of piracy, which is outside its remit; the paper also spoke to the Navy, who told it this was as-yet uncomfirmed and noted no ransom has been sought and the ship vanished from an area without previous piracy problems. Four Navy ships assisted by aircraft are searching. "We will continue searching until we find it," 1st Fleet Command's Navy Information Agency head Arba Agung told The Jakarta Post, which also today reported location data falsely showing the ship in Sunda Kelapa Port after its inaccurate position in Jakarta Bay was recorded.
+
+United Kingdom-based pharmaceutical giant GlaxoSmithKline (GSK) confirmed January 15 it had rejected three "unsolicited, conditional and non-binding proposals" by Unilever to acquire its Consumer Healthcare division, including one bid of GBP50 billion in value made on December 20, believing Unilever "fundamentally undervalued" the business and its potential.
+
+News that Unilever attempted to buy GSK Consumer Healthcare for 50 billion pounds, split between GBP41.7 billion in cash and 8.3 billion in Unilever shares, was first reported by The Sunday Times, and subsequently confirmed by both companies. Had the latest acquisition offer gone through, it would have been the largest deal since the beginning of the Covid-19 pandemic, and one of the biggest ever among companies listed on the London Stock Exchange.
+
+A deal would likely mean integrating the GSK division into Unilever's own beauty and personal care business, which has seen profit margins struggle under Covid-19 lockdowns and higher costs for plastics and petrochemicals.
+
+A brief response on the Unilever website confirmed it "had approached GSK and Pfizer about a potential acquisition", and adds GSK Consumer Healthcare "would be a strong strategic fit" as the company looks to rework its portfolio. GSK indicated the proposals were "carefully evaluated" by its board of directors, but unanimously rejected under the conclusion they "were not in the best interests of GSK shareholders" and "failed to reflect the intrinsic value of the business and its potential".
+
+The Sunday Times have indicated the latest deal did not include an acquisition premium or recognition of corporate synergies; the joint venture between GSK and healthcare firm Pfizer, which holds a minority stake in the company, was initially projected to generate GBP500 million in cost savings by this year and realise "substantial cost synergies". The BBC's business editor Simon Jack wrote that a standard takeover premium would be about 30%, but could be reduced over the GBP10 billion in debt GSK was predicted to "leave on the books", of the GBP22 billion net debt GSK reported for Q3 2021.
+
+The deals were assessed by the Board respective of a proposed demerger of GSK Consumer Health into a separate PLC in the middle of this year. Jack wrote GSK "always" had "an open mind to a trade sale to another party if the price was right." Unilever did not take into account the standard takeover premium, the value of cost savings and Board confidence Consumer Health could deliver "superior organic sales growth" of between four and six per cent in the medium term. This was despite valuations of about GBP50 billion by Goldman Sachs and Barclays analysts, and a lower GBP45 billion valuation by Jeffries Group.
+
+There are no current talks between Unilever and either Pfizer or GSK, and the Unilever statement reads: "There can be no certainty that any agreement will be reached." Under CEO Alan Jope, Unilever has focused its investments and marketing on brands which "communicate a strong environmental or social purpose" by streamlining its holdings in items like beauty products and tea. Jope previously said Unilever would concentrate on smaller takeovers in industries like luxury beauty and wellness.
+
+However, Russ Mould, investment director at AJ Bell, told the BBC this would be a "high risk deal" at a time investors are cautious about GSK's performance, but also a time of rising inflation he says encourages "consumer goods with loyal customers". Mould added despite strong cashflow, Unilever had recently missed targets on sales and profit margins, putting pressure on the CEO.
+
+Pressure by activist shareholders Elliott Management Corporation and Bluebell Capital Partners have also mounted against GSK CEO Emma Walmsley over the unit's failure to develop a Covid-19 vaccine and Walmsley's own lack of scientific experience. GSK has been involved in the ongoing development of a Covid-19 vaccine with French biopharmaceutical company Sanofi, and announced preliminary results from Phase 3 trials last month.
+
+In 2018, Unilever bought several consumer nutritional products from GSK, including its flagship product Horlicks, and merged its Indian subsidiary, Hindustan Unilever, with GSK Consumer Healthcare India.

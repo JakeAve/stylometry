@@ -5,8 +5,8 @@ import { chunkParagraphs, gutenbergBody, htmlText, readManifests } from "./corpu
 const manifests = readManifests();
 
 describe("manifests", () => {
-  it("reads historical and books", () => {
-    expect(manifests.map((m) => m.type).sort()).toEqual(["books", "historical"]);
+  it("reads historical, books, news and blogs", () => {
+    expect(manifests.map((m) => m.type).sort()).toEqual(["blogs", "books", "historical", "news"]);
   });
 
   it.each(manifests.map((m) => [m.type, m] as const))("%s chunks sum to 27", (_, m) => {
@@ -71,6 +71,7 @@ describe("htmlText", () => {
   it("falls back to main, then body", () => {
     expect(htmlText("<body><p>Menu</p><main><p>Only main.</p></main></body>")).toBe("Only main.");
     expect(htmlText("<body><p>One<p>Two</body>")).toBe("One\n\nTwo");
+    expect(htmlText("<main><p>One<br />\n <br />Two<br>three</p></main>")).toBe("One\n\nTwo three");
   });
 
   it("strips links and scripts and decodes entities", () => {

@@ -121,7 +121,9 @@ export function element(html: string, tag: string): string | undefined {
 export function htmlText(html: string): string {
   const cleaned = html
     .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|figure|aside)\b[\s\S]*?<\/\1\s*>/gi, "");
+    .replace(/<(script|style|figure|aside)\b[\s\S]*?<\/\1\s*>/gi, "")
+    // Some CMSs put a whole story in one <p>, paragraphs split by a blank line of <br>s.
+    .replace(/<br\s*\/?>\s*(?:&nbsp;\s*)?<br\s*\/?>/gi, "</p><p>");
   const root =
     element(cleaned, "article") ?? element(cleaned, "main") ?? element(cleaned, "body") ?? cleaned;
   const paras: string[] = [];
