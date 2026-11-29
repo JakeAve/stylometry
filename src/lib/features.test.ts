@@ -30,7 +30,8 @@ describe("measure", () => {
     expect(FEATURE_IDS.every((id) => values[id] === null)).toBe(true);
   });
 
-  it("computes rhythm from 100 sentences", () => {
+  it("computes rhythm from 40 sentences, not fewer", () => {
+    expect(measure("One two. One two three four. ".repeat(19)).values.rhythm).toBeNull();
     const text = Array.from({ length: 50 }, () => "One two. One two three four.").join(" ");
     const r = measure(text).values.rhythm!;
     expect(r).toBeGreaterThan(0.34);
@@ -74,6 +75,7 @@ describe("measure", () => {
   it("measures LLM-marker vocabulary", () => {
     expect(MARKER_WORDS.has("delves")).toBe(true);
     expect(MARKER_WORDS.size).toBeGreaterThan(200);
+    expect(MARKER_WORDS.has("this")).toBe(false);
     expect(measure("This study delves into intricate details").values.markers!).toBeGreaterThan(0);
     expect(measure("The cat sat on the mat").values.markers).toBe(0);
   });

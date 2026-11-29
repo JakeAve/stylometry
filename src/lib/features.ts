@@ -165,7 +165,7 @@ export function measure(raw: string): Measured {
   values.archaism = per1000(countArchaism(words));
   values.paratacticAnd = per1000(sents.filter((s) => /^["']?and\b/i.test(s)).length);
   values.commas = per1000(cleaned.text.match(/(?<!\d),|,(?!\d)/g)?.length ?? 0);
-  if (ns >= 100) {
+  if (ns >= 40) {
     const logs = lengths.map(Math.log);
     const mean = logs.reduce((a, b) => a + b, 0) / logs.length;
     values.rhythm = Math.sqrt(logs.reduce((a, b) => a + (b - mean) ** 2, 0) / (logs.length - 1));
