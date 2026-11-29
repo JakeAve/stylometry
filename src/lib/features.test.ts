@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { FEATURE_IDS, measure } from "./features";
 import mark1 from "./fixtures/kjv-mark-1.txt?raw";
-import { MARKER_WORDS } from "./lists/markers";
 
 const name = (i: number) => String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
 
@@ -70,14 +69,6 @@ describe("measure", () => {
   it("skips commas between digits", () => {
     const m = measure("The budget rose to 1,250,000 dollars, they said.");
     expect((m.values.commas! * m.words) / 1000).toBeCloseTo(1);
-  });
-
-  it("measures LLM-marker vocabulary", () => {
-    expect(MARKER_WORDS.has("delves")).toBe(true);
-    expect(MARKER_WORDS.size).toBeGreaterThan(200);
-    expect(MARKER_WORDS.has("this")).toBe(false);
-    expect(measure("This study delves into intricate details").values.markers!).toBeGreaterThan(0);
-    expect(measure("The cat sat on the mat").values.markers).toBe(0);
   });
 
   it("measures archaism and sentence-initial And on KJV Mark 1", () => {

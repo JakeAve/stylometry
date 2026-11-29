@@ -1,6 +1,5 @@
 import { ARCHAIC_WORDS, ETH_STOP } from "./lists/archaisms";
 import { FUNCTION_WORDS } from "./lists/functionWords";
-import { MARKER_WORDS } from "./lists/markers";
 import { NOMINALIZATION_STOP } from "./lists/nominalizationStop";
 import { ED_STOP, IRREGULAR_PRETERITES } from "./lists/preterites";
 import { FIRST_SECOND_PERSON, THIRD_PERSON } from "./lists/pronouns";
@@ -20,7 +19,6 @@ export const FEATURE_IDS = [
   "pastTense",
   "archaism",
   "paratacticAnd",
-  "markers",
   "involvementUnquoted",
 ] as const;
 
@@ -39,7 +37,7 @@ export const AXES: readonly FeatureId[] = [
   "contractions",
 ];
 export const RESERVE: readonly FeatureId[] = ["rhythm", "nominalization", "pastTense"];
-export const FLAGS: readonly FeatureId[] = ["archaism", "paratacticAnd", "markers"];
+export const FLAGS: readonly FeatureId[] = ["archaism", "paratacticAnd"];
 
 export const FEATURE_LABELS: Record<FeatureId, string> = {
   sentenceLength: "Sentence length",
@@ -55,7 +53,6 @@ export const FEATURE_LABELS: Record<FeatureId, string> = {
   pastTense: "Past tense",
   archaism: "Archaism",
   paratacticAnd: "Sentence-initial And",
-  markers: "2024 LLM-marker vocabulary",
   involvementUnquoted: "Involvement outside quotes",
 };
 
@@ -159,7 +156,6 @@ export function measure(raw: string): Measured {
   values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
   values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
   values.contractions = per1000(words.filter(isContraction).length);
-  values.markers = per1000(words.filter((w) => MARKER_WORDS.has(w.toLowerCase())).length);
   values.nominalization = per1000(words.filter(isNominalization).length);
   values.pastTense = per1000(countPastTense(words));
   values.archaism = per1000(countArchaism(words));
