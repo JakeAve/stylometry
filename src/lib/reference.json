@@ -34,8 +34,8 @@
       "std": 8.71725
     },
     "rhythm": {
-      "mean": 0.949202,
-      "std": 0.185782
+      "mean": 0.80642,
+      "std": 0.209198
     },
     "nominalization": {
       "mean": 17.5818,
@@ -54,8 +54,8 @@
       "std": 5.77731
     },
     "markers": {
-      "mean": 23.7821,
-      "std": 6.10332
+      "mean": 4.9839,
+      "std": 2.76827
     },
     "involvementUnquoted": {
       "mean": 38.0756,
@@ -80,7 +80,7 @@
         "pastTense": 67.7628,
         "archaism": 0,
         "paratacticAnd": 0.996512,
-        "markers": 18.9337,
+        "markers": 2.98954,
         "involvementUnquoted": 6.30517
       }
     },
@@ -101,7 +101,7 @@
         "pastTense": 80.8709,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 16.0705,
+        "markers": 2.59202,
         "involvementUnquoted": 120.519
       }
     },
@@ -122,7 +122,7 @@
         "pastTense": 69.1095,
         "archaism": 0.463822,
         "paratacticAnd": 0,
-        "markers": 15.7699,
+        "markers": 2.78293,
         "involvementUnquoted": 52.1452
       }
     },
@@ -143,7 +143,7 @@
         "pastTense": 53.3199,
         "archaism": 0,
         "paratacticAnd": 2.01207,
-        "markers": 23.6419,
+        "markers": 4.52716,
         "involvementUnquoted": 3.15956
       }
     },
@@ -164,7 +164,7 @@
         "pastTense": 80.4486,
         "archaism": 0,
         "paratacticAnd": 1.95027,
-        "markers": 20.4778,
+        "markers": 3.90054,
         "involvementUnquoted": 66.8003
       }
     },
@@ -185,7 +185,7 @@
         "pastTense": 68.9655,
         "archaism": 0,
         "paratacticAnd": 0.971345,
-        "markers": 22.8266,
+        "markers": 4.85673,
         "involvementUnquoted": 36.5039
       }
     },
@@ -206,7 +206,7 @@
         "pastTense": 74.0166,
         "archaism": 0.517598,
         "paratacticAnd": 1.0352,
-        "markers": 20.1863,
+        "markers": 1.5528,
         "involvementUnquoted": 27.0463
       }
     },
@@ -222,12 +222,12 @@
         "involvement": 11.5718,
         "thirdPerson": 34.2334,
         "contractions": 1.44648,
-        "rhythm": null,
+        "rhythm": 0.756984,
         "nominalization": 9.6432,
         "pastTense": 66.5381,
         "archaism": 0,
         "paratacticAnd": 1.92864,
-        "markers": 21.6972,
+        "markers": 4.8216,
         "involvementUnquoted": 11.5718
       }
     },
@@ -243,12 +243,12 @@
         "involvement": 73.4079,
         "thirdPerson": 43.2669,
         "contractions": 24.7934,
-        "rhythm": null,
+        "rhythm": 0.731537,
         "nominalization": 0.97229,
         "pastTense": 74.8663,
         "archaism": 0,
         "paratacticAnd": 0.97229,
-        "markers": 8.75061,
+        "markers": 0.97229,
         "involvementUnquoted": 74.0741
       }
     },
@@ -264,12 +264,12 @@
         "involvement": 48.9777,
         "thirdPerson": 50.8797,
         "contractions": 2.85307,
-        "rhythm": null,
+        "rhythm": 0.771458,
         "nominalization": 8.5592,
         "pastTense": 84.641,
         "archaism": 14.2653,
         "paratacticAnd": 2.37756,
-        "markers": 23.3,
+        "markers": 3.32858,
         "involvementUnquoted": 51.0309
       }
     },
@@ -285,12 +285,12 @@
         "involvement": 33.6467,
         "thirdPerson": 75.7051,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.747409,
         "nominalization": 19.2974,
         "pastTense": 78.1791,
         "archaism": 0,
         "paratacticAnd": 0.494805,
-        "markers": 24.2454,
+        "markers": 5.93765,
         "involvementUnquoted": 0
       }
     },
@@ -311,7 +311,7 @@
         "pastTense": 37.7734,
         "archaism": 0,
         "paratacticAnd": 1.98807,
-        "markers": 15.4076,
+        "markers": 4.97018,
         "involvementUnquoted": 4.69484
       }
     },
@@ -327,12 +327,12 @@
         "involvement": 75.7143,
         "thirdPerson": 49.5238,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.925148,
         "nominalization": 20.9524,
         "pastTense": 62.381,
         "archaism": 0,
         "paratacticAnd": 0.952381,
-        "markers": 20.4762,
+        "markers": 7.14286,
         "involvementUnquoted": 69.3374
       }
     },
@@ -348,12 +348,12 @@
         "involvement": 69.1383,
         "thirdPerson": 44.5892,
         "contractions": 1.002,
-        "rhythm": null,
+        "rhythm": 0.851228,
         "nominalization": 12.024,
         "pastTense": 82.6653,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 20.5411,
+        "markers": 4.50902,
         "involvementUnquoted": 63.4573
       }
     },
@@ -369,12 +369,12 @@
         "involvement": 25.2927,
         "thirdPerson": 7.49415,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.513572,
         "nominalization": 29.0398,
         "pastTense": 20.1405,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 30.445,
+        "markers": 11.7096,
         "involvementUnquoted": 25.2927
       }
     },
@@ -390,12 +390,12 @@
         "involvement": 1.21704,
         "thirdPerson": 27.1805,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.500353,
         "nominalization": 40.568,
         "pastTense": 33.2657,
         "archaism": 0,
         "paratacticAnd": 0.40568,
-        "markers": 35.6998,
+        "markers": 9.73631,
         "involvementUnquoted": 1.22299
       }
     },
@@ -411,12 +411,12 @@
         "involvement": 65.8263,
         "thirdPerson": 46.2185,
         "contractions": 3.26797,
-        "rhythm": null,
+        "rhythm": 0.869081,
         "nominalization": 26.6106,
         "pastTense": 57.423,
         "archaism": 0,
         "paratacticAnd": 1.40056,
-        "markers": 22.8758,
+        "markers": 8.40336,
         "involvementUnquoted": 46.1847
       }
     },
@@ -432,12 +432,12 @@
         "involvement": 21.6953,
         "thirdPerson": 50.9586,
         "contractions": 13.1181,
-        "rhythm": null,
+        "rhythm": 0.905094,
         "nominalization": 16.6498,
         "pastTense": 68.6176,
         "archaism": 0.504541,
         "paratacticAnd": 1.51362,
-        "markers": 36.8315,
+        "markers": 4.03633,
         "involvementUnquoted": 0.657895
       }
     },
@@ -458,7 +458,7 @@
         "pastTense": 70.4648,
         "archaism": 0,
         "paratacticAnd": 1.49925,
-        "markers": 21.989,
+        "markers": 4.9975,
         "involvementUnquoted": 48.8506
       }
     },
@@ -474,12 +474,12 @@
         "involvement": 11.3947,
         "thirdPerson": 21.8778,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.60812,
         "nominalization": 17.32,
         "pastTense": 31.4494,
         "archaism": 0,
         "paratacticAnd": 1.36737,
-        "markers": 20.5105,
+        "markers": 6.38104,
         "involvementUnquoted": 12.3457
       }
     },
@@ -495,12 +495,12 @@
         "involvement": 48.0116,
         "thirdPerson": 70.3201,
         "contractions": 0.484966,
-        "rhythm": null,
+        "rhythm": 0.686816,
         "nominalization": 13.579,
         "pastTense": 56.2561,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 24.7333,
+        "markers": 2.9098,
         "involvementUnquoted": 46.3867
       }
     },
@@ -516,12 +516,12 @@
         "involvement": 29.1306,
         "thirdPerson": 22.3031,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.594531,
         "nominalization": 20.4825,
         "pastTense": 51.4338,
         "archaism": 0,
         "paratacticAnd": 0.455166,
-        "markers": 26.8548,
+        "markers": 6.37233,
         "involvementUnquoted": 26.6979
       }
     },
@@ -537,12 +537,12 @@
         "involvement": 54.1072,
         "thirdPerson": 21.6429,
         "contractions": 0.983768,
-        "rhythm": null,
+        "rhythm": 0.912527,
         "nominalization": 8.85391,
         "pastTense": 24.5942,
         "archaism": 0,
         "paratacticAnd": 3.44319,
-        "markers": 26.5617,
+        "markers": 4.42696,
         "involvementUnquoted": 54.1072
       }
     },
@@ -558,12 +558,12 @@
         "involvement": 38.3104,
         "thirdPerson": 23.5756,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.645973,
         "nominalization": 15.7171,
         "pastTense": 12.279,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 24.558,
+        "markers": 5.40275,
         "involvementUnquoted": 36.9446
       }
     },
@@ -584,7 +584,7 @@
         "pastTense": 73.1582,
         "archaism": 0,
         "paratacticAnd": 2.57599,
-        "markers": 22.6687,
+        "markers": 2.57599,
         "involvementUnquoted": 2.79851
       }
     },
@@ -600,12 +600,12 @@
         "involvement": 20.7715,
         "thirdPerson": 60.8309,
         "contractions": 10.3858,
-        "rhythm": null,
+        "rhythm": 0.752892,
         "nominalization": 14.3422,
         "pastTense": 80.1187,
         "archaism": 0,
         "paratacticAnd": 0.98912,
-        "markers": 22.7498,
+        "markers": 3.46192,
         "involvementUnquoted": 3.1746
       }
     },
@@ -626,7 +626,7 @@
         "pastTense": 84.5797,
         "archaism": 0,
         "paratacticAnd": 1.03146,
-        "markers": 14.4404,
+        "markers": 0,
         "involvementUnquoted": 47.491
       }
     },
@@ -642,12 +642,12 @@
         "involvement": 13.3202,
         "thirdPerson": 28.6137,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.608192,
         "nominalization": 30.0937,
         "pastTense": 24.1737,
         "archaism": 0,
         "paratacticAnd": 0.98668,
-        "markers": 37.0005,
+        "markers": 7.89344,
         "involvementUnquoted": 9.49868
       }
     },
@@ -663,12 +663,12 @@
         "involvement": 8.51277,
         "thirdPerson": 9.51427,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.733282,
         "nominalization": 59.5894,
         "pastTense": 19.5293,
         "archaism": 0,
         "paratacticAnd": 0.500751,
-        "markers": 22.033,
+        "markers": 5.00751,
         "involvementUnquoted": 8.51277
       }
     },
@@ -684,12 +684,12 @@
         "involvement": 12.4875,
         "thirdPerson": 29.97,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.953536,
         "nominalization": 32.4675,
         "pastTense": 15.4845,
         "archaism": 2.997,
         "paratacticAnd": 0.999001,
-        "markers": 28.971,
+        "markers": 11.4885,
         "involvementUnquoted": 12.4875
       }
     },
@@ -705,12 +705,12 @@
         "involvement": 31.8884,
         "thirdPerson": 17.9372,
         "contractions": 0.498256,
-        "rhythm": null,
+        "rhythm": 0.692239,
         "nominalization": 21.425,
         "pastTense": 15.9442,
         "archaism": 9.96512,
         "paratacticAnd": 0.996512,
-        "markers": 21.9233,
+        "markers": 3.98605,
         "involvementUnquoted": 31.8884
       }
     },
@@ -726,12 +726,12 @@
         "involvement": 50.0695,
         "thirdPerson": 43.579,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.8662,
         "nominalization": 21.7895,
         "pastTense": 59.8053,
         "archaism": 0,
         "paratacticAnd": 0.927214,
-        "markers": 23.1803,
+        "markers": 3.70885,
         "involvementUnquoted": 51.1717
       }
     },
@@ -747,12 +747,12 @@
         "involvement": 45.1423,
         "thirdPerson": 40.7262,
         "contractions": 20.6084,
-        "rhythm": null,
+        "rhythm": 0.612357,
         "nominalization": 20.1178,
         "pastTense": 55.4465,
         "archaism": 1.47203,
         "paratacticAnd": 0.981354,
-        "markers": 19.6271,
+        "markers": 3.92542,
         "involvementUnquoted": 41.7515
       }
     },
@@ -768,12 +768,12 @@
         "involvement": 91.2088,
         "thirdPerson": 30.0366,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.601338,
         "nominalization": 12.4542,
         "pastTense": 70.696,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 22.3443,
+        "markers": 4.3956,
         "involvementUnquoted": 91.2088
       }
     },
@@ -789,12 +789,12 @@
         "involvement": 35.2609,
         "thirdPerson": 56.4175,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.805708,
         "nominalization": 20.2163,
         "pastTense": 62.5294,
         "archaism": 0,
         "paratacticAnd": 0.470146,
-        "markers": 29.149,
+        "markers": 5.1716,
         "involvementUnquoted": 41.5271
       }
     },
@@ -815,7 +815,7 @@
         "pastTense": 71.9145,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 22.3518,
+        "markers": 3.40136,
         "involvementUnquoted": 85.034
       }
     },
@@ -836,7 +836,7 @@
         "pastTense": 69.5479,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 19.3741,
+        "markers": 3.4774,
         "involvementUnquoted": 99.8502
       }
     },
@@ -857,7 +857,7 @@
         "pastTense": 56.7477,
         "archaism": 10.4912,
         "paratacticAnd": 2.86123,
-        "markers": 23.3667,
+        "markers": 2.38436,
         "involvementUnquoted": 75.5981
       }
     },
@@ -873,12 +873,12 @@
         "involvement": 72.7817,
         "thirdPerson": 56.8295,
         "contractions": 0.498504,
-        "rhythm": null,
+        "rhythm": 1.52687,
         "nominalization": 21.4357,
         "pastTense": 24.9252,
         "archaism": 16.4506,
         "paratacticAnd": 1.49551,
-        "markers": 23.9282,
+        "markers": 3.98804,
         "involvementUnquoted": 72.3684
       }
     },
@@ -894,12 +894,12 @@
         "involvement": 71.9459,
         "thirdPerson": 23.6601,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.960787,
         "nominalization": 24.1429,
         "pastTense": 10.14,
         "archaism": 2.41429,
         "paratacticAnd": 1.44858,
-        "markers": 30.9029,
+        "markers": 5.31144,
         "involvementUnquoted": 71.9459
       }
     },
@@ -915,12 +915,12 @@
         "involvement": 48.7805,
         "thirdPerson": 54.6341,
         "contractions": 0.487805,
-        "rhythm": null,
+        "rhythm": 0.826133,
         "nominalization": 14.1463,
         "pastTense": 60,
         "archaism": 2.92683,
         "paratacticAnd": 0.487805,
-        "markers": 22.9268,
+        "markers": 3.90244,
         "involvementUnquoted": 11.5523
       }
     },
@@ -936,12 +936,12 @@
         "involvement": 2.34852,
         "thirdPerson": 26.3034,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.453639,
         "nominalization": 22.5458,
         "pastTense": 11.7426,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 36.1672,
+        "markers": 9.39408,
         "involvementUnquoted": 2.34852
       }
     },
@@ -957,12 +957,12 @@
         "involvement": 7.80107,
         "thirdPerson": 23.4032,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.595648,
         "nominalization": 25.8411,
         "pastTense": 13.6519,
         "archaism": 0,
         "paratacticAnd": 0.487567,
-        "markers": 24.3784,
+        "markers": 8.28864,
         "involvementUnquoted": 7.80107
       }
     },
@@ -978,12 +978,12 @@
         "involvement": 9.37808,
         "thirdPerson": 24.6792,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.838012,
         "nominalization": 36.0316,
         "pastTense": 42.4482,
         "archaism": 0,
         "paratacticAnd": 0.493583,
-        "markers": 32.0829,
+        "markers": 8.8845,
         "involvementUnquoted": 9.62025
       }
     },
@@ -1004,7 +1004,7 @@
         "pastTense": 38.0788,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 28.5591,
+        "markers": 4.32713,
         "involvementUnquoted": 7.54885
       }
     },
@@ -1020,12 +1020,12 @@
         "involvement": 24.1196,
         "thirdPerson": 59.8167,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.695392,
         "nominalization": 16.4014,
         "pastTense": 74.7709,
         "archaism": 0,
         "paratacticAnd": 0.964785,
-        "markers": 22.6725,
+        "markers": 6.2711,
         "involvementUnquoted": 23.8675
       }
     },
@@ -1041,12 +1041,12 @@
         "involvement": 49.776,
         "thirdPerson": 44.7984,
         "contractions": 1.99104,
-        "rhythm": null,
+        "rhythm": 0.930316,
         "nominalization": 24.3902,
         "pastTense": 53.2603,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 26.879,
+        "markers": 6.96864,
         "involvementUnquoted": 49.776
       }
     },
@@ -1062,12 +1062,12 @@
         "involvement": 11.2745,
         "thirdPerson": 27.451,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.800716,
         "nominalization": 33.8235,
         "pastTense": 30.3922,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 15.1961,
+        "markers": 4.41176,
         "involvementUnquoted": 11.3022
       }
     },
@@ -1083,12 +1083,12 @@
         "involvement": 22.761,
         "thirdPerson": 42.5532,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.852483,
         "nominalization": 29.6883,
         "pastTense": 15.8337,
         "archaism": 4.45324,
         "paratacticAnd": 0.494805,
-        "markers": 38.5948,
+        "markers": 13.8545,
         "involvementUnquoted": 20.6379
       }
     },
@@ -1104,12 +1104,12 @@
         "involvement": 38.3275,
         "thirdPerson": 40.8163,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.597781,
         "nominalization": 3.48432,
         "pastTense": 70.6819,
         "archaism": 51.767,
         "paratacticAnd": 31.3589,
-        "markers": 17.4216,
+        "markers": 3.98208,
         "involvementUnquoted": 38.3275
       }
     },
@@ -1130,7 +1130,7 @@
         "pastTense": 14.014,
         "archaism": 87.0871,
         "paratacticAnd": 1.5015,
-        "markers": 17.017,
+        "markers": 1.5015,
         "involvementUnquoted": 113.113
       }
     },
@@ -1146,12 +1146,12 @@
         "involvement": 51.6821,
         "thirdPerson": 46.8064,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.534974,
         "nominalization": 10.7265,
         "pastTense": 5.36324,
         "archaism": 41.4432,
         "paratacticAnd": 7.80107,
-        "markers": 20.4778,
+        "markers": 1.95027,
         "involvementUnquoted": 51.6821
       }
     },
@@ -1167,12 +1167,12 @@
         "involvement": 30.9735,
         "thirdPerson": 111.603,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.482244,
         "nominalization": 1.96657,
         "pastTense": 79.1544,
         "archaism": 45.2311,
         "paratacticAnd": 29.9902,
-        "markers": 27.532,
+        "markers": 1.96657,
         "involvementUnquoted": 30.9735
       }
     },
@@ -1188,12 +1188,12 @@
         "involvement": 45.8853,
         "thirdPerson": 39.9002,
         "contractions": 0,
-        "rhythm": null,
+        "rhythm": 0.904454,
         "nominalization": 24.4389,
         "pastTense": 19.9501,
         "archaism": 46.384,
         "paratacticAnd": 1.99501,
-        "markers": 26.9327,
+        "markers": 3.99002,
         "involvementUnquoted": 45.8853
       }
     }
