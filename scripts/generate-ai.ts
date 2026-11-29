@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import type { Manifest } from "./corpus.ts";
 
 type Grid = {
-  models: { id: string; family: string }[];
+  models: { id: string; family: string; chunks: number }[];
   prompts: { id: string; text: string }[];
 };
 
@@ -25,7 +25,7 @@ export function manifestFor(grid: Grid, generated: string): Manifest {
       author: m.id,
       year: Number(generated.slice(0, 4)),
       licence: "generated",
-      chunks: 9,
+      chunks: m.chunks,
       path: `corpus/ai/${m.family}.txt`,
       model: m.id,
       generated,
@@ -63,6 +63,11 @@ async function main() {
     return;
   }
 
+  if (process.argv.includes("--pool")) {
+    writePooled(grid);
+    return;
+  }
+
   const base = process.env.AI_BASE_URL;
   const key = process.env.AI_API_KEY;
   const missing = [!base && "AI_BASE_URL", !key && "AI_API_KEY"].filter(Boolean);
@@ -80,6 +85,11 @@ async function main() {
     console.log(`generated ${m.family}/${p.id}`);
   }
 
+  writePooled(grid);
+}
+
+// Pasted or generated outputs -> one text per family plus the manifest.
+function writePooled(grid: Grid) {
   for (const m of grid.models) {
     const parts = grid.prompts.map((p) => readFileSync(outFile(m.family, p.id), "utf8"));
     writeFileSync(new URL(`corpus/ai/${m.family}.txt`, ROOT), pool(parts));

@@ -1,0 +1,41 @@
+Why the Sky Is Dark at Night
+
+Most people think they know why the sky is dark at night. The sun has gone down, so it is dark. That answer is true, but it hides one of the strangest puzzles in the history of science. The puzzle is simple to state and very hard to solve. If the universe goes on forever, and it is full of stars, then every direction you look should end on a star. The whole night sky should be as bright as the surface of the sun. It is not. Why?
+
+This question is known as Olbers' paradox, after a German doctor and astronomer named Heinrich Olbers who wrote about it in 1823. He was not the first to ask it. Johannes Kepler raised it in the early 1600s. Edmond Halley, of Halley's comet, worried about it a century later. But the name stuck to Olbers, and the puzzle has been named after him ever since.
+
+To see why it is a real problem, picture yourself standing in the middle of a huge forest. The trees are scattered more or less evenly in every direction, and the forest goes on and on. If you look straight out from where you stand, at eye level, your line of sight will hit a tree trunk sooner or later. It might be a close tree or a far one, but if the forest is big enough, you will always hit one. Turn a little to the left and look again. Same thing. In a large enough forest, every direction ends on bark. You cannot see out.
+
+Now replace the trees with stars and the forest with the universe. If space goes on forever and stars are spread through it more or less evenly, every line of sight from your eye should end on the surface of some star. Some of those stars are close and some are unimaginably far. The far ones look dimmer, of course. But here is the trick: there are more of them. As you look farther out, each star looks fainter, but the number of stars at that distance grows by exactly the right amount to make up for it. When you add it all up, the far stars together give just as much light as the near ones. The sky should blaze from edge to edge.
+
+It does not. So something in the setup must be wrong. For a long time, people tried to find the mistake.
+
+One early idea was that dust and gas between the stars block the light. This sounds sensible. There really is dust in space, and it really does dim the light of distant stars. But the idea does not work. If the dust soaked up all that starlight, it would heat up. Over time it would get as hot as the stars themselves and start to glow just as brightly. The dust would not hide the light. It would become part of it.
+
+Another idea was that stars are not spread evenly. Maybe they come in clumps, with huge empty spaces in between. This is true too. Stars gather into galaxies, and galaxies gather into clusters, with great voids between them. But clumping alone does not fix the problem. In an endless universe, even a clumpy one, you can still run into a galaxy in every direction if you look far enough. The forest has groves and clearings, but it still goes on forever.
+
+The real answer came from a strange place, and it came in pieces. Oddly, one of the first people to get close to it was not a scientist at all. It was the American writer Edgar Allan Poe. In 1848, in a long and odd essay called Eureka, Poe suggested that the only way to explain the dark sky was that light from the most distant stars has not reached us yet. He was guessing, and much of the rest of his essay was wild. But on this point he was right.
+
+Here is the idea. Light does not arrive instantly. It moves very fast, about 300,000 kilometers every second, but it still takes time to cross space. Light from the moon takes a little over a second to reach us. Light from the sun takes about eight minutes. Light from the nearest star beyond the sun takes over four years. Light from far galaxies takes millions or billions of years.
+
+Now suppose the universe is not infinitely old. Suppose it had a beginning. Then there is a limit to how far we can see. Light from very far away simply has not had enough time to get here. It is still on its way. It is like standing in that forest at night with a flashlight, except the forest only became visible a certain amount of time ago, and light from the farthest trees is still traveling toward you.
+
+Modern science says the universe is about 13.8 billion years old. That means we can only see things whose light has had time to reach us in that span. Beyond that edge, there may be more stars and galaxies, but their light has not arrived. Our view is like a bubble with us at the center. Inside the bubble there are a great many stars, but not nearly enough to cover every patch of sky. There are gaps, and the gaps are dark.
+
+Stars also do not live forever. They are born, they burn for millions or billions of years, and they die. So even inside our bubble, not every star is shining at the same time. This adds to the darkness. A universe of finite age, filled with stars that switch on and off, cannot fill the sky with light.
+
+But there is a second piece to the answer, and it is just as important. The universe is expanding. In the 1920s, the astronomer Edwin Hubble found that distant galaxies are moving away from us, and the farther away they are, the faster they are going. This is not because we are at the center of anything. It is because space itself is stretching. Every galaxy is moving away from every other one, like raisins in a loaf of bread rising in an oven.
+
+When space stretches, it stretches the light traveling through it. Light is a wave, and stretching a wave makes it longer. Longer waves of light carry less energy. Visible light, stretched enough, turns into infrared light, which our eyes cannot see. Stretched even more, it becomes microwaves. So the light from very far galaxies not only arrives late. It arrives weakened, shifted out of the colors we can see. This effect is called redshift, because the light moves toward the red end of the rainbow and then past it.
+
+Here is where the story takes its most beautiful turn. In a sense, the sky is not dark after all. It is full of light. We just cannot see it with our eyes.
+
+In 1964, two scientists at Bell Labs in New Jersey, Arno Penzias and Robert Wilson, were working with a large radio antenna. They kept picking up a faint hiss that came from every direction in the sky, day and night, all year round. At first they thought it was a fault in their equipment. They even cleaned out pigeon droppings from inside the antenna, hoping that would fix it. It did not. The hiss was real.
+
+What they had found was the oldest light in the universe. Long ago, when the universe was very young, it was hot and dense, filled with a glowing fog of gas. It was, in fact, about as bright as the surface of a star in every direction. Olbers' bright sky really did exist once. As the universe grew and cooled, the fog cleared, and that light was set free to travel through space. Over billions of years, the stretching of space has pulled that light into long, weak microwaves. Today it is everywhere, a faint glow filling the whole sky. Scientists call it the cosmic microwave background.
+
+So the full answer to the question "Why is the sky dark at night?" goes something like this. The universe has a finite age, so light from beyond a certain distance has not reached us. Stars do not live forever, so there are not enough of them shining to fill every patch of sky. And space is expanding, so the light that does reach us from far away has been stretched out of the colors we can see. If our eyes could see microwaves, the whole night sky would glow, faint and even, from horizon to horizon. That glow is the leftover light of the universe's early days.
+
+What makes Olbers' paradox so lovely is how much it gets out of so little. A child can ask the question. Anyone can look up and see the darkness. Yet answering it properly needs the speed of light, the life cycle of stars, the age of the universe and the stretching of space. The darkness between the stars is not empty of meaning. It is evidence. It tells us that the universe had a beginning and that it has been growing ever since.
+
+The next time you step outside on a clear night, look at the black spaces between the stars. You are not just seeing an absence of light. You are seeing a kind of record of time itself, written across the whole sky.

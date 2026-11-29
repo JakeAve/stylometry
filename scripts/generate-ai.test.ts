@@ -6,7 +6,7 @@ test("pool joins in order with blank lines", () => {
 });
 
 test("manifest has one text per family", () => {
-  const grid = { models: [{ id: "x/y", family: "x" }], prompts: [] };
+  const grid = { models: [{ id: "x/y", family: "x", chunks: 14 }], prompts: [] };
   const [t] = manifestFor(grid, "2026-11-28").texts;
-  expect(t).toMatchObject({ author: "x/y", year: 2026, chunks: 9, licence: "generated" });
+  expect(t).toMatchObject({ author: "x/y", year: 2026, chunks: 14, licence: "generated" });
 });

@@ -1,98 +1,96 @@
 {
   "models": [
     {
-      "id": "anthropic/claude-fable-5.2",
-      "family": "anthropic"
+      "id": "claude-opus-5-5 (Claude Code subagent)",
+      "family": "anthropic",
+      "chunks": 14
     },
     {
-      "id": "openai/gpt-6.2-astra",
-      "family": "openai"
-    },
-    {
-      "id": "google/gemini-4-carbon",
-      "family": "google"
+      "id": "gpt-5.6-luna (ChatGPT free, web)",
+      "family": "openai",
+      "chunks": 13
     }
   ],
   "prompts": [
     {
       "id": "history-essay",
-      "text": "Write an essay of about 1,200 words on a topic in history. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in history. Use plain language."
     },
     {
       "id": "history-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of history. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of history. Use plain language."
     },
     {
       "id": "science-essay",
-      "text": "Write an essay of about 1,200 words on a topic in science. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in science. Use plain language."
     },
     {
       "id": "science-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of science. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of science. Use plain language."
     },
     {
       "id": "travel-essay",
-      "text": "Write an essay of about 1,200 words on a topic in travel. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in travel. Use plain language."
     },
     {
       "id": "travel-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of travel. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of travel. Use plain language."
     },
     {
       "id": "technology-essay",
-      "text": "Write an essay of about 1,200 words on a topic in technology. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in technology. Use plain language."
     },
     {
       "id": "technology-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of technology. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of technology. Use plain language."
     },
     {
       "id": "food-essay",
-      "text": "Write an essay of about 1,200 words on a topic in food. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in food. Use plain language."
     },
     {
       "id": "food-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of food. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of food. Use plain language."
     },
     {
       "id": "money-essay",
-      "text": "Write an essay of about 1,200 words on a topic in money. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in money. Use plain language."
     },
     {
       "id": "money-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of money. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of money. Use plain language."
     },
     {
       "id": "health-essay",
-      "text": "Write an essay of about 1,200 words on a topic in health. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in health. Use plain language."
     },
     {
       "id": "health-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of health. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of health. Use plain language."
     },
     {
       "id": "nature-essay",
-      "text": "Write an essay of about 1,200 words on a topic in nature. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in nature. Use plain language."
     },
     {
       "id": "nature-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of nature. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of nature. Use plain language."
     },
     {
       "id": "work-essay",
-      "text": "Write an essay of about 1,200 words on a topic in work. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in work. Use plain language."
     },
     {
       "id": "work-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of work. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of work. Use plain language."
     },
     {
       "id": "family-essay",
-      "text": "Write an essay of about 1,200 words on a topic in family. Use plain language."
+      "text": "Write an essay of about 1,500 words on a topic in family. Use plain language."
     },
     {
       "id": "family-story",
-      "text": "Write a short story of about 1,200 words that is set in the world of family. Use plain language."
+      "text": "Write a short story of about 1,500 words that is set in the world of family. Use plain language."
     }
   ]
 }

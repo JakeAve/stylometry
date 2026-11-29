@@ -1,0 +1,41 @@
+Why Nothing Lasts Anymore
+
+My grandmother had a toaster that she used for forty years. It was chrome, heavy, and ugly in a way that later became stylish. When one of the heating wires broke, my grandfather took it apart on the kitchen table, twisted the wire back together with pliers, and put it back. It worked for another decade. When she died, someone in the family took it home, and as far as I know it still makes toast.
+
+I have owned four toasters in the last twelve years. None of them broke in a way I could fix. One just stopped heating. One had a lever that snapped. One had a little circuit board inside that died, and when I opened it up, I found that the parts were glued together and couldn't be replaced. I threw them all away. I didn't feel good about it, but I didn't know what else to do.
+
+This essay is about that feeling. It is about why so many of the things we buy now, especially electronic things, seem built to fail, and why so few of us can fix them when they do. It's a small question on the surface. But I think it points at something bigger about how we live with technology, and who gets to control the things we own.
+
+Let's start with the obvious part. Things today are more complicated than they used to be. A modern toaster may have a timer chip, sensors, and a little screen. A car from the 1970s could be fixed by someone with a set of wrenches and a manual. A car today has dozens of small computers in it, and many problems can only be found by plugging in a special tool. A phone is a computer, a camera, a radio, and a battery all squeezed into a thin slab of glass and metal. Of course these things are harder to fix. There is simply more inside them.
+
+But complexity is not the whole story. A lot of things are hard to fix because someone decided to make them that way.
+
+Take phones. For years, many phones were made so the battery could not be swapped out by the owner. Batteries wear out. That is just chemistry. After two or three years, most phone batteries hold much less charge than they did when new. If you could pop in a new battery for a small price, your phone might last five or six years. But if the battery is glued in, and the case is sealed, and opening it risks breaking the screen, most people will just buy a new phone. That is good for the company that sells phones. It is less good for you, and much worse for the landfill.
+
+Or take screws. Some companies use unusual screw heads that need special drivers you can't buy at a normal hardware store. Some use glue instead of screws at all. Some pair parts to the device using software, so that if you swap in a new screen or camera, even an original one from the same company, the phone shows a warning or turns off certain features. The part works fine. The software just refuses to trust it unless the company's own repair shop installed it.
+
+None of these choices are accidents. They are business decisions. Some of them have reasons beyond profit. Glue can make a device thinner and more water resistant. Pairing parts can make it harder for thieves to sell stolen phones for parts. Those are real benefits. But the effect, whatever the intent, is that the owner of a device has less and less say over it. You paid for it. You hold it in your hand. But in a lot of ways, you don't really control it.
+
+This goes beyond phones. Farmers have fought for years over tractors that can't be repaired without software from the maker. A farmer in the middle of harvest, with a broken tractor and a field of crops that won't wait, has to call a dealer who may be hours away and booked for days. The farmer may know exactly what is wrong. He may have the part sitting in his barn. But he can't make the tractor accept it without the dealer's computer. For people whose whole living depends on a machine, this is not a small problem.
+
+The same thing shows up in hospitals, where staff have sometimes been unable to fix breathing machines and other equipment because the makers would not share manuals or tools. It shows up in game consoles, laptops, refrigerators, and even some electric toothbrushes. Once you start looking for it, you see it everywhere.
+
+So what can be done? The good news is that people have started pushing back. There is a movement often called "right to repair." The basic idea is simple. If you own something, you should be able to fix it, or take it to whoever you want to fix it. Companies should make parts, tools, and manuals available at fair prices. They should not use software to block working parts.
+
+Over the past several years, a number of states and countries have passed laws along these lines. Some apply to phones and electronics. Some apply to farm equipment or cars. The laws are not perfect, and companies have found ways around some of them. But they have made a difference. Some phone makers now sell repair kits and parts directly to customers. Some have started designing devices that are easier to open. A few have even started bragging about how repairable their products are, which would have been hard to imagine fifteen years ago.
+
+There is also a quieter change happening, in the form of repair cafés and community fix-it nights. These are events, often at a library or church hall, where people bring in broken things and volunteers help them fix them. Lamps, vacuum cleaners, jeans with holes, radios, laptops. Sometimes the fix takes five minutes. Sometimes it can't be done. But people leave knowing a bit more about how their things work, and a lot of stuff that would have been thrown away gets another few years of life.
+
+I went to one of these once with a broken lamp. An older man with reading glasses on a cord took it apart, showed me the loose wire, and handed me the screwdriver so I could fix it myself. It took about ten minutes. I was ridiculously proud. I think about that lamp every time I turn it on.
+
+That pride matters more than it might seem. When we can't fix our things, we start to see them as magic boxes. They work, or they don't, and we have no idea why. That makes us more dependent on the companies that make them. It also makes us more careless. If something is impossible to understand and cheap to replace, why take care of it? But when you know how something works, even a little, you treat it differently. You notice when it starts to sound wrong. You clean it. You keep it.
+
+I don't want to pretend that the answer is for everyone to go back to chrome toasters and rotary phones. Modern technology does amazing things, and a lot of it is better than what came before. A phone today can do more than a room full of computers could do fifty years ago. Cars are much safer. Many appliances use far less energy. Some of the complexity is worth it.
+
+The question is not whether things should be complex. It is whether the people who own them should be locked out. Those are two different questions, and companies sometimes blur them on purpose. They say a device is too complicated for owners to fix, when really it has been designed so that only they can fix it.
+
+There's also the question of waste. Every year, the world throws away a huge amount of electronic junk. Much of it contains metals that were hard to dig out of the ground and chemicals that are harmful when they leak. Only a small part of it is recycled properly. A lot of it ends up in poorer countries, where people take it apart by hand, often without protection, to pull out anything of value. Making things last longer is one of the simplest ways to cut down that pile. A phone that lasts six years instead of three means half as many phones.
+
+So the next time something breaks, I'd ask you to try something before you throw it out. Look up the problem online. See if there is a guide or a video. See if there is a repair shop nearby, or a repair café. You may not be able to fix it. But you may find that you can, and that it's easier than you thought. And if you find that you can't, because the company made it impossible, it's worth being a little angry about that. Being angry is how most laws get changed.
+
+My grandmother's toaster didn't last forty years because it was special. It lasted because when it broke, someone could open it up and see what was wrong. That's not a high bar. It's one we used to clear without thinking. It seems worth trying to clear it again.
