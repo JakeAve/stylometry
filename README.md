@@ -3,8 +3,8 @@
 Paste in a text and see where its style falls on a set of measurable axes,
 compared with a fixed reference corpus of very different writing.
 
-Status: design, checked against the literature in November 2026. No
-measurement code yet.
+Status: the first pass is built on reference corpus version 1 (135 chunks).
+The design was checked against the literature in November 2026.
 
 ## Goal
 
@@ -13,7 +13,7 @@ For any text, show:
 1. **How it writes**: a radar chart of interpretable style features.
 2. **What it sounds like**: a 2-D map that places it among reference texts
    by function-word similarity.
-3. **Flags**: separate scores for archaic English and AI-typical vocabulary.
+3. **Flags**: separate scores for archaic English and sentence-initial "And".
 
 Reference sources: historical texts (before 1800, including a sample of the
 King James Bible), books (about 1800 to 1930), news and articles, blogs, and
@@ -59,8 +59,10 @@ lists. No POS tagger, no parser, no backend.
   the historical texts, capped at 10k words like any other text. It is a
   translation, so it shows its translators' 1611 English, not the original
   authors.
-- AI prose: generate it with several models, prompts and topics, or you will
-  be measuring one prompt.
+- AI prose: two model families across a grid of prompts and topics, so it
+  measures more than one prompt. Claude (opus, run as Claude Code subagents)
+  gives 13 chunks and free ChatGPT on the web (gpt-5.6-luna) gives 14, pooled
+  into the one ai type. Two families are still few; more would widen the cloud.
 - Historical texts and books both come from Project Gutenberg, split by
   period: prose from before 1800, and novels and non-fiction from about 1800
   to 1930, where the public domain ends. Use several authors in each.
@@ -69,19 +71,20 @@ lists. No POS tagger, no parser, no backend.
 
 ## Radar axes
 
-First pass, most widely used first. All eight need only the tokenizer and
-word lists.
+First pass. All eight need only the tokenizer and word lists. Every axis
+passed the correlation check on the 135 reference chunks; the largest |r|
+between two axes is word length against involvement (−0.63).
 
-| #   | Axis                   | Measure                                                                                                                                              | Evidence                                                                                                                                                                                                                                                                                                                      |
-| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Sentence length        | Mean words per sentence, z-scored on its log                                                                                                         | Standard feature since Yule (1939). Lengths are roughly lognormal, so the raw mean is driven by the tail ([Covington](https://www.covingtoninnovations.com/mc/8570/TextStatistics.pdf))                                                                                                                                       |
-| 2   | Word length            | Mean letters per word, skipping numbers and URLs                                                                                                     | Loads −.58 on Biber's Dimension 1, informational side ([loadings table](https://www.uni-bamberg.de/fileadmin/eng-ling/fs/Chapter_21/23DimensionsofEnglish.html))                                                                                                                                                              |
-| 3   | Vocabulary richness    | MATTR with a 100-word window; no value below 100 words                                                                                               | Usual windows are 50 or 100. MATTR can compare texts of different lengths, but it measures local diversity, and [Bestgen](https://perso.uclouvain.be/yves.bestgen/images/RMAL24.pdf) prefers HD-D for a whole-text view. McCarthy & Jarvis (2010) advise using several indices                                                |
-| 4   | Function-word density  | Tokens in the map's closed word list, per 1,000 words                                                                                                | Function words are the best-validated feature family ([Stamatatos 2009](https://www.clips.uantwerpen.be/~walter/educational/material/Stamatatos_survey2009.pdf), [Koppel et al. 2009](https://u.cs.biu.ac.il/~koppel/papers/authorship-JASIST-final.pdf)). Collapsing the profile to one density number is our simplification |
-| 5   | Comma rate             | Commas per 1,000 words                                                                                                                               | Punctuation frequencies are among the most common stylometric features ([Lagutina et al. 2019](https://www.hse.ru/data/2021/11/25/1448867181/6.2019-A%20Survey%20on%20Stylometric%20Text%20Features.pdf)); JGAAP and writeprints-static ship them                                                                             |
-| 6   | Involvement            | _I, me, my, mine, myself, we, us, our, ours, ourselves, you, your, yours, yourself, yourselves, thou, thee, thy, thine, thyself, ye_ per 1,000 words | Biber Dimension 1: second person loads .86, first person .74. Pronoun forms follow [Nini's MAT](https://raw.githubusercontent.com/andreanini/multidimensionalanalysistagger/master/Manual.pdf)                                                                                                                                |
-| 7   | Third-person reference | _he, she, they, him, her, them, his, their, himself, herself, themselves_ per 1,000 words                                                            | Biber Dimension 2, loading .73. Past tense (.90) is the other half of narrativity and is in reserve below                                                                                                                                                                                                                     |
-| 8   | Contraction rate       | _n't, 'll, 're, 've, 'm, 'd_ forms per 1,000 words, plus _'s_ only after _it, that, he, she, there, here, what, who, let_                            | Biber Dimension 1, loading .90. The _'s_ rule is our own, to keep possessives out                                                                                                                                                                                                                                             |
+| #   | Axis                   | Measure                                                                                                                                              | Evidence                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Sentence length        | Mean words per sentence, z-scored on its log                                                                                                         | Standard feature since Yule (1939). Lengths are roughly lognormal, so the raw mean is driven by the tail ([Covington](https://www.covingtoninnovations.com/mc/8570/TextStatistics.pdf))                                                                                                                                                                                                                                |
+| 2   | Word length            | Mean letters per word, skipping numbers and URLs                                                                                                     | Loads −.58 on Biber's Dimension 1, informational side ([loadings table](https://www.uni-bamberg.de/fileadmin/eng-ling/fs/Chapter_21/23DimensionsofEnglish.html))                                                                                                                                                                                                                                                       |
+| 3   | Vocabulary richness    | MATTR with a 100-word window; no value below 100 words                                                                                               | Usual windows are 50 or 100. MATTR can compare texts of different lengths, but it measures local diversity, and [Bestgen](https://perso.uclouvain.be/yves.bestgen/images/RMAL24.pdf) prefers HD-D for a whole-text view. McCarthy & Jarvis (2010) advise using several indices                                                                                                                                         |
+| 4   | Comma rate             | Commas per 1,000 words                                                                                                                               | Punctuation frequencies are among the most common stylometric features ([Lagutina et al. 2019](https://www.hse.ru/data/2021/11/25/1448867181/6.2019-A%20Survey%20on%20Stylometric%20Text%20Features.pdf)); JGAAP and writeprints-static ship them                                                                                                                                                                      |
+| 5   | Involvement            | _I, me, my, mine, myself, we, us, our, ours, ourselves, you, your, yours, yourself, yourselves, thou, thee, thy, thine, thyself, ye_ per 1,000 words | Biber Dimension 1: second person loads .86, first person .74. Pronoun forms follow [Nini's MAT](https://raw.githubusercontent.com/andreanini/multidimensionalanalysistagger/master/Manual.pdf)                                                                                                                                                                                                                         |
+| 6   | Third-person reference | _he, she, they, him, her, them, his, their, himself, herself, themselves_ per 1,000 words                                                            | Biber Dimension 2, loading .73. Past tense (.90) is the other half of narrativity and is in reserve below                                                                                                                                                                                                                                                                                                              |
+| 7   | Contraction rate       | _n't, 'll, 're, 've, 'm, 'd_ forms per 1,000 words, plus _'s_ only after _it, that, he, she, there, here, what, who, let_                            | Biber Dimension 1, loading .90. The _'s_ rule is our own, to keep possessives out                                                                                                                                                                                                                                                                                                                                      |
+| 8   | Rhythm                 | Std of log sentence length; no value below 40 sentences                                                                                              | Not established stylometry. One study reports a variation score of 0.33 for human arXiv abstracts against 0.18–0.31 for two small models ([arXiv 2507.10475](https://arxiv.org/html/2507.10475v1)), and defines the score two different ways. [arXiv 2308.09067](https://arxiv.org/abs/2308.09067) shows a histogram only. Promoted from reserve: its \|r\| with every other axis is at most 0.48 (word length, −0.48) |
 
 Involvement uses the whole text. The rate outside quoted speech is shown as
 a secondary number, because the KJV has no quotation marks and its speech
@@ -89,14 +92,14 @@ cannot be removed while the NIV's can. Egbert & Mahlberg (2017) split
 Dickens's novels at quotation marks and found speech and narration far apart
 on Dimension 1.
 
-**In reserve.** These have algorithms and can replace an axis that fails the
+**In reserve.** These are measured and can replace an axis that fails the
 correlation check.
 
-| Axis           | Measure                                                                                       | Why it waits                                                                                                                                                                                                                                                                                                              |
-| -------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rhythm         | Std of log sentence length; needs 100 sentences                                               | Not established stylometry. One study reports a variation score of 0.33 for human arXiv abstracts against 0.18–0.31 for two small models ([arXiv 2507.10475](https://arxiv.org/html/2507.10475v1)), and defines the score two different ways. [arXiv 2308.09067](https://arxiv.org/abs/2308.09067) shows a histogram only |
-| Nominalization | Words ending _-tion, -ment, -ness, -ity_ and their plurals, per 1,000 words, minus a stoplist | Biber's definition ([corpora docs](https://rdrr.io/cran/corpora/man/BNCbiber.html)) counts nouns and loads on Dimension 3. Without a stoplist the KJV scores on _city, nation, generation, wilderness, witness, garment_. Build the stoplist from the top 50 matches per source type                                      |
-| Past tense     | Irregular preterites (_went, came, saw, spake, begat_) plus _-ed_ words not after _have/be_   | Biber Dimension 2, loading .90. A word list is a rough stand-in for a tagger; validate it once offline against spaCy on the frozen corpus                                                                                                                                                                                 |
+| Axis                  | Measure                                                                                       | Why it waits                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nominalization        | Words ending _-tion, -ment, -ness, -ity_ and their plurals, per 1,000 words, minus a stoplist | Biber's definition ([corpora docs](https://rdrr.io/cran/corpora/man/BNCbiber.html)) counts nouns and loads on Dimension 3. Without a stoplist the KJV scores on _city, nation, generation, wilderness, witness, garment_. Build the stoplist from the top 50 matches per source type. Stays in reserve: word length against nominalization is r = 0.79                                         |
+| Past tense            | Irregular preterites (_went, came, saw, spake, begat_) plus _-ed_ words not after _have/be_   | Biber Dimension 2, loading .90. A word list is a rough stand-in for a tagger; validate it once offline against spaCy on the frozen corpus. Not needed on the radar; third person against past tense is r = 0.64, under the threshold                                                                                                                                                           |
+| Function-word density | Tokens in the map's closed word list, per 1,000 words                                         | Function words are the best-validated feature family ([Stamatatos 2009](https://www.clips.uantwerpen.be/~walter/educational/material/Stamatatos_survey2009.pdf), [Koppel et al. 2009](https://u.cs.biu.ac.il/~koppel/papers/authorship-JASIST-final.pdf)). Collapsing the profile to one density number is our simplification. Left the radar: word length against function words is r = −0.82 |
 
 **Dropped: stance** (hedges minus boosters).
 [Hyland (1998)](https://jolantasinkuniene.wordpress.com/wp-content/uploads/2014/03/hyland-boosting-hedging-and-the-negotiation-of-academic-knowledge-1998.pdf)
@@ -107,10 +110,14 @@ that uses a difference score. If it comes back, it is two rates from short
 unambiguous lists with no modals.
 
 Before keeping any axis, check its correlation with the others on the
-reference corpus and drop one of any pair above about 0.7. The pairs to
-watch are function-word density against word length, and contractions
-against involvement. Flesch–Kincaid is left out because it is a linear
-combination of sentence length and syllables per word.
+reference corpus and drop one of any pair above about 0.7. On the 135
+reference chunks two pairs failed: word length against function-word density
+(−0.82), so function-word density, the later of the two, left the radar, and
+word length against nominalization (0.79), which keeps nominalization in
+reserve. Contractions against involvement, the other pair we watched, came
+to 0.49. No axis was swapped for lack of spread: the most zeros on any axis
+is contractions, 0 in 24% of chunks. Flesch–Kincaid is left out because it
+is a linear combination of sentence length and syllables per word.
 
 Two limits on what the radar means:
 
@@ -149,26 +156,15 @@ Kept off the radar so they don't dominate its shape.
   against 4,048 in spoken and 263 in academic American English
   ([Language Log](https://languagelog.ldc.upenn.edu/nll/?p=1876)). That count
   includes capitals at the start of verses that continue a sentence. Under
-  the rule above the KJV comes to roughly 14,000 per million.
+  the rule above the whole KJV measures 14.03 per 1,000 words, about 14,030
+  per million.
 - In Greek, 410 of the 678 verses in Mark begin with _kai_
   ([source](https://catholic-resources.org/Bible/Mark-Literary.htm)).
 - This is parataxis, a feature of translation from Hebrew and Greek, not of
   old English. Plain modern prose can score here too.
 
-**2024 LLM-marker vocabulary**
-
-- Rate per 1,000 words of the style words in Kobak et al.'s published list
-  ([paper](https://arxiv.org/html/2406.07016),
-  [list, MIT licence](https://github.com/berenslab/llm-excess-vocab)).
-  Inflections are separate rows, so an exact lowercase match is enough.
-- Effects were large in 2024: _delves_ 28×, _underscores_ 13.8×,
-  _showcasing_ 10.7× in PubMed abstracts (Kobak et al.); _meticulous_ 34.7×,
-  _intricate_ 11.2×, _commendable_ 9.8× in peer reviews
-  ([Liang et al. 2024](https://arxiv.org/html/2403.07183)).
-- The list is dated and comes from biomedical abstracts. The markers drift
-  between model versions, and people now use them more themselves
-  ([Yakura et al.](https://arxiv.org/abs/2409.01754)), which can make human
-  writing from after 2023 score high and newer models score low.
+**Dropped: 2024 LLM-marker vocabulary** (November 2026). It mostly measured
+function words and was a side quest.
 
 Deferred until there is a parser: the grammatical features in
 [Reinhart et al. (PNAS 2025)](https://arxiv.org/html/2410.16107). GPT-4o
@@ -262,10 +258,12 @@ map is off-label, so the calibration above is the only real validation.
 
 ## Still unverified
 
-- Which axes pass the 0.7 correlation check. That needs the corpus.
+- The 0.7 correlation check is now measured on corpus version 1 (see Radar
+  axes): two pairs failed, and function-word density left the radar.
+- The KJV sentence-initial "And" rate is now measured: 14.03 per 1,000 words
+  over the whole text, about 14,030 per million, matching the roughly 14,000
+  estimated from the Language Log count.
 - The map's length floors, until the calibration is run.
-- The roughly 14,000 per million sentence-initial "And" figure for the KJV,
-  until the tool reproduces it.
 - Grieve (2007), the main evaluation behind "weak for authorship", was read
   only through other papers' summaries.
 - The em-dash comparison across models rests on one preprint
