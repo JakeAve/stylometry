@@ -53,10 +53,6 @@
       "mean": 2.17783,
       "std": 5.77731
     },
-    "markers": {
-      "mean": 4.9839,
-      "std": 2.76827
-    },
     "involvementUnquoted": {
       "mean": 38.0756,
       "std": 30.8309
@@ -80,7 +76,6 @@
         "pastTense": 67.7628,
         "archaism": 0,
         "paratacticAnd": 0.996512,
-        "markers": 2.98954,
         "involvementUnquoted": 6.30517
       }
     },
@@ -101,7 +96,6 @@
         "pastTense": 80.8709,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 2.59202,
         "involvementUnquoted": 120.519
       }
     },
@@ -122,7 +116,6 @@
         "pastTense": 69.1095,
         "archaism": 0.463822,
         "paratacticAnd": 0,
-        "markers": 2.78293,
         "involvementUnquoted": 52.1452
       }
     },
@@ -143,7 +136,6 @@
         "pastTense": 53.3199,
         "archaism": 0,
         "paratacticAnd": 2.01207,
-        "markers": 4.52716,
         "involvementUnquoted": 3.15956
       }
     },
@@ -164,7 +156,6 @@
         "pastTense": 80.4486,
         "archaism": 0,
         "paratacticAnd": 1.95027,
-        "markers": 3.90054,
         "involvementUnquoted": 66.8003
       }
     },
@@ -185,7 +176,6 @@
         "pastTense": 68.9655,
         "archaism": 0,
         "paratacticAnd": 0.971345,
-        "markers": 4.85673,
         "involvementUnquoted": 36.5039
       }
     },
@@ -206,7 +196,6 @@
         "pastTense": 74.0166,
         "archaism": 0.517598,
         "paratacticAnd": 1.0352,
-        "markers": 1.5528,
         "involvementUnquoted": 27.0463
       }
     },
@@ -227,7 +216,6 @@
         "pastTense": 66.5381,
         "archaism": 0,
         "paratacticAnd": 1.92864,
-        "markers": 4.8216,
         "involvementUnquoted": 11.5718
       }
     },
@@ -248,7 +236,6 @@
         "pastTense": 74.8663,
         "archaism": 0,
         "paratacticAnd": 0.97229,
-        "markers": 0.97229,
         "involvementUnquoted": 74.0741
       }
     },
@@ -269,7 +256,6 @@
         "pastTense": 84.641,
         "archaism": 14.2653,
         "paratacticAnd": 2.37756,
-        "markers": 3.32858,
         "involvementUnquoted": 51.0309
       }
     },
@@ -290,7 +276,6 @@
         "pastTense": 78.1791,
         "archaism": 0,
         "paratacticAnd": 0.494805,
-        "markers": 5.93765,
         "involvementUnquoted": 0
       }
     },
@@ -311,7 +296,6 @@
         "pastTense": 37.7734,
         "archaism": 0,
         "paratacticAnd": 1.98807,
-        "markers": 4.97018,
         "involvementUnquoted": 4.69484
       }
     },
@@ -332,7 +316,6 @@
         "pastTense": 62.381,
         "archaism": 0,
         "paratacticAnd": 0.952381,
-        "markers": 7.14286,
         "involvementUnquoted": 69.3374
       }
     },
@@ -353,7 +336,6 @@
         "pastTense": 82.6653,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 4.50902,
         "involvementUnquoted": 63.4573
       }
     },
@@ -374,7 +356,6 @@
         "pastTense": 20.1405,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 11.7096,
         "involvementUnquoted": 25.2927
       }
     },
@@ -395,7 +376,6 @@
         "pastTense": 33.2657,
         "archaism": 0,
         "paratacticAnd": 0.40568,
-        "markers": 9.73631,
         "involvementUnquoted": 1.22299
       }
     },
@@ -416,7 +396,6 @@
         "pastTense": 57.423,
         "archaism": 0,
         "paratacticAnd": 1.40056,
-        "markers": 8.40336,
         "involvementUnquoted": 46.1847
       }
     },
@@ -437,7 +416,6 @@
         "pastTense": 68.6176,
         "archaism": 0.504541,
         "paratacticAnd": 1.51362,
-        "markers": 4.03633,
         "involvementUnquoted": 0.657895
       }
     },
@@ -458,7 +436,6 @@
         "pastTense": 70.4648,
         "archaism": 0,
         "paratacticAnd": 1.49925,
-        "markers": 4.9975,
         "involvementUnquoted": 48.8506
       }
     },
@@ -479,7 +456,6 @@
         "pastTense": 31.4494,
         "archaism": 0,
         "paratacticAnd": 1.36737,
-        "markers": 6.38104,
         "involvementUnquoted": 12.3457
       }
     },
@@ -500,7 +476,6 @@
         "pastTense": 56.2561,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 2.9098,
         "involvementUnquoted": 46.3867
       }
     },
@@ -521,7 +496,6 @@
         "pastTense": 51.4338,
         "archaism": 0,
         "paratacticAnd": 0.455166,
-        "markers": 6.37233,
         "involvementUnquoted": 26.6979
       }
     },
@@ -542,7 +516,6 @@
         "pastTense": 24.5942,
         "archaism": 0,
         "paratacticAnd": 3.44319,
-        "markers": 4.42696,
         "involvementUnquoted": 54.1072
       }
     },
@@ -563,7 +536,6 @@
         "pastTense": 12.279,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 5.40275,
         "involvementUnquoted": 36.9446
       }
     },
@@ -584,7 +556,6 @@
         "pastTense": 73.1582,
         "archaism": 0,
         "paratacticAnd": 2.57599,
-        "markers": 2.57599,
         "involvementUnquoted": 2.79851
       }
     },
@@ -605,7 +576,6 @@
         "pastTense": 80.1187,
         "archaism": 0,
         "paratacticAnd": 0.98912,
-        "markers": 3.46192,
         "involvementUnquoted": 3.1746
       }
     },
@@ -626,7 +596,6 @@
         "pastTense": 84.5797,
         "archaism": 0,
         "paratacticAnd": 1.03146,
-        "markers": 0,
         "involvementUnquoted": 47.491
       }
     },
@@ -647,7 +616,6 @@
         "pastTense": 24.1737,
         "archaism": 0,
         "paratacticAnd": 0.98668,
-        "markers": 7.89344,
         "involvementUnquoted": 9.49868
       }
     },
@@ -668,7 +636,6 @@
         "pastTense": 19.5293,
         "archaism": 0,
         "paratacticAnd": 0.500751,
-        "markers": 5.00751,
         "involvementUnquoted": 8.51277
       }
     },
@@ -689,7 +656,6 @@
         "pastTense": 15.4845,
         "archaism": 2.997,
         "paratacticAnd": 0.999001,
-        "markers": 11.4885,
         "involvementUnquoted": 12.4875
       }
     },
@@ -710,7 +676,6 @@
         "pastTense": 15.9442,
         "archaism": 9.96512,
         "paratacticAnd": 0.996512,
-        "markers": 3.98605,
         "involvementUnquoted": 31.8884
       }
     },
@@ -731,7 +696,6 @@
         "pastTense": 59.8053,
         "archaism": 0,
         "paratacticAnd": 0.927214,
-        "markers": 3.70885,
         "involvementUnquoted": 51.1717
       }
     },
@@ -752,7 +716,6 @@
         "pastTense": 55.4465,
         "archaism": 1.47203,
         "paratacticAnd": 0.981354,
-        "markers": 3.92542,
         "involvementUnquoted": 41.7515
       }
     },
@@ -773,7 +736,6 @@
         "pastTense": 70.696,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 4.3956,
         "involvementUnquoted": 91.2088
       }
     },
@@ -794,7 +756,6 @@
         "pastTense": 62.5294,
         "archaism": 0,
         "paratacticAnd": 0.470146,
-        "markers": 5.1716,
         "involvementUnquoted": 41.5271
       }
     },
@@ -815,7 +776,6 @@
         "pastTense": 71.9145,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 3.40136,
         "involvementUnquoted": 85.034
       }
     },
@@ -836,7 +796,6 @@
         "pastTense": 69.5479,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 3.4774,
         "involvementUnquoted": 99.8502
       }
     },
@@ -857,7 +816,6 @@
         "pastTense": 56.7477,
         "archaism": 10.4912,
         "paratacticAnd": 2.86123,
-        "markers": 2.38436,
         "involvementUnquoted": 75.5981
       }
     },
@@ -878,7 +836,6 @@
         "pastTense": 24.9252,
         "archaism": 16.4506,
         "paratacticAnd": 1.49551,
-        "markers": 3.98804,
         "involvementUnquoted": 72.3684
       }
     },
@@ -899,7 +856,6 @@
         "pastTense": 10.14,
         "archaism": 2.41429,
         "paratacticAnd": 1.44858,
-        "markers": 5.31144,
         "involvementUnquoted": 71.9459
       }
     },
@@ -920,7 +876,6 @@
         "pastTense": 60,
         "archaism": 2.92683,
         "paratacticAnd": 0.487805,
-        "markers": 3.90244,
         "involvementUnquoted": 11.5523
       }
     },
@@ -941,7 +896,6 @@
         "pastTense": 11.7426,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 9.39408,
         "involvementUnquoted": 2.34852
       }
     },
@@ -962,7 +916,6 @@
         "pastTense": 13.6519,
         "archaism": 0,
         "paratacticAnd": 0.487567,
-        "markers": 8.28864,
         "involvementUnquoted": 7.80107
       }
     },
@@ -983,7 +936,6 @@
         "pastTense": 42.4482,
         "archaism": 0,
         "paratacticAnd": 0.493583,
-        "markers": 8.8845,
         "involvementUnquoted": 9.62025
       }
     },
@@ -1004,7 +956,6 @@
         "pastTense": 38.0788,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 4.32713,
         "involvementUnquoted": 7.54885
       }
     },
@@ -1025,7 +976,6 @@
         "pastTense": 74.7709,
         "archaism": 0,
         "paratacticAnd": 0.964785,
-        "markers": 6.2711,
         "involvementUnquoted": 23.8675
       }
     },
@@ -1046,7 +996,6 @@
         "pastTense": 53.2603,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 6.96864,
         "involvementUnquoted": 49.776
       }
     },
@@ -1067,7 +1016,6 @@
         "pastTense": 30.3922,
         "archaism": 0,
         "paratacticAnd": 0,
-        "markers": 4.41176,
         "involvementUnquoted": 11.3022
       }
     },
@@ -1088,7 +1036,6 @@
         "pastTense": 15.8337,
         "archaism": 4.45324,
         "paratacticAnd": 0.494805,
-        "markers": 13.8545,
         "involvementUnquoted": 20.6379
       }
     },
@@ -1109,7 +1056,6 @@
         "pastTense": 70.6819,
         "archaism": 51.767,
         "paratacticAnd": 31.3589,
-        "markers": 3.98208,
         "involvementUnquoted": 38.3275
       }
     },
@@ -1130,7 +1076,6 @@
         "pastTense": 14.014,
         "archaism": 87.0871,
         "paratacticAnd": 1.5015,
-        "markers": 1.5015,
         "involvementUnquoted": 113.113
       }
     },
@@ -1151,7 +1096,6 @@
         "pastTense": 5.36324,
         "archaism": 41.4432,
         "paratacticAnd": 7.80107,
-        "markers": 1.95027,
         "involvementUnquoted": 51.6821
       }
     },
@@ -1172,7 +1116,6 @@
         "pastTense": 79.1544,
         "archaism": 45.2311,
         "paratacticAnd": 29.9902,
-        "markers": 1.96657,
         "involvementUnquoted": 30.9735
       }
     },
@@ -1193,7 +1136,6 @@
         "pastTense": 19.9501,
         "archaism": 46.384,
         "paratacticAnd": 1.99501,
-        "markers": 3.99002,
         "involvementUnquoted": 45.8853
       }
     }
