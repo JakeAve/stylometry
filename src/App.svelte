@@ -10,6 +10,7 @@
     sentenceLength: "log words per sentence",
     wordLength: "letters per word",
     richness: "type-token ratio, 100-word window",
+    rhythm: "std of log sentence length",
   };
 
   const types = sourceTypes();
