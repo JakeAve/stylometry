@@ -16,7 +16,15 @@ export function zScore(id: FeatureId, value: number | null, ref = reference): nu
   return value === null || !std ? null : (value - mean) / std;
 }
 
-const ORDER: SourceType[] = ["historical", "books", "news", "blogs", "ai"];
+export const SOURCE_LABELS: Record<SourceType, string> = {
+  historical: "Historical",
+  books: "Books",
+  news: "News",
+  blogs: "Blogs",
+  ai: "AI",
+};
+
+const ORDER = Object.keys(SOURCE_LABELS) as SourceType[];
 
 export function sourceTypes(ref = reference): SourceType[] {
   const present = new Set(ref.chunks.map((c) => c.type));
