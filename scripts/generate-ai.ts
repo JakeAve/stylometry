@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import type { Manifest } from "./corpus.ts";
 
 type Grid = {
   models: { id: string; family: string }[];
@@ -9,6 +10,28 @@ type Grid = {
 const ROOT = new URL("../", import.meta.url);
 const outFile = (family: string, prompt: string) =>
   new URL(`corpus/ai/outputs/${family}/${prompt}.txt`, ROOT);
+
+/** Join a family's outputs with blank lines, in prompt order. */
+export function pool(texts: string[]): string {
+  return texts.map((t) => t.trim()).join("\n\n") + "\n";
+}
+
+export function manifestFor(grid: Grid, generated: string): Manifest {
+  return {
+    type: "ai",
+    texts: grid.models.map((m) => ({
+      id: `ai-${m.family}`,
+      title: `AI prose (${m.id})`,
+      author: m.id,
+      year: Number(generated.slice(0, 4)),
+      licence: "generated",
+      chunks: 9,
+      path: `corpus/ai/${m.family}.txt`,
+      model: m.id,
+      generated,
+    })),
+  };
+}
 
 async function generate(base: string, key: string, model: string, prompt: string) {
   const res = await fetch(`${base.replace(/\/$/, "")}/chat/completions`, {
@@ -56,6 +79,17 @@ async function main() {
     writeFileSync(file, text.trim() + "\n");
     console.log(`generated ${m.family}/${p.id}`);
   }
+
+  for (const m of grid.models) {
+    const parts = grid.prompts.map((p) => readFileSync(outFile(m.family, p.id), "utf8"));
+    writeFileSync(new URL(`corpus/ai/${m.family}.txt`, ROOT), pool(parts));
+  }
+  const generated = new Date().toISOString().slice(0, 10);
+  writeFileSync(
+    new URL("corpus/manifest/ai.json", ROOT),
+    JSON.stringify(manifestFor(grid, generated), null, 2) + "\n",
+  );
+  console.log("pooled and wrote corpus/manifest/ai.json");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
