@@ -1,0 +1,500 @@
+{
+  "type": "news",
+  "texts": [
+    {
+      "id": "wikinews",
+      "title": "English Wikinews, featured articles",
+      "author": "Wikinews contributors",
+      "year": 2022,
+      "licence": "CC BY 2.5 (articles before 2005-09-25 public domain); https://en.wikinews.org/wiki/Wikinews:Copyright",
+      "chunks": 9,
+      "path": "corpus/web/news/wikinews.txt",
+      "articles": [
+        {
+          "title": "Entrepreneur's RFID chip implant to open doors, start car",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Entrepreneur%27s_RFID_chip_implant_to_open_doors,_start_car",
+          "date": "2005-03-24"
+        },
+        {
+          "title": "Coordinated terrorist attack hits London",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Coordinated_terrorist_attack_hits_London",
+          "date": "2005-07-07"
+        },
+        {
+          "title": "Anniversary of Tak Bai incident marked with lawsuits",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Anniversary_of_Tak_Bai_incident_marked_with_lawsuits",
+          "date": "2005-10-24"
+        },
+        {
+          "title": "Australian man to be executed in Singapore",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Australian_man_to_be_executed_in_Singapore",
+          "date": "2005-11-19"
+        },
+        {
+          "title": "Major explosions at UK oil depot",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Major_explosions_at_UK_oil_depot",
+          "date": "2005-12-11"
+        },
+        {
+          "title": "Distributed computing to get \"interstellar project\"",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Distributed_computing_to_get_%22interstellar_project%22",
+          "date": "2006-01-13"
+        },
+        {
+          "title": "New South Wales set to adopt harsher anti-cannabis laws",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/New_South_Wales_set_to_adopt_harsher_anti-cannabis_laws",
+          "date": "2006-02-07"
+        },
+        {
+          "title": "U.S. military tribunal law faces first court challenge",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/U.S._military_tribunal_law_faces_first_court_challenge",
+          "date": "2006-11-03"
+        },
+        {
+          "title": "Virgin train crashes in England",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Virgin_train_crashes_in_England",
+          "date": "2007-02-23"
+        },
+        {
+          "title": "Broken stormwater drain led to Guatemala sinkhole",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Broken_stormwater_drain_led_to_Guatemala_sinkhole",
+          "date": "2007-03-06"
+        },
+        {
+          "title": "DUP and Sinn Féin make gains in Northern Ireland Assembly election",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/DUP_and_Sinn_F%C3%A9in_make_gains_in_Northern_Ireland_Assembly_election",
+          "date": "2007-03-08"
+        },
+        {
+          "title": "Violence in Uganda over forest clearing proposal",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Violence_in_Uganda_over_forest_clearing_proposal",
+          "date": "2007-04-12"
+        },
+        {
+          "title": "Kenya Airways jet with at least 114 on board crashes",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Kenya_Airways_jet_with_at_least_114_on_board_crashes",
+          "date": "2007-05-06"
+        },
+        {
+          "title": "British ISPs restrict access to Wikipedia amid child pornography allegations",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/British_ISPs_restrict_access_to_Wikipedia_amid_child_pornography_allegations",
+          "date": "2008-12-07"
+        },
+        {
+          "title": "US, UK investigators seek 777 engine redesign to stop repeat of London jet crash",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/US,_UK_investigators_seek_777_engine_redesign_to_stop_repeat_of_London_jet_crash",
+          "date": "2009-03-14"
+        },
+        {
+          "title": "Swine flu outbreaks appear globally; WHO raises pandemic alert level to 5",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Swine_flu_outbreaks_appear_globally;_WHO_raises_pandemic_alert_level_to_5",
+          "date": "2009-04-29"
+        },
+        {
+          "title": "China offers Africa financial aid including $10 billion in loans",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/China_offers_Africa_financial_aid_including_$10_billion_in_loans",
+          "date": "2009-11-08"
+        },
+        {
+          "title": "Icelandic government passes Icesave deal; €12,000 debt per citizen",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Icelandic_government_passes_Icesave_deal;_%E2%82%AC12,000_debt_per_citizen",
+          "date": "2009-12-31"
+        },
+        {
+          "title": "Strike ballot to go ahead despite British Telecom's belated new pay offer",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Strike_ballot_to_go_ahead_despite_British_Telecom%27s_belated_new_pay_offer",
+          "date": "2010-06-08"
+        },
+        {
+          "title": "Latest 'CableGate' disclosures hint at US diplomatic tactics in Spain and beyond",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Latest_%27CableGate%27_disclosures_hint_at_US_diplomatic_tactics_in_Spain_and_beyond",
+          "date": "2010-12-01"
+        },
+        {
+          "title": "Cypriot court clears all of wrongdoing in Greek air disaster",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Cypriot_court_clears_all_of_wrongdoing_in_Greek_air_disaster",
+          "date": "2011-12-22"
+        },
+        {
+          "title": "Attention drawn to high suicide rates in Scotland, Russia, Australia",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Attention_drawn_to_high_suicide_rates_in_Scotland,_Russia,_Australia",
+          "date": "2012-02-11"
+        },
+        {
+          "title": "UK media apparently conflict with Scots law in Mikaeel Kular case",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/UK_media_apparently_conflict_with_Scots_law_in_Mikaeel_Kular_case",
+          "date": "2014-01-18"
+        },
+        {
+          "title": "AirAsia jet vanishes over Indonesia, 162 missing",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/AirAsia_jet_vanishes_over_Indonesia,_162_missing",
+          "date": "2014-12-28"
+        },
+        {
+          "title": "Wikinews investigates disappearance of Indonesian cargo ship Namse Bangdzod",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/Wikinews_investigates_disappearance_of_Indonesian_cargo_ship_Namse_Bangdzod",
+          "date": "2019-01-10"
+        },
+        {
+          "title": "GSK rejects three Unilever bids to buy consumer healthcare arm, says unit was \"fundamentally undervalued\"",
+          "author": "Wikinews contributors",
+          "url": "https://en.wikinews.org/wiki/GSK_rejects_three_Unilever_bids_to_buy_consumer_healthcare_arm,_says_unit_was_%22fundamentally_undervalued%22",
+          "date": "2022-01-16"
+        }
+      ],
+      "words": 23174,
+      "sha256": "ae6fb7b8df87daabcb49722305430f6b87b4434c8c9dce44d5d2452586e1b5f2"
+    },
+    {
+      "id": "voa-news",
+      "title": "Voice of America, staff-bylined articles",
+      "author": "Voice of America staff",
+      "year": 2020,
+      "licence": "Public domain (US government work); https://www.voanews.com/p/5338.html",
+      "chunks": 9,
+      "path": "corpus/web/news/voa-news.txt",
+      "articles": [
+        {
+          "title": "Cartoonists Face Rise in Death Threats, Harassment",
+          "author": "Eric Neugeboren",
+          "url": "https://www.voanews.com/a/press-freedom_cartoonists-face-rise-death-threats-harassment/6191277.html",
+          "date": "2020-06-17"
+        },
+        {
+          "title": "Social Media Companies Battle Evolving Threat Ahead of 2020 Election",
+          "author": "Katherine Gypson",
+          "url": "https://www.voanews.com/a/silicon-valley-technology_social-media-companies-battle-evolving-threat-ahead-2020-election/6191363.html",
+          "date": "2020-06-18"
+        },
+        {
+          "title": "Illegal Sand Mining a Deadly Beat for India’s Journalists",
+          "author": "Eric Neugeboren",
+          "url": "https://www.voanews.com/a/press-freedom_illegal-sand-mining-deadly-beat-indias-journalists/6191761.html",
+          "date": "2020-06-25"
+        },
+        {
+          "title": "World Populations May Shrink After Mid-Century",
+          "author": "Steve Baragona",
+          "url": "https://www.voanews.com/a/science-health_world-populations-may-shrink-after-mid-century/6192792.html",
+          "date": "2020-07-15"
+        },
+        {
+          "title": "Critics Wary of Beijing's Pick to Enforce Hong Kong Security Law",
+          "author": "Joyce Huang",
+          "url": "https://www.voanews.com/a/press-freedom_critics-wary-beijings-pick-enforce-hong-kong-security-law/6192931.html",
+          "date": "2020-07-16"
+        },
+        {
+          "title": "500 Cases and Counting: Unprecedented Press Freedom Violations at US Protests",
+          "author": "Eric Neugeboren",
+          "url": "https://www.voanews.com/a/press-freedom_500-cases-and-counting-unprecedented-press-freedom-violations-us-protests/6193112.html",
+          "date": "2020-07-20"
+        },
+        {
+          "title": "Taliban Reform Pledges in Afghanistan Seen as Tactical",
+          "author": "Roshan Noorzai",
+          "url": "https://www.voanews.com/a/extremism-watch_taliban-reform-pledges-afghanistan-seen-tactical/6193423.html",
+          "date": "2020-07-25"
+        },
+        {
+          "title": "Report: African Refugees, Migrants Encounter Violence Along Sahara Migratory Route",
+          "author": "Lisa Schlein",
+          "url": "https://www.voanews.com/a/africa_report-african-refugees-migrants-encounter-violence-along-sahara-migratory-route/6193639.html",
+          "date": "2020-07-29"
+        },
+        {
+          "title": "One Year Later, Human Rights Violations Continue in Indian Kashmir",
+          "author": "Ayesha Tanzeem",
+          "url": "https://www.voanews.com/a/south-central-asia_one-year-later-human-rights-violations-continue-indian-kashmir/6193953.html",
+          "date": "2020-08-05"
+        },
+        {
+          "title": "Federal Law Enforcement Program Expands Amid Spike in Violent Crime",
+          "author": "Masood Farivar",
+          "url": "https://www.voanews.com/a/usa_federal-law-enforcement-program-expands-amid-spike-violent-crime/6194037.html",
+          "date": "2020-08-06"
+        },
+        {
+          "title": "Lack of Deal Leaves Dutch Companies Struggling to Prepare for Brexit",
+          "author": "Marthe van der Wolf",
+          "url": "https://www.voanews.com/a/europe_lack-deal-leaves-dutch-companies-struggling-prepare-brexit/6194188.html",
+          "date": "2020-08-10"
+        },
+        {
+          "title": "Savior Or Meddler? Macron’s Lebanon Response Gets Mixed Reviews",
+          "author": "Lisa Bryant",
+          "url": "https://www.voanews.com/a/europe_savior-or-meddler-macrons-lebanon-response-gets-mixed-reviews/6194264.html",
+          "date": "2020-08-11"
+        },
+        {
+          "title": "Islamic State Holding on in Philippines, Despite Millions in US Spending",
+          "author": "Jeff Seldin",
+          "url": "https://www.voanews.com/a/east-asia-pacific_islamic-state-holding-philippines-despite-millions-us-spending/6194285.html",
+          "date": "2020-08-12"
+        },
+        {
+          "title": "Pence Built an Unparalleled Link to Evangelical Christians",
+          "author": "Ken Bredemeier",
+          "url": "https://www.voanews.com/a/usa_us-politics_pence-built-unparalleled-link-evangelical-christians/6194367.html",
+          "date": "2020-08-13"
+        },
+        {
+          "title": "As China’s Vloggers Draw International Fans, Beijing Sees Soft Power Opportunity",
+          "author": "Jill Li",
+          "url": "https://www.voanews.com/a/east-asia-pacific_voa-news-china_chinas-vloggers-draw-international-fans-beijing-sees-soft-power/6194341.html",
+          "date": "2020-08-13"
+        },
+        {
+          "title": "Tanzania Press Regulations Raise Concerns",
+          "author": "Charles Kombe",
+          "url": "https://www.voanews.com/a/africa_tanzania-press-regulations-raise-concerns/6194442.html",
+          "date": "2020-08-14"
+        },
+        {
+          "title": "Strain of Islamic State Prisoners, Families Gnaws at Key Alliances",
+          "author": "Jeff Seldin",
+          "url": "https://www.voanews.com/a/europe_strain-islamic-state-prisoners-families-gnaws-key-alliances/6194439.html",
+          "date": "2020-08-14"
+        },
+        {
+          "title": "6 Years After Pakistani Military Operation, Some in North Waziristan Still Await Damage Surveys",
+          "author": "Adnan Bitani and Niala Mohammad",
+          "url": "https://www.voanews.com/a/extremism-watch_6-years-after-pakistani-military-operation-some-north-waziristan-still-await-damage/6194457.html",
+          "date": "2020-08-15"
+        },
+        {
+          "title": "A Century After Gaining Right to Vote, Do Women Still Face Voter Suppression?",
+          "author": "Deborah Block",
+          "url": "https://www.voanews.com/a/usa_century-after-gaining-right-vote-do-women-still-face-voter-suppression/6194517.html",
+          "date": "2020-08-17"
+        },
+        {
+          "title": "Europe’s 'Most Dear Enemies' Locked in Dispute",
+          "author": "Jamie Dettmer",
+          "url": "https://www.voanews.com/a/europe_europes-most-dear-enemies-locked-dispute/6194533.html",
+          "date": "2020-08-17"
+        },
+        {
+          "title": "Xi Urges Chinese to Stop Wasting Food",
+          "author": "Shen Hua",
+          "url": "https://www.voanews.com/a/east-asia-pacific_flooding-home-tensions-abroad-raise-concern-chinas-food-security/6194594.html",
+          "date": "2020-08-18"
+        },
+        {
+          "title": "In Rare Testimony, Female Pakistani Journalists Describe Social Media Attacks to Lawmakers",
+          "author": "Ayaz Gul",
+          "url": "https://www.voanews.com/a/press-freedom_rare-testimony-female-pakistani-journalists-describe-social-media-attacks-lawmakers/6194625.html",
+          "date": "2020-08-19"
+        },
+        {
+          "title": "USAGM Funds Two Internet Freedom Projects",
+          "author": "Michelle Quinn",
+          "url": "https://www.voanews.com/a/silicon-valley-technology_usagm-funds-two-internet-freedom-projects/6194630.html",
+          "date": "2020-08-19"
+        },
+        {
+          "title": "Pandemic Helps Malaysian Microbusiness Dreams Come True",
+          "author": "Dave Grunebaum",
+          "url": "https://www.voanews.com/a/east-asia-pacific_pandemic-helps-malaysian-microbusiness-dreams-come-true/6194654.html",
+          "date": "2020-08-19"
+        },
+        {
+          "title": "Vietnam Weighs World Court Arbitration Against China if Maritime Diplomacy Fails",
+          "author": "Ralph Jennings",
+          "url": "https://www.voanews.com/a/east-asia-pacific_vietnam-weighs-world-court-arbitration-against-china-if-maritime-diplomacy-fails/6195002.html",
+          "date": "2020-08-26"
+        },
+        {
+          "title": "In Lebanon, Expanded Army Powers Formalize Long-Tightening Media Restrictions, Journalists Say",
+          "author": "Pete Cobus",
+          "url": "https://www.voanews.com/a/press-freedom_lebanon-expanded-army-powers-formalize-long-tightening-media-restrictions-journalists/6194983.html",
+          "date": "2020-08-26"
+        },
+        {
+          "title": "In Remote Himalayan Hamlet, Telemedicine Brings Modern Medicare",
+          "author": "Anjana Pasricha",
+          "url": "https://www.voanews.com/a/science-health_remote-himalayan-hamlet-telemedicine-brings-modern-medicare/6195057.html",
+          "date": "2020-08-27"
+        },
+        {
+          "title": "Arson, Apparent Surveillance Send Chilling Message to Ukraine’s Investigative Journalists",
+          "author": "Jessica Jerreat",
+          "url": "https://www.voanews.com/a/press-freedom_arson-apparent-surveillance-send-chilling-message-ukraines-investigative-journalists/6195079.html",
+          "date": "2020-08-27"
+        },
+        {
+          "title": "Taiwan Accredits Surge of Foreign Reporters, Some Fleeing China",
+          "author": "Ralph Jennings",
+          "url": "https://www.voanews.com/a/press-freedom_taiwan-accredits-surge-foreign-reporters-some-fleeing-china/6195108.html",
+          "date": "2020-08-28"
+        },
+        {
+          "title": "US Sale of F-16s to Taiwan May Inflame China, But Also Keep Beijing at Bay",
+          "author": "Ralph Jennings",
+          "url": "https://www.voanews.com/a/east-asia-pacific_us-sale-f-16s-taiwan-may-inflame-china-also-keep-beijing-bay/6195101.html",
+          "date": "2020-08-28"
+        },
+        {
+          "title": "COVID-19 No Match for Southeast Asia's Booming Drug Trade",
+          "author": "Zsombor Peter",
+          "url": "https://www.voanews.com/a/south-central-asia_covid-19-no-match-southeast-asias-booming-drug-trade/6195157.html",
+          "date": "2020-08-29"
+        },
+        {
+          "title": "How China Dominates Global Battery Supply Chain",
+          "author": "John Xie",
+          "url": "https://www.voanews.com/a/silicon-valley-technology_how-china-dominates-global-battery-supply-chain/6195257.html",
+          "date": "2020-09-01"
+        },
+        {
+          "title": "Turkey-Greece Maritime Squabble Risks 'Unfortunate War'",
+          "author": "Jamie Dettmer",
+          "url": "https://www.voanews.com/a/europe_turkey-greece-maritime-squabble-risks-unfortunate-war/6195268.html",
+          "date": "2020-09-01"
+        }
+      ],
+      "words": 26736,
+      "sha256": "954d9811cb2f01550f5d2b541167a009646213d58eaeee040c897e9967468e10"
+    },
+    {
+      "id": "mongabay",
+      "title": "Mongabay, English-original articles",
+      "author": "Mongabay staff and contributors",
+      "year": 2021,
+      "licence": "CC BY-ND 4.0; https://news.mongabay.com/copyright/creative-commons/",
+      "chunks": 9,
+      "path": "corpus/web/news/mongabay.txt",
+      "articles": [
+        {
+          "title": "Sri Lanka activists decry downgrade of non-protected ‘other’ forests by government",
+          "author": "Malaka Rodrigo",
+          "url": "https://news.mongabay.com/2020/12/sri-lanka-activists-decry-downgrade-of-non-protected-other-forests-by-government/",
+          "date": "2020-12-11"
+        },
+        {
+          "title": "Poor governance fuels ‘horrible dynamic’ of deforestation in DRC",
+          "author": "Victoria Schneider",
+          "url": "https://news.mongabay.com/2020/12/poor-governance-fuels-horrible-dynamic-of-deforestation-in-drc/",
+          "date": "2020-12-21"
+        },
+        {
+          "title": "As world sours on coal, top producer Indonesia tries to sweeten it at home",
+          "author": "Nithin Coca",
+          "url": "https://news.mongabay.com/2020/12/as-world-sours-on-coal-top-producer-indonesia-tries-to-sweeten-it-at-home/",
+          "date": "2020-12-28"
+        },
+        {
+          "title": "Colombia’s sustainable forestry drive boosts biodiversity and business",
+          "author": "Dimitri Selibas",
+          "url": "https://news.mongabay.com/2020/12/colombia-sustainable-forestry-drive-boosts-biodiversity-business/",
+          "date": "2020-12-30"
+        },
+        {
+          "title": "A good year for the Philippine eagle in 2020, but not for its supporters",
+          "author": "Bong S. Sarmiento",
+          "url": "https://news.mongabay.com/2021/01/a-good-year-for-the-philippine-eagle-in-2020-but-not-for-its-supporters/",
+          "date": "2021-01-09"
+        },
+        {
+          "title": "Fears for rosewood as Guinea-Bissau prepares to lift six-year logging ban",
+          "author": "Ricci Shryock",
+          "url": "https://news.mongabay.com/2021/01/fears-for-rosewood-as-guinea-bissau-prepares-to-lift-six-year-logging-ban/",
+          "date": "2021-01-21"
+        },
+        {
+          "title": "Male superb lyrebirds found to trick females into mating via masterful mimicry",
+          "author": "Romi Castagnino",
+          "url": "https://news.mongabay.com/2021/03/male-superb-lyrebirds-master-mimics-found-to-trick-females-into-mating/",
+          "date": "2021-03-05"
+        },
+        {
+          "title": "Slash-and-burn farming eats away at a Madagascar haven for endangered lemurs, frogs",
+          "author": "Edward Carver",
+          "url": "https://news.mongabay.com/2021/03/slash-and-burn-farming-eats-away-at-a-madagascar-haven-for-endangered-lemurs-frogs/",
+          "date": "2021-03-09"
+        },
+        {
+          "title": "Hope blooms for an ‘extinct’ Sri Lankan tree that reemerged under threat",
+          "author": "Malaka Rodrigo",
+          "url": "https://news.mongabay.com/2021/03/hope-blooms-for-an-extinct-sri-lankan-tree-that-reemerged-under-threat/",
+          "date": "2021-03-18"
+        },
+        {
+          "title": "Philippine province builds on lessons learned to grow ecotourism industry",
+          "author": "Jun N. Aguirre",
+          "url": "https://news.mongabay.com/2021/04/philippine-province-builds-on-lessons-learned-to-grow-ecotourism-industry/",
+          "date": "2021-04-14"
+        },
+        {
+          "title": "At Vietnam’s southern tip, mangroves defend the land from the encroaching sea",
+          "author": "Michael Tatarski",
+          "url": "https://news.mongabay.com/2021/04/at-vietnams-southern-tip-mangroves-defend-the-land-from-the-encroaching-sea/",
+          "date": "2021-04-28"
+        },
+        {
+          "title": "On the Mongolian steppe, conservation science meets traditional knowledge",
+          "author": "Jacopo Pasotti",
+          "url": "https://news.mongabay.com/2021/06/on-the-mongolian-steppe-conservation-science-meets-traditional-knowledge/",
+          "date": "2021-06-02"
+        },
+        {
+          "title": "‘Conservation litigation’ tries to put a true price on wildlife crime",
+          "author": "Elizabeth Claire Alberts",
+          "url": "https://news.mongabay.com/2021/06/conservation-litigation-tries-to-put-a-true-price-on-wildlife-crime/",
+          "date": "2021-06-10"
+        },
+        {
+          "title": "In Scotland, the rewilding movement looks to the past to plan its future",
+          "author": "Kieran Dodds",
+          "url": "https://news.mongabay.com/2021/06/in-scotland-the-rewilding-movement-looks-to-the-past-to-plan-its-future/",
+          "date": "2021-06-21"
+        },
+        {
+          "title": "Scientists turn to eDNA to curtail the freshwater extinction crisis",
+          "author": "Caitlin Looby",
+          "url": "https://news.mongabay.com/2021/07/scientists-turn-to-edna-to-curtail-the-freshwater-extinction-crisis/",
+          "date": "2021-07-16"
+        },
+        {
+          "title": "Rising temperatures further threaten already endangered African wild dogs",
+          "author": "Jansen Baier",
+          "url": "https://news.mongabay.com/2021/07/rising-temperatures-further-threaten-already-endangered-african-wild-dogs/",
+          "date": "2021-07-20"
+        },
+        {
+          "title": "New study says changes in clouds will add to global warming, not curb it",
+          "author": "Conrad Fox",
+          "url": "https://news.mongabay.com/2021/08/new-study-says-changes-in-clouds-will-add-to-global-warming-not-curb-it/",
+          "date": "2021-08-05"
+        }
+      ],
+      "words": 23970,
+      "sha256": "c11c98cdaec539c083d6188c57c73ef5962043a3a2a2497d74929eeb80b5a914"
+    }
+  ]
+}

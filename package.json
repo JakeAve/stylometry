@@ -12,6 +12,7 @@
     "fix": "vp check --fix",
     "test": "vp test",
     "corpus:fetch": "vpx ./scripts/fetch-corpus.ts",
+    "corpus:fetch-web": "vpx ./scripts/fetch-web.ts",
     "corpus:build": "vpx ./scripts/build-reference.ts"
   },
   "devDependencies": {

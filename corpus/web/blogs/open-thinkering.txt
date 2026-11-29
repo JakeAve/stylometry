@@ -1,0 +1,491 @@
+I started reading educational blogs in late 2004/early 2005. Back then, there were only a few educators blogging – the likes of Will Richardson, Vicki Davis, Wesley Fryer. Oh, and the inimitable Stephen Downes. There was (and still is) a dearth of UK-based educational bloggers.
+
+Now, in early 2008, things have changed. Whilst it’s great that there’s more educators than ever blogging, tweeting, etc. the focus has shifted. Those that were formerly in the classroom and relating the changing world and tools available to everyday educational experience are no longer in those positions; educators who have no desire to transform education are blogging. The edublogosphere has changed from being about ‘the conversation’ to being part of ‘the network’. It all smacks a little too much of ‘keeping up with the Joneses’ and, to be honest, viral marketing of Web 2.0 apps.
+
+At the end of the day, the map is not the territory. My wife, for example, memorized the map of Newcastle-upon-Tyne when we got married and she moved up there. In many respects she could navigate herself around the city better than I could – someone who had lived close-by for 15 years or more. She could name the most popular places for pizza, show visitors the major attractions. But she didn’t know the city in the way a local would. She knew the what, but not the why.
+
+The same goes, to a great extent, with the edublogosphere. Three years ago educators were looking to using new technologies to move towards a new model of education. Nowadays it seems to be all about bragging how you’ve used (web) application X before anyone else has. The edublogosphere seems to be overrun by educators who know the what but not the why. They’re impressed by those who can ‘leverage the power of the network’. This means, in practice, seeing how many people following you on Twitter respond to a shout out for information/hello’s whilst you move out of the classroom and into a consultancy role.
+
+I guess from the above you can tell I’m not in favour of the new direction the edublogosphere’s headed. Don’t get me wrong, there’s still people keeping it real and not jumping on the latest bandwagon. But they’re becoming increasingly hard to find. Technology and the teaching methods that gave a vibrancy to the early edublogosphere have been distorted in order to be shoehorned into a corporate vision of schools I, for one, find repugnant.
+
+As part of my ongoing research for my Ed.D. thesis on the concept of digital literacy and what it means to be ‘educated’ in the 21st century, I’ve been revisiting musings on the purpose of education.
+
+One of my favourite education-related books of all time is Neil Postman and Charles Weingartner’s Teaching as a Subversive Activity. Whilst some of the examples in the book are no longer so culturally relevant, the main thrust of it was so ahead of it’s time that today, nearly 40 years later, we’ve still not caught up!
+
+I’m absolutely with Postman and Weingartner on this one. As they put it, ‘texts are not only boring but based on the assumption that knowledge exists prior to, independent of, and altogether outside of the learner.’ The authors were writing in 1969, before the Internet. How much more is this the case in 2008? Of course, as with most things discussed here, such a move would have to be done en masse – either whole-school in the case of an independent school or academy, or local authority-wide in the case of state schools.
+
+I like this one. I teach ICT, although I don’t particularly enjoy teaching it. I’ve also taught English and Geography in my four-and-a-bit years of teaching. My degree was in Philosophy and my MA in Modern History. I think it’s really important for teachers to see the ‘bigger picture’ and not develop a parochial attitude towards their subject.
+
+Postman and Weingartner talk of ‘the desire of teachers to get something they think they know into the heads of people who don’t know it’ and how teachers teaching subjects other than their specialism would put a stop to this. I think there’s less of the lecturing and narrow-mindedness these days due to there being more of a focus on skills, but I still think things could be shaken up a bit.
+
+Hmmm… not entirely sure about this one. I can see the reasoning behind it – it would potentially ‘free [teachers] to concentrate on their learners’. As I was reading recently, the lack of trust of teachers has led to a situation where anything that can’t easily be measured and assessed isn’t valued. That needs to stop in order for us to bring creativity back into the average classroom.
+
+Somewhat tongue-in-cheek, but I can see the point.
+
+This would lead to a vastly different approach to teaching and learning. To use an awful phrase, the teacher moves from the ‘sage on the stage’ to the ‘guide on the side’. That is to say that the teacher wears his or her learning credentials and ability on their sleeve. With the type of (online) real-world publishing available these days, there’s no need for rote and stale learning.
+
+Hallelujah! I’m forced to teach to the test. My GCSE History results were poor last year, therefore I’ve got to focus on exam skills, hammering home content as well week after week. At Key Stage 3 we have at least three tests per year for which I’ve got to prepare students. They’re very content-heavy and I see most classes for one 50-minute period per week, so I’m somewhat hide-bound.
+
+At first this sounds like Postman and Weingartner having a dig at teachers. That’s actually not the case. I like to think of myself as a fairly reflective person, having studied Philosophy for most of my adult life. One does come across colleagues, however, who seem to have chosen teaching for all the wrong reasons, or have stress/relationship/other issues. As the authors put it, the purpose would be ‘to give teachers an opportunity to gain insight into themselves, particularly into the reasons they are teachers.’
+
+Harsh! In the USA, some states pay teachers more based on the qualifications they hold. Independent schools in England certainly take it into account when employing people. Qualifications have only a tenuous relationship to ‘intellectual ability’ (whatever that is) but at least it shows a willingness to continue learning.
+
+They do this, I believe, at the controversial Summerhill School. As with some of the other points above, it would require a whole different mindset and a debate on the purpose of education which we haven’t had for a long time. It could have the negative side of making teachers who pander to the whims and fancies of teenagers the most popular. However, if there are some sort of checks and balances, I suppose it could work…
+
+Well… I can sort of see the point. But really?
+
+The authors suggest the following: teach, syllabus, covering ground, I.Q., makeup, test, disadvantaged, gifted, accelerated, enhancement, course, grade, score, human nature, dumb, college material, and administrative necessity.
+
+What are YOUR thoughts?
+
+‘There is something about the Procrustean bed about schools; some children are left disabled by being hacked about to fit the curriculum; some are stretched to take up the available space, others less malleable are labeled as having special educational needs.’ (C. Bowring-Carr and J. Burnham West)
+
+I mentioned the above quotation in a blog post way back in 2006. I was concerned then about the various ‘agendas’ in education, and that’s even more the case today. The ‘personalising learning’ agenda is supposed to be about tailoring educational experiences to each and every child yet, in 2009, we still have classes of 30 or more children with one teacher standing in front of them. The focus seems to have moved onto technology as some type of ‘saviour’. In that respect, it’s sad to see Virtual Learning Environments (VLEs), compulsory in English schools since the beginning of this academic year, being used simply as file repositories.
+
+Whilst some schools may talk about ‘appropriate’ or ‘accelerated’ entry, it’s difficult to see how this is in the best interests of students. In most cases it’s a strategy for schools to squeeze as many exam passes from their students as possible: whilst those studying the highest level of exams have extra lessons in those subjects, those at the other end of the spectrum are re-taking basic examinations until they pass them. It’s hard to see how this completely examination-focused approach is ‘personalisation’ in any important, meaningful sense.
+
+What is needed is a complete rethink – of the curriculum (based on competencies?), of learning spaces (like any of these Futurelab suggestions?), of the structure of the school day, of staff/students ratios and relationships, of the nature of ‘schooling’ and education in the 21st century.
+
+What do YOU think? Is ‘personalisation’ working in YOUR school?
+
+A week tomorrow The Northumberland Church of England Academy opens its doors to students for the first time. As you’re probably aware by now, my role there is Director of E-Learning. I want to be in a position within three years whereby I’ve made myself redundant.
+
+If I do my job properly, I should be akin to a Sherpa, guiding and leading the way for Academy staff and students. Communication is my main priority in the first instance, with Google Apps Education Edition and our Frog Learning Platform being the focus. Once these are being used adequately, the second stage is to promote best practices. In this respect, it’s all about the heuristics – something I’ve blogged about before.
+
+The final stage is to ensure technologies are being used to engage students. You’d think I’d start there, wouldn’t you? But I reckon by getting staff enthusiastic about the tools I’m helping provide, this will rub off on the students and lead to engagement in any case. I’m of the opinion that we’re talking less than 5% of staff who will really need their hands holding. Peer learning and time-saving elements become valuable when you’ve got 400 members of staff to get around…
+
+So in the meeting I’ve got next Wednesday where I’m to outline my vision for E-Learning at the Academy to the Teaching & Learning group, the above is pretty much what I’m going to say. I want to be redundant within three years. I want a culture of experimentation, collaboration and blending to take such hold that they don’t need a ‘Director of E-Learning’ any more. I see the role as being akin to that of the DVD recorder: it was a necessary step between VHS recorders and hard-disk based PVRs (like Sky+) but that’s all. I’d like to see aspects of the Director of E-Learning role to merge with those of the Director of Teaching & Learning and Director of Operations.
+
+We come back, then, to the second question I’ve been asked several times – what will I do after this position? What will happen if I’m successful in making myself redundant? My answer: I don’t know. This position didn’t exist three years ago!
+
+Neither of us believes that, but it’s a convenient hypocrisy.
+
+Using data systems based on numbers for assessment purposes looks impressive, gives control to senior leaders and produces pretty graphs and reports for parents. But is it useful to students? I’d argue that it’s not. Students become hung up on progressing through National Curriculum levels that aren’t always coherent and meaningful. It’s also very easy for Heads of Department to artificially inflate the National Curriculum levels of students whom they’d like to take their subject at GCSE. After all, if you’re a Year 9 student and you’re on a Level 6b in Geography and a 5c in History, which one are you going to take?
+
+It’s my belief that Assessment for Learning, that buzz-phrase from a couple of years ago, has been hijacked and contorted into something it’s not. I’m certainly not arguing against students knowing where they’re at in a subject and how to improve. It’s just that using National Curriculum levels as a means for doing this smacks of laziness to me. Instead, professional teachers should be able to convey the key skills, processes and subject knowledge students need to be able to progress. That’s just good teaching.
+
+If the above has left you feeling the need to brush up on your knowledge of assessment, you might want to read Beyond the Black Box and/or view the TeachersTV videos on the subject.
+
+Crowdsourcing is a distributed problem-solving and production model. Problems are broadcast to an unknown group of solvers in the form of an open call for solutions. Users—also known as the crowd—typically form into online communities, and the crowd submits solutions. The crowd also sorts through the solutions, finding the best ones.
+
+When done well, the results can be outstanding. Take, for example, The Guardian‘s decision to open up and make available the 700,000 documents involved in the UK MP expenses scandal. They received over 20,000 responses highlighting irregularities.
+
+However, crowdsourcing is something that can be done very badly and for the wrong reasons. Take, for example ISTE’s decision to ‘crowdsource’ the Keynote speech for its 2010 conference. On the face of it, and for those involved with ISTE, the idea must look cutting-edge and innovative. It’s got a Digg-like voting system for proposals and has created a buzz about the conference on Twitter and blogs. However, although it looks as if it’s ’empowering’ people, it’s actually doing the opposite.
+
+…I’m tired of hitching my carriage behind some writer’s idea of what could be in business but is designed for education since they’re the chosen keynoter. While research may say something, the fact is, research has been speaking up for years in school change and reform…and you know what? People aren’t listening.
+
+So if you’re a leader and are looking to be innovative, please do look about you to see what others are doing. But once you’ve done that, go back and think about what the objectives of your organization/business/conference/whatever actually are. Then see if the process/innovation/tool that you’ve come across is appropriate. Ask yourself if you’re going through the process/using the tool for the right reasons.
+
+Do you know of any other examples of thinly-disguised laziness?
+
+This is another post from my Ed.D. thesis which can be seen in its entirety as I write it at http://dougbelshaw.com/thesis. References can be found at my wiki)
+
+Indeed, language is so overwhelmingly oral that of all the many thousands of languages – possibly tens of thousands – spoken in the course of human history only around 106 have ever been committed to writing to a degree sufficient to have produced literate, and most have never been written at all. Of the some 3000 languages spoken that exist today only some 78 have a literature (Edmonson 1971, pp.323, 332).
+
+Writing makes ‘words’ appear similar to things because we think of words as the visible marks signaling words to decoders: we can see and touch such inscribed ‘words’ in texts and books. Written words are residue. Oral tradition has no such residue or deposit. (Ong, 1982:11)
+
+This ‘residue or deposit’ affects ideas surrounding human consciousness and identity. It gives human beings, both individually and corporately, additional ‘powers’ – especially in relation to ‘memory’ and communication over large distances. ‘Conversations’ (in a loose sense of the term) can happen asynchronously over many years and great distances. As Ong reminds us, there is no way to completely refute a written text as ‘after absolutely total and devestating refutation, it says exactly the same thing as before’ (Ong, 1982:78).
+
+Our extended senses, tools, technologies, through the ages, have been closed systems incapable of interplay or collective awareness. Now, in the electric age, the very instantaneous nature of co-existence among our technological instruments has created a crisis quite new in human history. Our extended faculties and senses now constitute a single field of experience which demands that they become collectively conscious… As long as our technologies were as slow as the wheel or the alphabet or money, the fact that they were separate, closed systems was socially and psychically supportable. This is not true now when sight and sound and movement are simultaneous and global in extent. (McLuhan, 1962:5)
+
+It is this less individualised, more ‘networked’ world that has led to the discussion of ‘new literacies’. The stimulus to traditional conceptions of literacy, says Ong (1982:85) was urbanization, partly because it led to the need and desire for record keeping. The stimulus to newer conceptions of literacy, including ‘digital literacy’ is, therefore, perhaps the metaphorical ‘proximity’ of our relationships despite geographical distance. Whereas traditional literacy was predicated upon technologies that promoted individualism, newer conceptions of literacy depend upon access, collaboration and sharing.
+
+The electronic transformation of verbal expression has both deepened the commitment of the word to space initiated by writing and intensified by print and has brough consciousness to a new age of secondary orality.
+
+This new orality has striking resemblances to the old in its participatory mystique, its fostering of a communal sense, its concentration on the present moment, and even its use of formulas (Ong 1971, pp.284-303; 1977, pp.16-49, 305-41). But it is essentially a more deliberate and self-conscious orality, based permanently on the use of writing and print, which are essential for the manufacture and operation of the equipment and for its use as well.
+
+The reference to the self-consciousness of this ‘secondary orality’ is important, but also causes problems. As LaFitte put its (quoted in McLuhan, 1962:155), ‘because we are their makers, we have too often deluded ourselves into believing that we knew all there was to know about machines.’ Unfortunately, we do not. ‘In the electronic age which succeeds the typographic and mechanical era of the past five hundred years, we encounter new shapes and structures of human interdependence and of expressions which are “oral” in form even when the components of the situation may be non-verbal’ (McLuhan, 1962:3) We want to call this knowledge of machines and new shapes and structures a form of literacy. The question is whether ‘new literacies’ are ‘literacies’ in any real sense of the word.
+
+I see people making poor decisions every day. To be more precise, I see the results of the poor decisions people make every day.
+
+It’s easy to make bad decisions. In fact, as human beings we’re fairly spectacular at rushing into them or, at the other end of the spectrum, agonising over them for so long that we become paralysed. This is because we haven’t chosen our friction.
+
+What is ‘friction’?
+
+My thinking about this was prompted by an excellent session at the Thinking Digital conference by Richard Titus. He reflected on the fact that friction isn’t necessarily a bad thing.
+
+Friction can cause frustration, mental effort and spending an inordinate amount of time thinking around a problem. This is a bad thing if you’re talking about navigating the menu system on your TV, but a good thing if you’re a programmer hoping to achieve something that nobody has before.
+
+That’s why we need to choose where we’re willing to accept friction.
+
+Choosing where you find your friction in life is fairly straightforward. It’s a decision based on how much the thing you’re considering matters to you in the long-term. It’s a question of weighing it on your life-scales, so to speak.
+
+Let’s say you’re planning a trip to Italy. There’s two ends to the continuum: plan everything yourself, or let someone else do it for you. Obviously doing the planning yourself is going to result in a lot more friction: it’s going to cost you time and effort getting everything how you want it. But let’s say it’s your honeymoon, possibly the most important holiday you’ll ever go on. It therefore weighs heavily on the life-scales and will massively affect your decision one way or the other.
+
+Or, in an example closer to home, you’re deciding which phone to buy. There’s a plethora of options but there’s still a continuum from extremely easy-to-use up to bleeding-edge features requiring some hacking. If you’re a developer or someone interested in the future of technology, the latter might be where you’re willing to find your friction. My mother, on the other hand, would opt for as close to the beginning of the continuum as possible.
+
+We all need friction in life. We need it because it adds value and meaning to our lives. Overcoming difficulty is one of the best stories we can tell ourselves and others. But you need to ask yourself whether you’re experiencing friction in the right places.
+
+I’ve used Macs exclusively since mid-2006 when the first MacBooks came out. Before this I had been using Ubuntu Linux on a laptop, and before that I used various flavours of (usually modded-in-some-way) Windows whilst tinkering with different distributions of Linux. So I’ve experience of the three main operating systems in some depth.
+
+After purchasing the MacBook, my wife eventually got one, then we’ve since picked up an Apple Time Capsule, Apple TV, iPhone (me), iPod Touch (her), iPod Shuffle (me), and eMac (for my son). Things. Just. Work.
+
+I attempt to alternate days in which I go for a run and days I do my weights. On the days I go for a run I use my iPhone with Roadbud to track my route and speed. I record how often I do exercise, do academic work, write blog posts and comment on other people’s blogs via Joe’s Goals.
+
+My iPhone will usually have been next to the bed, charging and on Flight mode, although I’m finding that the battery lasts a couple of days now with the iPhone 4. I switch that on and then get myself ready for work, usually checking TechMeme, BBC News, Twitter and HotUKDeals as I do so. I then quickly scan all of my emails (work, university and personal) via my iPhone. I’ve kept the ‘Sent from my iPhone’ message appended to all of my outgoing emails as I feel – rightly or wrongly – that it explains why I’m only providing a brief reply.
+
+Whilst we’re getting ready, my son Ben will often be playing or, increasingly, he goes on his Apple eMac and plays Alphablocks, Poisson Rouge or other CBeebies games. He got the eMac for his 3rd birthday and is rather adept with it!
+
+I used to use a Krups coffee machine, but now I favour the speed and simplicity of a cafetière for my morning caffeine. Once I’ve had breakfast – which I try to have with my family and keep technology-free – my wife and son will drop me off at the train station. Again, although sometimes we’ll have music on (provided via iPhone/iPod Touch and the AUX connector on our car) we try to actually have conversations.
+
+On the train I’ll whip out my e-reader (previously a Sony Reader PRS-600 Touch, but now an Amazon Kindle 2) to read academic articles relating to my thesis and/or catch up with technology news and Twitter on my iPhone. During this I’ll listen to music via Spotify Premium. Once I’m off the train I’ve still got a 10-minute walk to work, so sometimes I’ll listen to podcasts such as In Our Time, Material World, Thinking Allowed, or James Clay’s e-Learning Stuff.
+
+Although I’ve got a MacBook Pro for work, my desktop machine is a Northumbria University-provided PC running Windows XP. Annoyingly, I have to use Microsoft Outlook for email/calendar (although I do sync the latter with my Google Calendar) so I have to use the Citrix client when on my MacBook or away from my desk. Still, it’s better than nothing! I’ve just got a dual-screen setup sorted out at work, so depending on what kind of day it is I’m either going to have my email or TweetDeck on that separate window.
+
+Most of the work I do at JISC infoNet is project-based, so I use Netvibes as a hub for these. I like the way you can embed stuff from elsewhere and use the tabs for each different project. TeuxDeux (one of the things I embed in Netvibes) is a great lightweight to-do application that everyone should be using. All of my documents are available everywhere now that I pay $9.99 per month for a 50GB Dropbox – I don’t use ‘My Documents’ (PC) or ‘Documents’ (Mac) any more. It means I can quickly send things to people on the move via the Dropbox iPhone app, and never have the problem of being unable to access a resource I’ve created.
+
+I’m a sporadic user of Evernote. I used it way back when it first came out and the school I was in didn’t have an email system. I’d take a photo of the memos that would arrive in my pigeon-hole and then bin them. Nowadays I’m more likely to use it to ‘take notes’ in the physical books and articles that I read (Evernote has a great searchable text-recognition feature!). Another application I couldn’t do without at work is XMind, which is Open Source, cross-platform and has a web element to it. It’s absolutely fantastic for mindmaps!
+
+Once I’ve played football/puzzles/wrestled with Ben and had dinner he’ll watch CBeebies or something prerecorded for ten minutes before bathtime and bedtime. At the moment I’m marking for Edexcel which, anachronistically, involves them writing their answers by hand, having their exam papers scanned in, and then me marking them online. I can’t help but think we’re missing a trick somewhere! Edexcel’s software only works with Internet Explorer, so I use VMware Fusion to virtualize Windows XP within one of the Spaces on my Mac OSX desktop. It actually works pretty well as a system.
+
+If I’m not marking I’m probably writing a blog post, for which I’ll either bash it out using NoteSync (especially if I haven’t got connectivity for whatever reason) or compose using the WordPress dashboard. Quite often I’ll let ideas ‘stew’ for a while as drafts and then either reject or expand upon them. Otherwise, I’ll have some work to do on my Ed.D. thesis. I’ve got a separate installation of WordPress for that but I use Google Docs to actually write it. I back the latter up regularly via export to my GMail account and Dropbox!
+
+I try and stay away from screens for at least 30 minutes before bedtime, but often fail in this regard, especially with my iPhone. I’m about 50/50 with reading physical as opposed to e-books at bedtime at the moment, but imagine that will shift more towards the latter as time passes.
+
+There are some things I haven’t mentioned due to my sporadic use of them. For example, we’ve got a cinema room with a PlayStation 3, projector and surround sound which is pretty amazing and iPod speaker docks for when we’re chilling out downstairs. I use a Logitech MediaBoard Pro bluetooth keyboard (which has an inbuilt trackpad) with my MacBook Pro so I can raise the latter to eye level. I’ve already listed the Mac OSX and iPhone applications I’m most likely to use so, and I don’t even really need to mention I’m on Twitter for most of the day. So I’ll leave it there.
+
+As you can see, the technology I use depends on my context. I use what I use because it lowers the amount of friction in my life. People may think that I go through different technologies at a rate of knots and am attracted by the shiny, but I’m actually after things that allow me to create stuff and then ship it. And that’s all there is to it.
+
+I’m all for Free Schools in principle. The idea of community involvement in setting up a school is exactly what should happen in my book. I’m not so sure about the ‘parent-led’ part of it, but a school as reflecting community values and being responsive to context is highly in tune with my own political and educational thinking. That’s the good.
+
+But I’m not in favour of Free Schools if they’re all going to be along the lines of the West London Free School. It states proudly that it’s going to have a ‘narrow, academic’ curriculum focused on the Classics. Yes, that includes Latin.
+
+I can remember reading for my MA in Modern History the debate between T.H. Huxley and Matthew Arnold (see here). The latter had a tough time defending the idea of a Liberal education based on the Classics in the 19th century, never mind the 21st. To say that “a classical education forms the bedrock of Britain’s most successful independent schools” is to commit the logical fallacy of post hoc ergo propter hoc* – i.e. that there is a causal connection between the content of the curriculum and the success of the current elite maintaining their hegemonic power.
+
+So, schools free of Local Authority control, with the power to adapt their curriculum to the needs of their local community? Yes please!
+
+What I don’t want to see, and what I think the school Toby Young is helping set up is a prime example of, is the perpetuation of middle class cultural capital masquerading as parental choice. Unfortunately ‘answering’ the question about the middle classes in your FAQ doesn’t make an iota of difference in practice.
+
+The time between finishing your degree and graduating.
+
+The duration of an usual and lengthy method of transport.
+
+The time between just before mother and baby come home for the first time.
+
+These are all examples of liminality, “a psychological, neurological, or metaphysical subjective state, conscious or unconscious, of being on the “threshold” of or between two different existential planes.” Liminal spaces tend to promote both reflection and planning and I believe them to be profoundly important.
+
+Spare capacity is exactly what you’d expect it to be: the ability of an individual or organization to do something due to ‘slack’ in schedules, workflows or projects. It’s unallocated time associated with an ability to make something happen.
+
+Both of these are under attack. Liminal states can be all-too-easy to break by accessing virtual spaces, whilst spare capacity is often filled up with needless stuff by individuals and organizations alike.
+
+Significant birthdays and new arrivals both force you to reflect on our lives; I’ve certainly inhabited a liminal space most of this past week. I’ve also been thinking recently about my own spare capacity (‘cognitive surplus‘?), something I never had the luxury of even considering whilst teaching.
+
+There’s a lot of change that I can and should effect in the world. And seeking out liminal spaces and spare capacity are two ways I (and we all) can do just that.
+
+I’m all for breaking down the arbitrary and artificial barriers between ‘subjects’. I can remember having no idea what to specialise in at age 16 (and so hedging my bets with Maths and Physics on the one hand, and English Literature and History on the other). Despite this wish to see more osmosis between subject areas, the knowledge, skills and understanding that come under the headings ‘History’ and ‘Philosophy’ I believe to be especially important.
+
+OK, so I’ve got degrees in both of them but their erosion, I believe, cuts us off from the past and alternative ways of thinking about the world around us. And that’s not a good thing.
+
+Past people were neither ignorant bad managers who deserved to be exterminated or dispossessed, nor all-knowing conscientious environmentalists who solved problems we can’t solve today. They were people like us, facing problems broadly similar to those we now face. They were prone either to succeed or to fail, depending on circumstances similar to those making us prone to succeed or fail today. Yes, there are differences between the situation we face today and that faced by past peoples, but there are enough similarities for us to be able to learn from the past.
+
+It’s surprising, and encouraging, that many of those interested in educational technology have a background in the Humanities; the latter lends, I believe, a critical element that underpins a wider digital literacy.
+
+I’ll be speaking several times this year on ‘The Essential Elements of Digital Literacy’. You can be sure that I’ll be stressing the importance of the criticality developed in the Humanities subjects over some of the shortsighted technological determinism that sometimes rears it’s ugly head online. I can say with some confidence that any time you wonder how Device X ‘will change education’ you’ve got it backwards.
+
+Like many teenagers not-yet-able to drive my main mode of transport before the age of 17 was my trusty mountain bike. As soon as I had the use of my mother’s car, however, the bike stayed in the garage and the tyres stopped being topped-up with air. McDonald’s Drive-Thru’s was in! Cycling to a friend’s house to play Playstation was definitely out.
+
+Upon returning to my parents’ house after my first year at university, however, I decided to ride up the Northumbrian coast, a trip of around 25 miles. When I got back to my parents’ I had to drag myself up the stairs to go in the shower. I can remember being half-way up the stairs on the phone to my then-girlfriend (now my wife) moaning that I’d used muscles that had evidently atrophied through lack of use. The moral of the story? Different activities use different muscles. Physicality is context-dependent.
+
+This week I’ve been in a classroom environment whilst learning about PRINCE2 and have found the experience physically draining. It’s a magnified and time-compressed version of the situation I found myself when I started at JISC infoNet last year: sitting down for long periods of time requires a different stamina than other occupations. Teaching involves, or at least can involve, a range of physical movement that I took for granted.
+
+It can be a different story for students, however. Traditional classrooms, with their constraints on movement and sometimes-random demands on attention, magnify issues around stamina and physicality. One thing extremely noticeable to me this week has been the amount of glare caused from hour after hour spent looking at Powerpoint slides featuring a white background. Granted, I suffer from migraines so the combination of fluorescent lighting and bright projectors isn’t great for me, but by the end of the week I was drinking strong coffee and popping ibuprofen and aspirin in preparation. No wonder many pupils arriving for lessons at the Academy I used to work would be downing energy drinks on their way in!
+
+Counter-intuitively, then, it seems that to stay still for long periods of time can be more physically taxing than moving about often. Coupled with randomly-timed demands for attention (“What was the question?”) and artificial environments (bright lights, desks in rows, little movement) it’s no wonder that many young people decide to vote with their feet and do something more fun.
+
+I’m still in formal education as an Ed.D. student at Durham University but it’s been a long time since I’ve been in a classroom environment where content is the focus and will be tested in an examination situation. Although this week’s course hasn’t been too bad, it’s reminded me of just how disempowering it was at school to be faced with random interruptions to learning. Whether because of poor behaviour, a pedant’s endless questioning or unspecified amounts of time for activities (and between breaks), traditional classroom learning is frustrating. I’m used to more ADHD-friendly environments.
+
+What I’ve taken for granted in my adult life is being surrounded by good design as a consequence of deliberate choice. I spend money on the things I deem important. If I were (heaven forbid!) Head of a school the two things I’d be focusing on would be the physical environment and the diet of young people – two things that Michael Gove (UK Education Secretary) has no clue about. As Levitt and Dubner explain very well in Freakonomics, ‘people respond to incentives’. Modifying the physical environment is one of the easiest ways to Nudge people towards more effective learning.
+
+Finally, and at the risk of pimping the (albeit free) resources of the organization for which I work, JISC infoNet has a number of infoKits, including one on Planning and Designing Technology-Rich Learning Spaces. This is in addition to Futurelab‘s excellent resources (such as the Thinking Spaces workshop resource). Definitely worth checking out.
+
+This is a difficult post to write, for many reasons. It’s not emotionally difficult, the most common form of difficulty when simultaneously introspecting and providing analysis of the world. Instead, it’s a difficulty in knowing the appropriate critical distance to adopt.
+
+I’ve tried my best in what follows to respond to two blog posts by Simon Bostock, someone whom I admire greatly and consider a ‘thought leader’. Indeed, most of his thoughts and tweets have me looking up things completely new to me.
+
+However, in Natives and Myths of Digital Natives I think he’s missed the point somewhat. What I say below is my attempt to straddle the observational and the academic – whilst creating something I shall point people towards in future if and when I question their use of term ‘digital natives’.
+
+Today’s students have not just changed incrementally from those of the past, nor simply changed their slang, clothes, body adornments, or styles, as has happened between generations previously. A really big discontinuity has taken place. One might even call it a “singularity” – an event which changes things so fundamentally that there is absolutely no going back. This so-called “singularity” is the arrival and rapid dissemination of digital technology in the last decades of the twentieth century.
+
+It is now clear that, as a result of this ubiquitous environment and the sheer volume of their interaction with it, today’s students think and process information fundamentally differently from their predecessors. These differences go far further and deeper than most educators suspect or realize. “Different kinds of experiences lead to different brain structures, “ says Dr Bruce D. Berry of Baylor College of Medicine. As we shall see in the next installment, it is very likely that our students’ brains have physically changed – and are different from ours – as a result of how they grew up. But whether or not this is literally true, we can say with certainty that their thinking patterns have changed.
+
+This is actually more restrained than some of the subsequent claims made by ‘progressive’ educators wanting to use this supposed disconnect as a rallying cry to reform the school system in their country. ‘Digital natives’ become a kind of shorthand, what Richard Rorty would call a ‘dead metaphor’.
+
+In summary, though limited in scope and focus, the research evidence to date indicates that a proportion of young people are highly adept with technology and rely on it for a range of information gathering and communication activities. However, there also appears to be a significant proportion of young people who do not have the levels of access or technology skills predicted by proponents of the digital native idea. Such generalisations about a whole generation of young people thereby focus attention on technically adept students. With this comes the danger that those less interested and less able will be neglected, and that the potential impact of socio-economic and cultural factors will be overlooked. It may be that there is as much variation within the digital native generation as between the generations. (my emphasis)
+
+It is this last sentence that I believe to be the clincher.
+
+Who are you to say such things?
+
+As much as I don’t believe it is necessary to have ‘qualifications’ to do what is, after all, armchair theorising, I do believe that I am in a fairly unique position to comment on the ‘Digital Native/Immigrant’ dichotomy. Why?
+
+On the existence of ‘Digital Natives’
+
+It’s difficult to argue with the first two points: teenagers do act differently than older people (but then we all do at different stages of our life); many older people don’t ‘get’ video games (but then I don’t ‘get’ cribbage). It’s dangerous to extrapolate from observed behaviour – are you merely observing social norms and expectations?
+
+The problem I have with points 3-5 is the semi-determinist, homogeneous treatment of an ill-defined body of young people. Whilst I absolutely agree that the language you acquire (be it English or l33t) affects your view of the world, it’s all to do with immersion. Give me someone born before 1980 for a year, and I’ll return you someone who could pass as a ‘Digital Native’. I think we have too lofty a view of what, in most cases, are procedural skills and mental models that help us navigate digital environments.
+
+For more on this, see Stephen Downes’ presentation Speaking in LOLcats (make sure you listen to the audio – don’t just look at the slides)
+
+On the dangers of ‘Digital Natives’
+
+I am in absolute agreement with these points. However, instead of drawing the Simon’s conclusion that it’s therefore OK to talk about ‘Digital Natives’, I draw the opposite conclusion. I don’t think it’s helpful to talk about ‘Digital Natives’ for the same reason that I don’t think it’s helpful in general to unnecessarily highlight differences between people.
+
+So, let me be clear. If you want to use conceptualise a group of people as ‘Digital Natives’ and another as ‘Digital Immigrants’ it should be because you are looking to do something positive. If your aim is to scaremonger, if your aim is to give up hope because you are, after all, a ‘Digital Immigrant’, if your aim is to make value judgements about the way people understand the world, then please don’t.
+
+Instead, find another – better – way. ‘Digital participation’ might be a good place to start with some great stuff being produced by Futurelab’s on this. After all, as William Gibson famously stated, “The future is already here — it’s just not very evenly distributed”.
+
+A few days ago, via Stephen Downes, I came across Project Reclaim, an attempt by Boone Gorges to ‘reclaim’ his data from the multiple silos he’s been putting them in. He’s talking about those places where it’s easy to get data into but not so easy to get them out of: Facebook, YouTube, Twitter… the list goes on. I was in the right frame of mind to take action after listening to Jason Scott be interviewed recently about the importance of digital heritage.
+
+To be clear: none of what follows is about getting a warm fuzzy feeling from being more ‘open’. It’s everything to do with having access to my data when I’m the same age as my parents. This stuff is important.
+
+Eventually, I’d like to be running open everything, but the first step is to have control of my data. I certainly can’t trust Facebook to host my data, but that’s not to say it can’t be an output – a place where data from other places is mirrored.
+
+The first thing I decided to do was to map as many places where I store things online. I highlighted those services in green that are based on Open Source technologies. Those in orange are services where it’s reasonably straightforward to get your data out. Those in red are those where it’s difficult to download and export your data.
+
+Over the rest of 2011 I’m going to be trying to make that mindmap greener. You can see that I’ve started to add (in pink) alternative services. I may have mis-coloured some elements (Dropbox should be orange, for example) – but the idea is sound.
+
+Where am I going to start? I’m going to invest in Linode which means I’ll be able to host things like Sparkleshare (to replace Dropbox) and FlexPaper to replace SlideShare and Issuu. I’m not so concerned with the Google-based stuff at the moment as their committed (at the moment) to making exporting your data fairly painless – but I wish I could bulk-download my YouTube videos…
+
+I had an interesting exchange via Twitter recently with Ian Yorston (Director of Digital Strategy at Radley College) about the difference between ‘élite’ and ‘élitist’. He argued that you don’t get élite performers without being élitist. He (and others, to be fair) used the example of élite performers in sport: they need to be treated well and compete against the best to be ‘élite’. He called this approach ‘élitism’. I argued, contrary to this, that the terms élite and élitist refer to very different concepts. You can read our conversation on Storify here. The 140-character limit soon became frustrating, so I decided to write about what I consider to be the difference here and how it applies to education.
+
+élite: The choice part or flower (of society, or of any body or class of persons).
+
+élitist: (derivation of ‘elitism’)
+
+élitism: Advocacy of or reliance on the leadership and dominance of an élite (in a society, or in any body or class of persons).
+
+Elitism is the belief or attitude that some individuals, who form an elite — a select group of people with intellect, wealth, specialized training or experience, or other distinctive attributes — are those whose views on a matter are to be taken the most seriously or carry the most weight; whose views and/or actions are most likely to be constructive to society as a whole; or whose extraordinary skills, abilities or wisdom render them especially fit to govern.
+
+I’ve got no problem with supporting and developing talent. My beef is with the important difference between élite (which is a status) and élitism (which is an attitude). It’s simply unacceptable, for example, that private school pupils dominate entry into the best universities because of the cultural capital of their parents and teachers. It’s a scandal of epic proportions that privately-educated politicians harp on about the importance of narrowly-focused league tables for state schools whilst private schools are left (by and large) to carry on activities that perpetuate hegemonic power. It’s not just about the goalposts, it’s about how level the playing field is to begin with.
+
+As far as I’m concerned, we’ve moved on in the last 2,500 years from Plato’s idea of ‘philosopher kings’. There is no particular race or class of people who are better or worse to govern and lead society than others: there are just people who are better or worse educated and or well-connected at any given time (the latter is never measured in any league tables I’ve ever seen). During my recent trips to the United Arab Emirates I’ve witnessed an extremely economically and socially stratified society held together by a benign dictatorship and oil dollars. How far is the UK away from massive social stratification?
+
+It’s easy to justify those things in which you’re deeply involved; it’s a case of post hoc ergo propter hoc. I just wonder how many of those who work within institutions that perpetuate a stratified and unfair society have actually reflected upon the change they want to see in the world? Perhaps, as a start, they should read some John Rawls, and reflect on how much they recognise of themselves in the theory of Cognitive Dissonance and get involved with Purpos/ed.
+
+Be the change you want to see in the world.
+
+Ever since April 2010 when Karl Fisch first suggested what has eventually become known as ‘the flipped classroom’ I’ve been both attracted and repelled by the idea. For those who haven’t come across the concept, it’s a very simple one: the ‘transmission’ part of schooling happens at home through pre-recorded media (videos, podcasts, etc.) with the discussion element, the groupwork happening in the classroom.
+
+Described as such, and with the present realities of the education system (especially in the USA) it’s difficult, prima facie, to argue against this suggestion. On further reflection, however, I think that the flipped classroom is only possible because we’ve commoditised learning to such an extent that it’s becoming indistinguishable from training.
+
+I, along with most progressive educators I know around the world, disagree with these five unspoken assumptions. It is assumptions like these, I would argue, that lead to the flipped classroom looking like a good idea.
+
+As far as I understand it, the flipped classroom concept is gaining traction (especially) in the USA because of a synergy with the Khan Academy, lauded by celebrity educational funders such as Bill Gates. Khan Academy, for those who don’t know, is a kind of YouTube for educational videos, but with exercises. It’s gamified drill-and-practice for the 21st century. Whilst I think Khan Academy does have a place within the educational landscape it is, undeniably training. Training is a (very small) part of learning but to mistake one for the other is an error seasoned educators should not be making.
+
+John Hattie’s table of effect sizes is the result of a meta-analysis of many, many learning interventions in educational institutions. Feedback, the student’s prior cognitive ability, and instructional quality take the top three positions in Hattie’s table; in other words, the flipped classroom would look to have an evidence base. I think that such an approach would work very well in one school I used to work in, a high-achieving specialist school with a predominantly middle-class catchment. However, in the first and last schools I worked in, there would not only be huge digital divide issues, but the usual problems surrounding homework and classroom behaviour.
+
+All of this reminds me of an important lesson from a Philosophy of Science module I took as an undergraduate. Until Copernicus came along and changed the way we understand our place in the universe, the Ptolemaic system was the dominant astronomical model. In order to explain the phenomena (i.e. the seeming speeding-up and slowing-down of planets in relation to the Earth), Ptolemy and his followers added ‘epicycles’. These were rotations around a particular point, over and above the (assumed) rotation of the planet around the Earth.The whole Ptolemaic system was, of course, spectacularly incorrect. Ptolemy had started with a faulty assumption that seemed ‘obvious’ (that the Sun goes around the Earth), modifying and refining his theory to fit the phenomena. It was an impressively-complicated system. But it was wrong.
+
+I think we’ve gone about reforming the western education system in a Ptolemaic manner. I think we’re adding epicycles such as the ‘flipped classroom’ instead of challenging core assumptions about how we can and should be educating young people. I think there’s a debate to be had. I think we had better get on to having that debate in a grown-up way. Quickly.
+
+This post will make more sense if you read this one first: You need us more than we need you. Further to the results of my reader survey, it will probably resonate more with you if you’re in Higher Education…
+
+So how did academic journals come about?
+
+Until the late seventeenth century, communication between scholars depended heavily on personal contact and attending meetings arranged by the early learned societies (e.g. the Royal Society). As the membership of these societies increased, more people could not attend the meetings and so the Proceedings, usually circulated as a record of the last meeting became a place to publish papers that had not been presented at the meetings at all and moved towards what we now recognise as scholarly journals. (Wells, 1999)
+
+So journals are a replacement for personal contact.
+
+Which of the above benefits either (a) cannot, or (b) are not currently able to be replicated by another system?
+
+Some would argue that an important difference between (for example) a blog post and a journal article is that the latter has been formally peer reviewed.
+
+The mistake, of course, is to have thought that peer review was any more than a crude means of discovering the acceptability — not the validity — of a new finding. Editors and scientists alike insist on the pivotal importance of peer review. We portray peer review to the public as a quasi-sacred process that helps to make science our most objective truth teller. But we know that the system of peer review is biased, unjust, unaccountable, incomplete, easily fixed, often insulting, usually ignorant, occasionally foolish, and frequently wrong. (Horton, 2000)
+
+Just how big do the cracks in the ivory tower have to get before the whole edifice tumbles?
+
+Odlyzko (September 1997) points out that there was an “extensive resistance to print by scholars” in Gutenberg’s time which included calls to ban the new technology because only trash was getting into print and books were not as durable as parchment. The reaction to the Web of today’s scholars has largely echoed the reaction of scholars to the printing press in the 15th century. (Well, 1999)
+
+Is the only reason we persist with journals and their articles is because they provide a convenient means to weigh the pig?
+
+I seriously considered leaving education today. And if I had a viable exit strategy I might have taken it further.
+
+Note the end of that sentence: a young, talented teacher with so much to offer the world feels like he has no ‘viable exit strategy’. There are thousands of teachers up and down the country feeling the same thing.
+
+I should know. A few years ago I was one of them.
+
+You should go and read Mark’s post. If you’re currently a classroom teacher you’ll be nodding your head at the bullet point after bullet point of bureaucratic, administrative nonsense he (and most other teachers) put up with. And if you’re not a teacher, you’ll be shocked.
+
+At the same time I am told that I will have to work for another 36 years. That I will receive less pension than I was promised… That tests are too easy. That my subject is not good enough. That I need to solve gaps in parenting. That I should receive performance related pay. That teachers are paid too much. That public sector workers in the north are paid too much. That teachers ‘cheat’ when the watchmen come. And today I’m told that ‘teachers don’t know what stress is‘.
+
+I’ve been out of the classroom for just over two years now. And already my wife, a Primary school teacher, has to remind me what it’s like. I consider setting off together for work five minutes late a minor inconvenience. But for her, and many teachers, it can make or break their day. I’m fairly sure teachers know what stress is.
+
+Although I would say this, I think we need a review of what we’re doing when it comes to schools. We can’t keep cannibalising the goodwill of people in an underpaid, overworked, increasingly-attacked profession. I think we need a public debate about the purpose(s) of education.
+
+I’m not leaving teaching today, because there are still too many moments that I enjoy.
+
+TEACHING is a great activity. Teaching, at the minute, doesn’t always feel like a great job.
+
+The Internet is one of the greatest drivers of human prosperity and happiness the world has ever seen. The ability to communicate easily across long distances, for business or pleasure, has enabled unimagined trade, friendship and connection. It has empowered many people. However, the free Internet as we know it is under threat – from governments, businesses and organizations who want to control or restrict what information passes. And when control and restriction increases, for whatever reason, opportunity and innovation suffer collateral damage.
+
+That’s why my ethical career choice is to work for Mozilla, an organization which aims to preserve and protect the open Internet as a level playing field where everyone can communicate, contribute and take full part – without having to pay gatekeepers, have a relationship with particular companies, or give up their privacy or security.
+
+Working for a non-profit, just as being (for example) a teacher, or a doctor means occupying the high ground.
+
+I believe we should all be aiming for the high ground.
+
+You know, there’s a phrase in English “getting on your high horse‘. This indicates that you’re ‘better’ or ‘more intelligent’ than other people. That’s not what I’m getting at.
+
+What I think we should be aiming for is individual and community flourishing. I believe that acting as though we’re in competition with one another damages this.
+
+We’re all in this together.
+
+One should treat others as one would like others to treat oneself.
+
+So, no matter what your faith this Sunday, think about your career choices. Think about your shopping habits. And most of all, every time you’re faced with a choice, opt for the one that promotes human flourishing.
+
+What do you see as the link between Open Education and the Open Web? Does the former depend on the latter?
+
+Open web = freedom, participation, decentralization and generativity.
+
+Generativity in essence describes a self-contained system from which its user draws an independent ability to create, generate, or produce new content unique to that system without additional help or input from the system’s original creators.
+
+As an educator, I believe that the role of teachers is to make themselves progressively redundant. That is to say, the learner should take on more and more responsibility for their own learning. Both teachers and learners can work together within an Open Educational Ecosystem (OEE) that is more than the sum of its parts.
+
+The more I think about it, this is how the Open Web is similar to Open Education. Both are trying to participate in a generative ecosystem benefitting humankind. It’s about busting silos. It’s about collaborating and sharing.
+
+Does Open Education depend upon the Open Web? No, I wouldn’t say it that strongly. Open Education can happen without technology; you can share ideas and resources without the web. However, the Open Web significantly accelerates the kind of sharing and collaboration that can happen within an OEE. In other words, the Open Web serves as a significant catalyst for Open Education.
+
+What do you think? What’s the relationship between Open Education and the Open Web?
+
+Join the discussion!
+
+This is part of a series. In the following, I cover some of the things you should consider as you sit down to write a blog post such a structure, style, and citing other people’s work.
+
+The first thing to think about when writing a blog post is your reader. When you’re starting off, it can be difficult to know your audience so, instead, have a particular person in mind and write for them. If it’s a professional blog it might be a colleague. If it’s a personal blog it might be a friend. It’s up to you. But write for real people.
+
+This means that your reality isn’t the editor window you see in the screenshot above, but the finished blog post. As such, check what you’ve written looks like several times before (and after!) you hit ‘Publish’. You can see the ‘Preview’ option at the top-right of the screenshot. Use it.
+
+Note: if what you’re writing about is particularly important, or a sensitive topic, you might want to share what you’ve written with someone else first. In those situations, I’ve found writing in something like Google Docs is an easier way to elicit comments before copying-and-pasting into whatever blogging platform you use.
+
+When I was 14 years old, I wanted to be a journalist. A couple of weeks on work experience at a local newspaper put paid to that idea, but there’s several things that have stuck with me as I explored that potential career.
+
+There’s a particular style of writing that journalists are good at: getting to the point. The first paragraph of what you write should sum up for the reader what you’re going to cover. If that doesn’t come naturally, then internet culture has come up with a useful get out of jail free card: TL;DR.
+
+TL;DR, short for “too long; didn’t read”, is Internet slang to say that some text being replied to has been ignored because of its length. It is also used as a signifier for a summary of an online post or news article. (Wikipedia)
+
+You can see that I’ve used the TL;DR approach at the top of this post. It’s a useful way of initially scaffolding the reader’s attention.
+
+Another way that journalists’ writing is distinctive is the length of their paragraphs. Keeping them short makes them easier to read. Like this one!
+
+Even short blog posts benefit from sub-headings. The reason that list-based posts (known as listicles) are so widely shared is partly because you know they’re going to be easy to scan and parse as a reader. You feel you’re guaranteed to get something useful out of it.
+
+Take the post you’re reading right now. Chances are, based on eye-tracking studies, you’ve already scrolled down the page to see how long this is, and the sub-headings have caught your eye. You’ve decided that this is something relevant to you, so have gone into further detail.
+
+Sub-headings are another way of scaffolding your reader’s attention. Let’s not forget that attention is the currency of the web.
+
+The fundamental difference between reading on paper and reading on the web is the hyperlink. We take this for granted these days, but it’s an immensely and transformative thing. Not only can you tell your readers about a thing, but you can show it to them!
+
+If in doubt, provide a link!
+
+If attention is the currency of the web, then recriprocity is the way it obtains its cash value. I cite your work, and you cite mine. The most obvious and easy way to do that is to quote a source and link to it. I’ve done this with the Wikipedia example above.
+
+Another way to do this is when you use images. Every post should have at least one image as including something visual helps readers remember the post, and entices the reader in when sharing beyond your blog.
+
+As you’ll see with the image accompanying this blog post, you can use Creative Commons-licensed content in your own work, so long as you stick to the terms by which it was shared.
+
+So, for example, in this series I’m using images provided by WOCinTech Chat. They make all of their content available under the least restrictive license – CC BY. This means that as long as I say who the image was originally by, I’m free to use it in my work. Etiquette dictates that I also link to the source, as you’ll see if you scroll to the bottom of this post.
+
+Finally…
+
+I think it’s worth saying that blogging is different to any other kind of writing. It’s wonderful in that respect. Unless you want one, you have no editor other than yourself, and there’s almost an expectation that you’ll add your personality and experiences into the mix.
+
+In this post, for example, you’ve learned that I wanted to be a journalist, that I sometimes write about sensitive topics, and that I’m a believer in (what used to be called) netiquette. As your audience read more of your work, your personality seeps through, meaning they’ll be more willing to comment on your work.
+
+We’ll cover the read/write nature of the web in a future post of this series. Again, it’s something we take for granted these days. You might think that you just want to quickly share something for the benefit of a few people, or are writing because you have to, but I’ve found blogging to be one of the best ways of informing the world of things I care about. It’s a powerful tool.
+
+If you’re reading this without having started a blog, then go and get started! It almost doesn’t matter at this point where you decide to start writing. Unless you’ve been asked to write in a particular place, or really want to delve into hosting your own blog, just head over to WordPress, Medium, or Blogger and get started!
+
+Something Tom Murdock said recently resonated enough with me that I felt the need to write it down in a place that I can reference. Here is as good a place as any!
+
+I’m leading Project MoodleNet, which is currently described as “a new open social media platform for educators, focused on professional development and open content”. Tom mentioned that he saw an important difference between ‘people-centric’ and ‘resource-centric’ social networks.
+
+(Note: it’s been a couple of weeks since that conversation, so anything witty or clever I say in the next few paragraphs should be attributed to him, and anything confusing or stupid should be attributed to me)
+
+I should also point out that I blog about things I’m thinking about here, whereas the official project blog can be found at blog.moodle.net.
+
+What is a resource-centric social network?
+
+A people-centric social network is something like Facebook or LinkedIn. Users have a single identity and want to follow or connect with you as a person. A resource-centric social network is something like Pinterest or Thingiverse where people interact and engage with you through the resources you’re sharing.
+
+I think most people reading this will understand how Facebook and LinkedIn work. Imagine them towards one end of the spectrum, and Pinterest and Thingiverse towards the other. Twitter is an interesting case here, as users can have multiple accounts and follow non-human accounts. I suppose it would probably be somewhere in the middle of the spectrum.
+
+MakerBot’s Thingiverse is a thriving design community for discovering, making, and sharing 3D printable things. As the world’s largest 3D printing community, we believe that everyone should be encouraged to create and remix 3D things, no matter their technical expertise or previous experience. In the spirit of maintaining an open platform, all designs are encouraged to be licensed under a Creative Commons license, meaning that anyone can use or alter any design.
+
+In that sense, it’s a very interesting model for Project MoodleNet.
+
+Let’s look a little more closely. Below you can see the home page. The site is obviously curated by real human beings, as they’ve featured particular designs, and created collections which include designs from different users. There’s a feed of latest activity, the calls to action in the top menu bar make it obvious that this is a living community full of creative people.
+
+The next thing you notice when you click through onto a particular design is that there’s a lot of information here to help orient you. There’s a clear call-to-action below ‘DOWNLOAD ALL FILES’ but also we can see how many times it’s been liked, watched, commented upon, and remixed.
+
+Click on the remix button and you get to see those who have remixed the original design in some way. If the design you’re looking at is itself a remix, it also allows you to look at the original, too.
+
+Naturally, you want to know a little bit about the person who created it. Perhaps they’ve created some other things you’d like? Clicking on the user name reveals their Thingiverse profile.
+
+There’s lots of information about the person here: their username, location, Twitter profile, website, short biography. However, the focus is still on their resources. What have they designed? What have they shared?
+
+The last thing to highlight is how Thingiverse deals with openly-licensed resources. When you click to download the files, the first thing that pops up is a windows that tells you in no uncertain terms about the license under which this resource has been made available.
+
+In addition, it encourages you to ‘show some love’ to the designer. You can tip them using money via PayPal, and you can take a photo to ‘document’ your 3D print of their design, and you.
+
+I’m very impressed with the thought that’s been put into Thingiverse. I don’t know the history of the community, but it feels like something that has responded to users. In turn, I should imagine that when those who are regular users of Thingiverse come to purchase their next 3D printer, Makerbot will be top of their list. It’s a virtuous circle.
+
+So there’s a lot to learn from here that we can apply to Project MoodleNet. I like the way that they make it easy for people new to the community. I love the ease by which you can use the fork-remix-share approach that developers are used to on GitHub, but many educators are still yet to discover. And I adore the way that they encourage users to ‘show some love’ to original resource creators, educating them on how to use openly-licensed content appropriately.
+
+In my latest CBT session today I once again confronted the spectre of perfectionism that haunts my life and work.
+
+It’s a difficult thing to discuss because most people would frame this as having ‘high standards’ of oneself. Perfectionism is different, though, and my therapist helpfully differentiated it for me by describing it as ‘not looking after yourself’.
+
+There are so many facets to this in my life. Yes, I do regular exercise, but I’m competitive when doing so. I remember seeing a video once where the actor Will Smith said that if you got on a treadmill next to him at the gym he would die rather than getting off first. That’s me.
+
+Even during lockdown when there’s no-one to compete against, I’ll compete against myself. It’s a losing battle as I approach 40, I literally can’t run as fast as I used to.
+
+I compare myself against other people and against younger versions of myself all the time. I try and act in ways to control people’s impressions and opinions of me. To use the terms I use with my therapist, I ‘put on a mask’.
+
+Admitting this to myself is actually more difficult than admitting it to others. So just to be clear, I am explicitly telling myself that it’s OK to be me, that I’m allowed to slow down and take a break, and that there’s no point in being in competition with anyone, let alone myself.
+
+For me, there’s a sweet spot between working in a permanent role within an organisation, and working as a consultant on a short-term basis with many different organisations. Some call this ‘contracting’, but I prefer the term ‘remaining unmanaged’.
+
+In the gig economy, freedom is primarily freedom from being managed. It’s a freedom that can seem like a curse to those who either enjoy being managed, or are too inexperienced to have learned adequate self-management behaviors. But like it or not, this is the freedom you have in the gig economy, and there is an art to thriving under this freedom you must learn, or it turns into a burden.
+
+If you work outside a regular organisation, as I do as a member of a worker-owned co-op, then you have to learn how to self-manage. Interestingly, if you do this well enough, then you and your crack team can perform a better job than an entire traditional department.
+
+The pandemic has shown what we already knew: it’s entirely possible to work from home and co-ordinate your activities with other talented, self-directed, emotionally mature people. Perhaps we no longer need managers?
+
+Instead, what we need are process people; emotionally-intelligent, tech-savvy conveners of people across organisations. They can’t rely on hierarchy to get things done, so they have to navigate their networks, assembling and dismantling fluid teams.
+
+To some extent, we’re already getting to this scenario in some sectors and for particular projects. For example, our co-op has helped form part of a couple of Catalyst digital teams, helping charities respond to the implications of COVID-19.
+
+There are many things that won’t go back to the ‘normal’ after the pandemic. Hopefully there will be collective desire to self-manage a lot more, forming nimble teams to work with like-minded people on stuff we find valuable.
+
+A human being should be able to change a diaper, plan an invasion, butcher a hog, conn a ship, design a building, write a sonnet, balance accounts, build a wall, set a bone, comfort the dying, take orders, give orders, cooperate, act alone, solve equations, analyze a new problem, pitch manure, program a computer, cook a tasty meal, fight efficiently, die gallantly. Specialization is for insects.
+
+(Robert Heinlein, ‘Time Enough For Love’, 1973)
+
+A lot of this speaks to our desire, in an ever more interconnected world, to be self-sufficient, to be able to do lots of things ourselves.
+
+What I’m interested in, however, is the implicit assumption of specialization in professional settings. Organisations put people in boxes and, instead of trying to climb out of them, too often people dig down. I’m sure there are exceptions, but in my experience, as you’re a ‘senior’ something (senior marketer, senior learning technologist) there’s a chance you’ve probably over-specialised at the expense of your career.
+
+Job titles aside, the more senior you go, the more likely that those people can easily perform a range of jobs, if push comes to shove.
+
+Here is a simple fact: if you cannot explain yourself to non-experts, than you cannot explain yourself at all. The reason why we all have a moral obligation – yes, you “hafta” – to explain ourselves to non-experts is because it is only in those sorts of explanations that we genuinely show that we do – or do not! (e.g., Stephen Hawking) – know what we are talking about. Few of us are granted the privilege and the bully-pulpit of an established publisher who will carry our ideas onto dead trees. (Another technical phrase.) But we can still go beyond just saying what needs to be said; we can show that we know what we’re saying by saying it to people who don’t already know that we know what we are saying.
+
+Just today I had a conversation with the representative of an organisation we’re helping with some digital support. We were discussing the disconnect between charities and digital agencies, both of which can use specialist, technical language at times when it’s not necessary. Instead of jargon being used as a timesaver — for example, using a term instead of having to speak in paragraphs — it becomes a barrier to understanding.
+
+In general, and again in my experience, people confident in themselves and in what they’re discussing don’t use buzzwords and unnecessary jargon. They know what they mean, and can discuss it both in literal and metaphorical terms. To be able to do so requires an understanding that approaches concepts from multiple angles, which you only get from wide reading and experience.
+
+We don’t have to define ourselves by the job titles given to us by other people or in ways that make answering the questions of hypothetical dinner party guests easier (“So… what do you do?”) Human beings are complex and multi-faceted. In other words, we’re generalists.
+
+Three years ago, when we came to the end of our lease of a Toyota Auris hybrid, we tried to get another one. For one reason or another (poor customer service, delays on shipping from Japan) that didn’t happen. So we bought a 2013 diesel Volvo V60. It’s a lovely car, but it’s now at the age where it’s started to need things doing to it. Things that cost £££.
+
+Given the climate emergency, our reflex was to investigate leasing or buying a new hybrid. Over the long-term, that is obviously the right thing to do. But for us right now I wanted to do some investigation. After all, cars don’t appear out of thin air, and manufacturing them causes carbon to be emitted. Living near the centre of town and working from home we don’t use our car for commuting or taking the kids to school. So should we switch? Or should we repair what we’ve got?
+
+I used a carbon calculator to work out that driving 12,000 miles in our car emits 2.96 tonnes of CO2 per year. As we don’t have a drive and there’s no EV charging points on the road where we park, we’d have to go for a hybrid such as a Toyota Corolla. We literally couldn’t plug in a fully-electric car.
+
+Manufacturing a mid-sized EV with an 84-mile range results in about 15 percent more emissions than manufacturing an equivalent gasoline vehicle. For larger, longer-range EVs that travel more than 250 miles per charge, the manufacturing emissions can be as much as 68 percent higher.
+
+From what I’ve read, it can take up to two years or 50,000 miles for a fully-electric vehicle to ‘pay off’ the increased manufacturing emissions compared to cars with internal combustion engines. For hybrids, that figure will of course be higher.
+
+So although we’d love a new car, it doesn’t make much sense to get a new one right now. We’ll be hanging onto our Volvo V60 for the foreseeable, even if it does have a diesel engine. Sometimes the best thing for the environment might to hang on to what you’ve got and keep it going.
+
+Of course, the ideal scenario thing would be for forward-thinking councils and governments to show leadership in this area. To re-instate subsidies. To install more than 12 EV points in an entire county in a year. To encourage transport via mass transit such as buses and trains. To create more bike lanes for safer cycling. But while we’re atomising our transit choices, and paying for it all individually, these are the trade-offs we have to make.
