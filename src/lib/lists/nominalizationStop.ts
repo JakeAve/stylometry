@@ -11,6 +11,21 @@ const STEMS = [
   "station",
   "pity",
   "business",
+  "question",
+  "mention",
+  "comment",
+  "document",
+  "section",
+  "portion",
+  "parchment",
+  "parliament",
+  "department",
+  "destination",
+  "vacation",
+  "community",
+  "university",
+  "entity",
+  "commodity",
 ];
 
 // Words the -tion/-ment/-ness/-ity suffix catches that are not nominalizations, plus plurals.
