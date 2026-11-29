@@ -5,8 +5,14 @@ import { chunkParagraphs, gutenbergBody, htmlText, readManifests } from "./corpu
 const manifests = readManifests();
 
 describe("manifests", () => {
-  it("reads historical, books, news and blogs", () => {
-    expect(manifests.map((m) => m.type).sort()).toEqual(["blogs", "books", "historical", "news"]);
+  it("reads all five source types", () => {
+    expect(manifests.map((m) => m.type).sort()).toEqual([
+      "ai",
+      "blogs",
+      "books",
+      "historical",
+      "news",
+    ]);
   });
 
   it.each(manifests.map((m) => [m.type, m] as const))("%s chunks sum to 27", (_, m) => {

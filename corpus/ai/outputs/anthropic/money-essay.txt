@@ -1,0 +1,45 @@
+The Quiet Power of Compound Interest
+
+There is an idea in money that is simple enough to explain to a child, and yet most adults don't really feel it in their bones. It's called compound interest. People hear the term, nod, and move on. But if you take the time to understand it, it can change the way you think about saving, borrowing, and time itself. This essay is an attempt to explain it plainly and to show why it matters so much.
+
+Let's start with the basic idea. When you put money in a savings account or an investment, it can earn interest. Interest is just a payment for letting someone else use your money for a while. If you put $100 in an account that pays 5 percent a year, after one year you'll have $105. That extra $5 is your interest.
+
+Here's where it gets interesting. In the second year, you don't earn 5 percent on your original $100. You earn 5 percent on $105, because the interest you already earned is now part of your balance. So in year two you earn $5.25, and you end up with $110.25. In year three, you earn 5 percent of $110.25, which is about $5.51. Each year, the amount you earn gets a little bigger, because you're earning interest on your interest.
+
+That's compounding. It doesn't look like much at first. The difference between $5 and $5.25 is a quarter. Who cares about a quarter? But compounding is slow at the start and fast at the end, and that's the part that people miss.
+
+Let's keep going with that same $100 at 5 percent. After 10 years, you'd have about $163. After 20 years, about $265. After 30 years, about $432. After 40 years, about $704. Notice what happened. In the first ten years, you gained $63. In the last ten years, from year 30 to year 40, you gained about $272. Same money, same rate. The only thing that changed was how long it had been growing.
+
+This is why people who understand money talk so much about starting early. Imagine two friends, Maya and Chris. Maya starts saving $200 a month when she's 25. She does this for ten years, then stops at 35 and never adds another dollar. Chris waits until he's 35 to start, and then he saves $200 a month every month until he's 65, a full thirty years. Assume they both earn 7 percent a year, which is roughly what the stock market has averaged over long periods, though it goes up and down a lot along the way.
+
+Who has more at 65? Most people guess Chris. He saved for thirty years. Maya saved for only ten. Chris put in $72,000 of his own money. Maya put in $24,000. But when they both turn 65, Maya has a little more than Chris. She has roughly $260,000. He has roughly $245,000. Her ten years of early saving had more time to compound, and time beat effort.
+
+That's not a trick. It's just math. And it's one of the most important things a young person can learn about money. The dollars you save in your twenties are worth far more, in the long run, than the dollars you save in your forties. Not because they're different dollars, but because they have more years to grow.
+
+There's a handy shortcut for thinking about this called the Rule of 72. Take the number 72 and divide it by your interest rate. The answer is roughly how many years it takes for your money to double. At 6 percent, money doubles in about 12 years. At 8 percent, about 9 years. At 3 percent, about 24 years. This rule makes it easy to see how big a difference a small change in rate can make. A couple of percentage points might not sound like much, but over a lifetime it can mean the difference between your money doubling three times or five times.
+
+Now here's the hard part. Compounding works just as well against you as it does for you. When you borrow money, the lender is the one earning compound interest, and you're the one paying it.
+
+Credit cards are the clearest example. Many cards charge 20 percent a year or more. If you carry a $3,000 balance and only make the minimum payment each month, it can take you many years to pay it off, and you might end up paying thousands of dollars in interest on top of the original $3,000. The interest gets added to your balance, and then you pay interest on that interest. It's the same math that helped Maya, now working for the bank.
+
+This is why one of the most common pieces of money advice is to pay off high-interest debt before you do much else. If you have a credit card charging 22 percent, paying it off is like earning a guaranteed 22 percent return. There's no investment anywhere that safely promises that. Getting rid of the debt is the best deal available.
+
+Not all debt is the same, of course. A mortgage at 6 percent or a student loan at 5 percent is a very different thing from a credit card at 24 percent. Lower-rate debt can make sense if it helps you buy a home or get an education that raises your income. But the principle still holds: every loan is compounding for someone, and it's worth knowing who.
+
+There's another quiet force that works a lot like compounding but in reverse, and that's inflation. Inflation is the slow rise in prices over time. If prices go up 3 percent a year, something that costs $100 today will cost about $134 in ten years and about $181 in twenty. That means money sitting in a drawer, or in an account that pays almost nothing, is slowly losing value. You still have the same number of dollars, but they buy less. This is one reason people invest instead of just saving cash. They're trying to grow their money faster than prices rise.
+
+So what does all of this mean for an ordinary person? A few plain things.
+
+First, start as soon as you can, even if the amount is small. Twenty-five dollars a month at age 22 is worth more than people think. The habit matters, and the time matters even more. Don't wait until you can save a "real" amount.
+
+Second, be patient. Compounding is boring for a long time. For the first several years, your balance will mostly be the money you put in, and the growth will look tiny. It's easy to get discouraged and stop. The people who do well with compounding are mostly the people who just keep going and leave it alone.
+
+Third, avoid high-interest debt like it's a leak in your boat. Because it is. If you're carrying credit card balances, focus on paying them down. It's hard to grow your savings while compounding is pulling the other way.
+
+Fourth, pay attention to fees. If an investment charges you 1 percent a year in fees, that might sound small, but it compounds too. Over thirty or forty years, a 1 percent fee can eat up a large share of what you would have earned. Low-cost index funds became popular for exactly this reason.
+
+I want to be honest about the limits here. Real investments don't earn a smooth 7 percent every year. Some years the market drops 20 or 30 percent, and that's scary. Some people lose jobs, face medical bills, or have family needs that make saving impossible for a while. Compounding isn't magic, and it doesn't fix low wages or bad luck. It also isn't the whole story of a good life. Money is a tool, not a goal.
+
+But it is one of the few forces in personal finance that rewards ordinary people for doing simple things over a long time. You don't need to be clever. You don't need to pick the right stock or time the market. You mostly need to start, keep going, and give it time.
+
+Albert Einstein supposedly called compound interest the eighth wonder of the world. There's no good evidence he ever said it. But whoever did had a point. It's a small idea that, given enough years, becomes a very large one. And the best time to put it to work is almost always now.

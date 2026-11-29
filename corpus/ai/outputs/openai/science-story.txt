@@ -1,0 +1,471 @@
+The Last Experiment
+
+The first time Dr. Elena Morris saw the signal, she thought it was a mistake.
+
+It was 2:17 in the morning. She sat alone in the basement of the university's physics building, staring at a computer screen. Outside, rain tapped against the windows. Inside, the air conditioner hummed, and a half-empty cup of coffee sat beside her keyboard.
+
+Elena had spent the last six months studying signals from a radio telescope in the desert. The telescope collected radio waves from distant parts of space. Most of the signals were boring. Some came from stars. Others came from satellites, airplanes, or equipment on Earth.
+
+But this one was different.
+
+It repeated every eleven seconds.
+
+Elena leaned closer to the screen.
+
+"That's strange," she whispered.
+
+She checked the equipment. Nothing was broken. She checked the time stamps. They were correct. Then she ran the data through another program to make sure there wasn't a mistake.
+
+The signal was still there.
+
+Eleven seconds. Every eleven seconds, exactly.
+
+She opened a new file and began writing notes.
+
+At first, she assumed it was a pulsar. Pulsars are dead stars that send out regular beams of energy as they spin. Some of them are so steady that scientists use them to measure time.
+
+But this signal was too regular. It was also coming from a part of the sky where no known pulsar existed.
+
+Elena saved the data and went home.
+
+She barely slept.
+
+The next morning, she showed the signal to her colleague, Dr. Marcus Reed.
+
+Marcus was a careful scientist. He had spent twenty years studying space and had a habit of questioning everything, especially things that seemed exciting.
+
+He looked at the graph for several minutes.
+
+"Could be interference," he said.
+
+"I checked."
+
+"Satellite?"
+
+"I checked that too."
+
+"Equipment problem?"
+
+"Twice."
+
+Marcus rubbed his forehead.
+
+"Well, that's annoying."
+
+Elena laughed. "You don't look excited."
+
+"I've been excited before. It usually turns out to be something boring."
+
+They spent the next three days testing the signal. They used different computers, different software, and even a second telescope located hundreds of miles away.
+
+The signal appeared in both locations.
+
+It was real.
+
+Then they noticed something else.
+
+The signal was changing.
+
+Not in strength, but in pattern.
+
+Every eleven seconds, there were three short bursts. The first was strong, the second was weaker, and the third was somewhere in between.
+
+After several hours, Elena noticed that the third burst was getting slightly longer.
+
+She called Marcus into the room.
+
+"Look at this."
+
+He stared at the screen.
+
+"That's not random."
+
+"No."
+
+"Are you suggesting what I think you're suggesting?"
+
+Elena didn't answer.
+
+Neither of them wanted to say it.
+
+They submitted their findings to a small group of trusted researchers. Within a week, the story had spread across several universities.
+
+Some scientists thought the signal came from a natural object that nobody had discovered before. Others suggested it was a strange interaction between stars or planets.
+
+A few people suggested something more dramatic.
+
+An intelligent civilization.
+
+The possibility was exciting, but Elena didn't like the attention. Reporters began calling. Her university wanted to organize a press conference. Strangers sent her emails asking whether aliens were coming.
+
+She ignored most of them.
+
+"We need to understand the signal before we tell people what it means," she told Marcus.
+
+He agreed.
+
+They began studying the pattern more carefully.
+
+At first, the three bursts seemed simple. Then Elena discovered that the spaces between them were changing according to a mathematical rule.
+
+She wrote the numbers on a whiteboard.
+
+3, 5, 7, 11, 13, 17.
+
+Prime numbers.
+
+Each number was only divisible by itself and one.
+
+Elena stepped back.
+
+"Marcus?"
+
+He walked over.
+
+"What?"
+
+"Look at the intervals."
+
+He studied the numbers.
+
+"Prime numbers."
+
+"Exactly."
+
+For the first time, Marcus smiled.
+
+"Well, that's interesting."
+
+It was more than interesting. Prime numbers were a good way to communicate a simple mathematical idea. They were unlikely to appear by accident in a long, carefully arranged sequence.
+
+Someone, or something, might be trying to communicate.
+
+For the next month, the team worked almost around the clock.
+
+They built a program to study the signal and search for patterns. The signal contained thousands of bursts, each one arranged in groups.
+
+Eventually, they found a message.
+
+It wasn't written in English. It wasn't written in any human language. Instead, it was made of numbers.
+
+The first part seemed to describe basic mathematics. The second part described the size of an object. The third part contained a diagram.
+
+Elena spent several days trying to understand it.
+
+Then she realized what the diagram showed.
+
+A planet.
+
+More specifically, a planet with a moon.
+
+The message appeared to describe a solar system with four planets, one of which had a large moon. It also included measurements of temperature and distance from a star.
+
+Marcus looked at the results.
+
+"They're telling us where they are."
+
+"Maybe."
+
+"That's a lot of work to do by accident."
+
+Elena nodded.
+
+They compared the measurements with known stars. There were billions of stars in the galaxy, but only a few matched the description.
+
+One stood out.
+
+A small red star about forty light-years away.
+
+The team sent the data to other observatories and waited.
+
+A few days later, another group confirmed that the star had at least four planets.
+
+The third planet was in a region where liquid water might exist.
+
+Elena sat quietly at her desk.
+
+Forty light-years.
+
+That meant the signal had been traveling through space for forty years before reaching Earth.
+
+Whatever had sent it might not even exist anymore.
+
+The university finally held its press conference.
+
+Elena stood behind a microphone, surrounded by cameras.
+
+"We have found a signal that appears to contain organized mathematical information," she said. "We believe it may have been created by an intelligent source."
+
+A reporter raised his hand.
+
+"Does this mean aliens exist?"
+
+Elena paused.
+
+"It means we have evidence that deserves careful study. We don't yet know who or what sent it."
+
+Another reporter asked whether humanity should respond.
+
+Elena looked at Marcus, who stood near the back of the room.
+
+"Not yet," she said.
+
+The answer disappointed many people.
+
+The internet filled with arguments. Some called her too cautious. Others said the signal was a trick. A few claimed it was a secret government experiment.
+
+Elena returned to her office and closed the door.
+
+She was tired.
+
+For the first time in her career, she wished the discovery had happened to someone else.
+
+Three weeks later, something unexpected happened.
+
+The signal stopped.
+
+It didn't slowly fade. It didn't weaken. It simply ended.
+
+The telescope recorded one final burst, then silence.
+
+The team checked every system. They contacted the other observatories. Nobody could find the signal.
+
+Marcus arrived at Elena's office carrying two cups of coffee.
+
+"Well," he said, "that's one way to end a conversation."
+
+Elena looked at the last recorded burst.
+
+"Maybe it was only supposed to last that long."
+
+"Maybe."
+
+They sat quietly.
+
+Then Elena noticed something.
+
+The final burst was different from all the others. It was longer and contained a new sequence of numbers.
+
+She opened the data.
+
+The sequence was short, only a few hundred digits.
+
+She began translating.
+
+The first part was familiar. It contained mathematical information, followed by a diagram.
+
+But the last part was strange.
+
+It showed two objects.
+
+One was a small circle. The other was a larger circle surrounded by several smaller ones.
+
+Elena studied it.
+
+"That's a star system," Marcus said.
+
+"Yes."
+
+"But what are those smaller circles?"
+
+She zoomed in.
+
+There were eight of them.
+
+Eight planets.
+
+Then she saw the next section.
+
+It contained a set of measurements.
+
+Distance. Temperature. Gravity.
+
+She began comparing the numbers.
+
+Her hands went cold.
+
+The measurements matched Earth.
+
+Not approximately. They matched Earth with remarkable accuracy.
+
+The message wasn't describing the distant star system.
+
+It was describing their own.
+
+Elena called the team together.
+
+For several hours, they checked the calculations. Every measurement matched. The message even contained a rough diagram of the Moon and the distance between Earth and its natural satellite.
+
+But the final section was still unclear.
+
+It contained a series of numbers that seemed to describe a period of time.
+
+Marcus worked through the calculations on a whiteboard.
+
+"These numbers represent years," he said.
+
+"How many?"
+
+He looked at her.
+
+"About two hundred thousand."
+
+Elena stared at the board.
+
+Two hundred thousand years.
+
+That was around the time modern humans began appearing in the fossil record.
+
+They searched the message for more clues. There were no pictures of creatures, no maps of cities, and no descriptions of technology.
+
+Only mathematics and measurements.
+
+Then Elena noticed one final pattern.
+
+The signal had traveled forty light-years. It had been sent forty years earlier. But the final message contained information about Earth from two hundred thousand years ago.
+
+She sat down.
+
+"What if they weren't sending us a message?" she asked.
+
+Marcus frowned.
+
+"What do you mean?"
+
+"What if they were recording something?"
+
+"Recording what?"
+
+Elena pointed to the measurements.
+
+"Earth. They knew about Earth long before we knew about them."
+
+Marcus looked at the data again.
+
+"How could they know about us?"
+
+"Light."
+
+She opened a new graph.
+
+"Earth has been sending information into space for billions of years. Our atmosphere reflects light in certain ways. Our planet has a particular chemical signature. If someone had a powerful enough telescope, they could study it."
+
+Marcus nodded slowly.
+
+"So they saw our planet."
+
+"Yes. And maybe they were watching it."
+
+The room went quiet.
+
+Elena looked at the final numbers again.
+
+Two hundred thousand years.
+
+The message might have been sent when humans were still living in small groups, using simple tools and learning how to survive.
+
+It might have been sent before the first cities, before writing, before agriculture.
+
+Before anyone had looked at the stars and wondered what was out there.
+
+The next morning, Elena returned to the telescope data.
+
+She had an idea.
+
+If the signal had been sent two hundred thousand years ago, perhaps the final sequence described an event that happened around that time.
+
+She searched scientific databases for unusual events in Earth's history.
+
+There were many possibilities. Climate changes. Volcanic eruptions. Changes in the planet's magnetic field.
+
+Then she found something.
+
+About two hundred thousand years ago, the atmosphere showed evidence of an unusual change in certain chemical elements. The evidence was weak, but it appeared in several old ice and rock samples.
+
+Nobody had explained it completely.
+
+Elena compared the dates.
+
+They matched.
+
+She checked the signal again.
+
+The final message contained another set of numbers, which she had previously ignored. They seemed to describe the chemical elements in Earth's atmosphere.
+
+The message was not simply saying that they knew Earth existed.
+
+It was describing something that had happened here.
+
+Something that had changed the planet.
+
+She looked at Marcus.
+
+"What if they visited?"
+
+He didn't answer immediately.
+
+"That's a very big conclusion."
+
+"I know."
+
+"Do we have evidence?"
+
+"Not enough."
+
+"Then we keep looking."
+
+They spent another six months studying the data. They published their findings and invited other scientists to examine the results.
+
+Some agreed that the signal was probably artificial. Others remained unconvinced.
+
+No one could prove that an alien civilization had visited Earth.
+
+No one could explain the strange chemical evidence either.
+
+The mystery remained.
+
+A year after the discovery, Elena stood outside the university one evening.
+
+The sky was clear. She could see several stars above the city lights.
+
+Marcus walked up beside her.
+
+"Still thinking about it?"
+
+"Every day."
+
+"Do you think we'll ever know?"
+
+She looked up.
+
+"I don't know."
+
+He followed her gaze.
+
+"For most of human history, people thought Earth was the center of everything. Then we discovered that we were one planet among many. Then we discovered that our galaxy was one among billions."
+
+"And now?"
+
+"Now we know that someone, somewhere, may have been looking at us."
+
+Marcus smiled.
+
+"That's a strange thought."
+
+Elena nodded.
+
+They stood quietly for a moment.
+
+Then she said something that Marcus would remember for the rest of his life.
+
+"Maybe the most important discovery wasn't that we aren't alone."
+
+"What was it?"
+
+"That we have been interesting to someone else for a very long time."
+
+Above them, the stars continued to shine.
+
+Forty light-years away, around a small red star, four planets moved silently through space.
+
+And on the third planet, beneath an unfamiliar sky, something was listening.
