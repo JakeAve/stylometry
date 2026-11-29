@@ -24,12 +24,7 @@
       <tbody>
         {#each FLAGS as id (id)}
           <tr>
-            <th scope="row">
-              {FEATURE_LABELS[id]}
-              {#if id === "markers"}
-                <span class="note">Word choice only. Dated to 2024 models. Not a detector.</span>
-              {/if}
-            </th>
+            <th scope="row">{FEATURE_LABELS[id]}</th>
             <td class="own">{rate(values[id])}</td>
             {#each types as t (t)}<td>{rate(means[t][id])}</td>{/each}
           </tr>
@@ -90,11 +85,5 @@
 
   .own {
     font-weight: var(--weight-bold);
-  }
-
-  .note {
-    display: block;
-    color: var(--color-text-muted);
-    font-size: var(--text-xs);
   }
 </style>
