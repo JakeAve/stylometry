@@ -5,8 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+# Each job is a separate required status check; they run in parallel.
 jobs:
-  ci:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +16,38 @@ jobs:
           node-version: "24"
           cache: true
       - run: vp install
-      - run: vp run check
-      - run: vp run test
+      - run: vp test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: true
+      - run: vp install
+      - run: vp lint
+      - run: vpx svelte-check --tsconfig ./tsconfig.app.json
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: true
+      - run: vp install
+      - run: vp fmt --check
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: true
+      - run: vp install
+      - run: vp run build
