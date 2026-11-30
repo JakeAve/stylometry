@@ -101,25 +101,44 @@ if (import.meta.main) {
       const out = new URL(t.path, ROOT);
       if (existsSync(out)) continue;
       const parts: string[] = [];
+      const failures: string[] = [];
       for (const a of t.articles) {
-        const cache = cacheFile(a.url);
-        if (!existsSync(cache)) {
-          await new Promise((r) => setTimeout(r, SITES[new URL(a.url).hostname]?.delay ?? 2000));
-          const res = await fetch(a.url, { headers: { "User-Agent": "corpus-fetch/0.1" } });
-          if (res.status !== 200) throw new Error(`${a.url}: HTTP ${res.status}`);
-          mkdirSync(new URL("./", cache), { recursive: true });
-          writeFileSync(cache, await res.text());
+        try {
+          const cache = cacheFile(a.url);
+          if (!existsSync(cache)) {
+            await new Promise((r) => setTimeout(r, SITES[new URL(a.url).hostname]?.delay ?? 2000));
+            const res = await fetch(a.url, { headers: { "User-Agent": "corpus-fetch/0.1" } });
+            if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+            mkdirSync(new URL("./", cache), { recursive: true });
+            writeFileSync(cache, await res.text());
+          }
+          const text = pageText(a.url, readFileSync(cache, "utf8"));
+          if (!text) throw new Error("no text");
+          parts.push(text);
+        } catch (e) {
+          failures.push(`${a.url}: ${(e as Error).message}`);
         }
-        const text = pageText(a.url, readFileSync(cache, "utf8"));
-        if (!text) throw new Error(`${a.url}: no text`);
-        parts.push(text);
+      }
+      // A partial text would silently change the chunks, so write all of it or none.
+      if (failures.length) {
+        console.warn(
+          `warning: skipped ${t.path}: ${failures.length} of ${t.articles.length} articles unavailable\n  ${failures.join("\n  ")}`,
+        );
+        continue;
       }
       const body = parts.join("\n\n") + "\n";
+      const hash = createHash("sha256").update(body).digest("hex");
       mkdirSync(new URL("./", out), { recursive: true });
       writeFileSync(out, body);
-      t.words = tokenize(body).filter(isWord).length;
-      t.sha256 = createHash("sha256").update(body).digest("hex");
-      console.log(`wrote ${t.path}: ${t.articles.length} articles, ${t.words} words`);
+      const words = tokenize(body).filter(isWord).length;
+      if (t.sha256 && t.sha256 !== hash) {
+        // Pages change; the pinned values belong to the frozen reference.
+        console.warn(`warning: ${t.path} differs from the pinned sha256; manifest left as is`);
+      } else {
+        t.words = words;
+        t.sha256 = hash;
+      }
+      console.log(`wrote ${t.path}: ${t.articles.length} articles, ${words} words`);
     }
     writeFileSync(
       new URL(`corpus/manifest/${m.type}.json`, ROOT),
