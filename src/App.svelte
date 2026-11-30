@@ -13,11 +13,14 @@
     type SourceType,
   } from "./lib/reference";
   import {
+    deleteProject,
     getProject,
+    listProjects,
     nextIdAfter,
     projectKey,
     putProject,
     type Project,
+    type ProjectSummary,
     type StoredSample,
   } from "./lib/store";
 
@@ -52,8 +55,9 @@
 
   // The project lives in IndexedDB under the `?p=` key; this tab saves only while it holds the
   // project's lock, so two tabs on one project can't overwrite each other.
-  const { key, asked } = projectKey();
-  let projectName = "Untitled";
+  let key = $state("");
+  let asked = false;
+  let projectName = $state("Untitled");
   let loaded = $state(false);
   let locked = $state(false);
   let taken = $state(false);
@@ -94,7 +98,26 @@
     hold(true);
   }
 
-  restore().then(() => hold());
+  projectKey()
+    .then((k) => ({ key, asked } = k))
+    .then(restore)
+    .then(() => hold());
+
+  let projects = $state<ProjectSummary[]>([]);
+  const refreshProjects = async () => (projects = await listProjects());
+
+  async function removeProject(p: ProjectSummary) {
+    if (!confirm(`Delete "${p.name}" and its ${p.count} texts? This can't be undone.`)) return;
+    if (p.key === key) {
+      // Stop saving first, or the pending write would bring it back.
+      locked = false;
+      pending = undefined;
+      clearTimeout(timer);
+    }
+    await deleteProject(p.key);
+    if (p.key === key) location.href = location.pathname;
+    else await refreshProjects();
+  }
 
   // ponytail: writes the whole project each time; per-sample records if large projects lag.
   let pending: Project | undefined;
@@ -106,11 +129,12 @@
   }
   $effect(() => {
     const snap = $state.snapshot(samples);
+    const name = projectName.trim() || "Untitled";
     if (!loaded || !locked) return;
     // An untouched new project isn't saved, so opening the page doesn't litter the database.
-    if (!stored && !snap.some((s) => s.text.trim())) return;
+    if (!stored && name === "Untitled" && !snap.some((s) => s.text.trim())) return;
     stored = true;
-    pending = { key, name: projectName, updated: Date.now(), selId, samples: snap };
+    pending = { key, name, updated: Date.now(), selId, samples: snap };
     clearTimeout(timer);
     timer = setTimeout(flush, 400);
   });
@@ -209,6 +233,10 @@
   const signed = (z: number | null) => (z !== null && z > 0 ? "+" : "") + fmt(z, 2);
 </script>
 
+<svelte:head>
+  <title>{loaded && !missing ? `${projectName.trim() || "Untitled"} · ` : ""}Stylometry</title>
+</svelte:head>
+
 <main>
   <h1>Stylometry</h1>
   <p class="lede">
@@ -223,11 +251,40 @@
   {#if missing}
     <p class="banner" role="status">
       No project found.
-      <button type="button" onclick={() => (location.href = location.pathname)}>
-        Create a new one
-      </button>
+      <a class="button" href="?new">Create a new one</a>
     </p>
   {/if}
+
+  <nav class="project" aria-label="Project" hidden={!loaded || missing}>
+    <input
+      aria-label="Project name"
+      bind:value={projectName}
+      onblur={() => (projectName = projectName.trim() || "Untitled")}
+      disabled={taken}
+      autocomplete="off"
+    />
+    <details ontoggle={(ev) => ev.currentTarget.open && refreshProjects()}>
+      <summary>Projects</summary>
+      <ul>
+        {#each projects as p (p.key)}
+          <li>
+            <a href="?p={p.key}" aria-current={p.key === key ? "page" : undefined}>{p.name}</a>
+            <span class="unit">
+              {p.count}
+              {p.count === 1 ? "text" : "texts"} · {new Date(p.updated).toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })}
+            </span>
+            <button type="button" class="quiet" onclick={() => removeProject(p)}>Delete</button>
+          </li>
+        {:else}
+          <li class="unit">Nothing saved yet.</li>
+        {/each}
+      </ul>
+      <a class="button" href="?new">+ New project</a>
+    </details>
+  </nav>
 
   {#if taken}
     <p class="banner" role="status">
@@ -633,6 +690,55 @@
     border-radius: var(--radius-md);
   }
 
+  .project {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .project summary {
+    cursor: pointer;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .project ul {
+    list-style: none;
+    margin: var(--space-2) 0;
+    padding: 0;
+  }
+
+  .project li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-1) 0;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .project li .unit {
+    margin-right: auto;
+  }
+
+  .project li a {
+    color: var(--color-text);
+  }
+
+  .project a[aria-current="page"] {
+    font-weight: var(--weight-bold);
+  }
+
+  a.button {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .banner a.button,
   .banner button {
     margin-left: var(--space-2);
   }
