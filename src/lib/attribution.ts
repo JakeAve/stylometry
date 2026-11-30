@@ -62,13 +62,16 @@ const average = (rows: number[][]) =>
   rows[0].map((_, j) => rows.reduce((s, r) => s + r[j], 0) / rows.length);
 
 // Burrows-style: z-score each word's rate across the known texts, then average each author's z-vectors.
+// The centre is the mean of the author means, so an author with more texts doesn't pull the
+// line between authors into their own cluster.
 export function fit(texts: KnownText[]): Model {
   const rs = texts.map(rates);
-  const mean = average(rs);
-  const sd = mean.map((m, j) =>
+  const authors = [...new Set(texts.map((p) => p.author))];
+  const mean = average(authors.map((a) => average(rs.filter((_, i) => texts[i].author === a))));
+  const all = average(rs);
+  const sd = all.map((m, j) =>
     Math.sqrt(rs.reduce((s, r) => s + (r[j] - m) ** 2, 0) / (rs.length - 1)),
   );
-  const authors = [...new Set(texts.map((p) => p.author))];
   const model = { authors, mean, sd, centroids: [] as number[][] };
   model.centroids = authors.map((a) =>
     average(texts.filter((p) => p.author === a).map((p) => zs(model, p))),
@@ -96,17 +99,28 @@ export function position(m: Model, c: Counts, a = 0, b = 1): number {
 }
 
 // Refit without each known text in turn and check it is given back to its author;
-// `misses` are the ones that are not, with the author they went to.
+// `misses` are the ones that are not, with the author they went to. `byAuthor` scores each author
+// on its own, so a big author can't hide a small one that always fails.
 export function leaveOneOut(texts: KnownText[]): {
   correct: number;
   total: number;
   misses: { index: number; to: string }[];
+  byAuthor: { author: string; correct: number; total: number }[];
 } {
   const misses = texts
     .map((p, index) => ({ index, to: nearest(fit(texts.filter((o) => o !== p)), p) }))
     .filter((m) => m.to !== texts[m.index].author);
-  return { correct: texts.length - misses.length, total: texts.length, misses };
+  const byAuthor = [...new Set(texts.map((p) => p.author))].map((author) => {
+    const total = texts.filter((p) => p.author === author).length;
+    const missed = misses.filter((m) => texts[m.index].author === author).length;
+    return { author, correct: total - missed, total };
+  });
+  return { correct: texts.length - misses.length, total: texts.length, misses, byAuthor };
 }
+
+// Mean of the per-author hit rates; guessing scores 1 / number of authors.
+export const balancedAccuracy = (byAuthor: { correct: number; total: number }[]) =>
+  byAuthor.reduce((s, a) => s + a.correct / a.total, 0) / byAuthor.length;
 
 // Vocabulary indices whose author centroids sit furthest apart, in z units.
 export function markers(m: Model, n: number): number[] {

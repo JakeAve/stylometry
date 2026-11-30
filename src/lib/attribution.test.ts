@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   candidatesFrom,
+  balancedAccuracy,
   fit,
   leaveOneOut,
   markers,
@@ -49,12 +50,29 @@ describe("attribution", () => {
   });
 
   it("gets every known text right when held out", () => {
-    expect(leaveOneOut(samples)).toEqual({ correct: 6, total: 6, misses: [] });
+    expect(leaveOneOut(samples)).toEqual({
+      correct: 6,
+      total: 6,
+      misses: [],
+      byAuthor: [
+        { author: "H", correct: 3, total: 3 },
+        { author: "M", correct: 3, total: 3 },
+      ],
+    });
   });
 
   it("names the held-out text that goes to the wrong author", () => {
     const stray = sample("H", "Whilst the people wait whilst the rest look on.");
-    expect(leaveOneOut([...samples, stray]).misses).toEqual([{ index: 6, to: "M" }]);
+    const loo = leaveOneOut([...samples, stray]);
+    expect(loo.misses).toEqual([{ index: 6, to: "M" }]);
+    expect(loo.byAuthor[0]).toEqual({ author: "H", correct: 3, total: 4 });
+    expect(balancedAccuracy(loo.byAuthor)).toBe((3 / 4 + 1) / 2);
+  });
+
+  it("centres on the author means, so piling up one author's texts doesn't move the centre", () => {
+    const h = samples.slice(0, 3);
+    const piled = fit([...h, ...h, ...h, ...samples.slice(3)]);
+    fit(samples).mean.forEach((m, j) => expect(piled.mean[j]).toBeCloseTo(m));
   });
 });
 
