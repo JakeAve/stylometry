@@ -1,3 +1,5 @@
+import type { Entry } from "./entries";
+
 // Projects autosave to IndexedDB, one record per project, keyed by the `?p=` URL parameter.
 
 export type StoredSample = {
@@ -6,8 +8,6 @@ export type StoredSample = {
   author: string;
   text: string;
   on: boolean;
-  slot: number;
-  hidden: boolean;
 };
 
 export type Project = {
@@ -16,6 +16,9 @@ export type Project = {
   updated: number;
   selId: number;
   samples: StoredSample[];
+  // null: the radar follows defaultKeys; an array: the user's selection after their first edit.
+  radar: Entry[] | null;
+  hidden: string[];
 };
 
 const STORE = "projects";

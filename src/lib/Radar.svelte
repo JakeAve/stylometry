@@ -1,7 +1,7 @@
 <script lang="ts">
   import { radarPoints } from "./radar";
 
-  // `slot` picks the series colour (1–4) and stays with the text, not its position in the list.
+  // `slot` picks the series colour (1–10) and stays with the text, not its position in the list.
   export type Series = { label: string; slot: number; zs: (number | null)[] };
 
   type Props = {
@@ -40,7 +40,7 @@
 </script>
 
 <figure>
-  <svg viewBox="-300 -160 600 340" role="img" aria-label={summary}>
+  <svg viewBox="-300 -160 600 340" role="img" aria-label={summary} style:--n={series.length}>
     {#each RINGS as z (z)}
       <polygon class="ring" class:mean={z === 0} points={path(Array(axes.length).fill(z))} />
     {/each}
@@ -102,7 +102,7 @@
 
   .text {
     fill: var(--c);
-    fill-opacity: var(--chart-fill-opacity);
+    fill-opacity: min(var(--chart-fill-opacity), calc(var(--chart-fill-total) / var(--n)));
     stroke: var(--c);
     stroke-width: var(--chart-stroke);
     stroke-linejoin: round;

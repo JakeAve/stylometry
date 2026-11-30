@@ -1,6 +1,16 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { AXES, FEATURE_LABELS, measure, type FeatureId, type Measured } from "./lib/features";
+  import {
+    AXES,
+    count,
+    FEATURE_LABELS,
+    pool,
+    values,
+    type Counts,
+    type FeatureId,
+    type Measured,
+  } from "./lib/features";
+  import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./lib/entries";
   import { candidatesFrom, splitTexts, tokens, type Candidates } from "./lib/attribution";
   import Attribution from "./lib/Attribution.svelte";
   import Flags from "./lib/Flags.svelte";
@@ -33,23 +43,22 @@
     richness: "type-token ratio, 100-word window",
     rhythm: "std of log sentence length",
   };
-  // One per categorical colour; a fifth would have to reuse a hue.
-  const SLOTS = [1, 2, 3, 4];
 
   const types = sourceTypes();
   const means = typeMeans();
 
   // One kind of writing sample. An author makes it a known text for attribution; without one it is
-  // a text to attribute. `slot` is its colour on the radar, 0 when not plotted; `hidden` keeps the
-  // slot but leaves its shape off the radar.
+  // a text to attribute.
   type Sample = StoredSample;
   let nextId = 1;
-  const freeSlot = () => SLOTS.find((n) => !samples.some((s) => s.on && s.slot === n)) ?? 0;
   function make(name = "", text = "", author = ""): Sample {
     const id = nextId++;
-    return { id, name: name || `Text ${id}`, author, text, on: true, slot: freeSlot(), hidden: false };
+    return { id, name: name || `Text ${id}`, author, text, on: true };
   }
   let samples = $state<Sample[]>([]);
+  // null follows defaultKeys until the first add or remove; `hidden` keys stay on but aren't drawn.
+  let radar = $state<Entry[] | null>(null);
+  let hidden = $state<string[]>([]);
   let overlayType = $state<SourceType | "">("");
   let selId = $state(1);
   const current = $derived(samples.find((s) => s.id === selId));
@@ -71,7 +80,10 @@
       projectName = p.name;
       nextId = nextIdAfter(p.samples);
       settled = new Map(); // restored texts are analysed at once
-      samples = p.samples;
+      // Older projects kept `slot` and `hidden` on each sample; they restart on the default.
+      samples = p.samples.map(({ id, name, author, text, on }) => ({ id, name, author, text, on }));
+      radar = p.radar ?? null;
+      hidden = p.hidden ?? [];
       selId = p.selId;
       stored = true;
     } else if (!samples.length) {
@@ -131,12 +143,13 @@
   }
   $effect(() => {
     const snap = $state.snapshot(samples);
+    const saved = { radar: $state.snapshot(radar), hidden: $state.snapshot(hidden) };
     const name = projectName.trim() || "Untitled";
     if (!loaded || !locked) return;
     // An untouched new project isn't saved, so opening the page doesn't litter the database.
     if (!stored && name === "Untitled" && !snap.some((s) => s.text.trim())) return;
     stored = true;
-    pending = { key, name, updated: Date.now(), selId, samples: snap };
+    pending = { key, name, updated: Date.now(), selId, samples: snap, ...saved };
     clearTimeout(timer);
     timer = setTimeout(flush, 400);
   });
@@ -146,23 +159,42 @@
     const s = make(name, text, author);
     samples.push(s);
     selId = s.id;
+    joinRadar([s]);
+  }
+
+  // A saved selection takes new texts that no author mean covers, while the radar has room.
+  function joinRadar(added: Sample[]) {
+    if (!radar) return;
+    const keys = radar.map((e) => e.key);
+    for (const s of added) {
+      const a = s.author.trim();
+      const covered = a && samples.some((o) => o.id !== s.id && o.on && o.author.trim() === a);
+      if (!covered && entries.length + keys.length - radar.length < CAP) keys.push(`s:${s.id}`);
+    }
+    radar = assignSlots(keys, radar);
   }
 
   function remove(id: number) {
     const i = samples.findIndex((s) => s.id === id);
     samples.splice(i, 1);
+    // Ids are reused after a reload, so a stale key would attach to a new sample.
+    if (radar) radar = radar.filter((e) => e.key !== `s:${id}`);
+    hidden = hidden.filter((k) => k !== `s:${id}`);
     if (selId === id) selId = samples[Math.min(i, samples.length - 1)]?.id ?? 0;
   }
 
   function toggleOn(s: Sample) {
     s.on = !s.on;
-    s.slot = s.on ? freeSlot() : 0;
   }
 
-  function togglePlot(s: Sample) {
-    s.slot = s.slot ? 0 : freeSlot();
-    s.hidden = false;
+  // The first add or remove saves the default entries, so later changes keep their colours.
+  function togglePlot(key: string) {
+    const keys = entries.map((e) => e.key);
+    radar = assignSlots(keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key], entries);
+    hidden = hidden.filter((k) => k !== key);
   }
+  const toggleHidden = (key: string) =>
+    (hidden = hidden.includes(key) ? hidden.filter((k) => k !== key) : [...hidden, key]);
 
   // Every file becomes its own sample; the selected sample takes the first if it is still empty.
   async function load(files: FileList | null | undefined) {
@@ -186,8 +218,9 @@
     const i = samples.indexOf(current);
     const pieces = parts;
     remove(id);
-    // One at a time, so each sees the radar slots taken by the ones before it.
-    pieces.forEach((p, k) => samples.splice(i + k, 0, make(p.label, p.text, author)));
+    const added = pieces.map((p) => make(p.label, p.text, author));
+    samples.splice(i, 0, ...added);
+    joinRadar(added);
     selId = samples[i].id;
   }
 
@@ -233,26 +266,75 @@
   const analysed = (s: Sample) => settled.get(s.id) ?? s.text;
 
   // Keyed by text, so an edit re-measures only the sample whose text changed.
-  let measureCache = new Map<string, Measured>();
+  // Counts are kept so an author mean pools them instead of re-measuring the joined texts.
+  let measureCache = new Map<string, { c: Counts; m: Measured }>();
   const measured = $derived.by(() => {
-    const next = new Map<string, Measured>();
+    const next = new Map<string, { c: Counts; m: Measured }>();
     const out = samples.map((s) => {
       const text = analysed(s);
-      const m = measureCache.get(text) ?? measure(text);
-      next.set(text, m);
-      return { ...s, text, m };
+      let r = measureCache.get(text);
+      if (!r) {
+        const c = count(text);
+        r = { c, m: values(c) };
+      }
+      next.set(text, r);
+      return { ...s, text, ...r };
     });
     measureCache = next;
     return out;
   });
+  const cands = $derived(
+    measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),
+  );
+  const texts = $derived(authorTexts(cands));
+  const byId = $derived(new Map(measured.map((e) => [e.id, e])));
+  const entries = $derived.by((): Entry[] => {
+    if (!radar) return assignSlots(defaultKeys(cands, MIN_WORDS), []);
+    const live = liveKeys(
+      radar.map((e) => e.key),
+      cands,
+      MIN_WORDS,
+    );
+    return radar.filter((e) => live.includes(e.key));
+  });
+  const slotOf = (key: string) => entries.find((e) => e.key === key)?.slot ?? 0;
+  // A sample's colour: its own entry, else its author's mean.
+  const swatch = (s: Sample) => slotOf(`s:${s.id}`) || slotOf(`a:${s.author.trim()}`);
+  const meanLabel = (author: string) => `${author} (mean of ${texts.get(author)?.length ?? 0})`;
   const shown = $derived(
-    measured
-      .filter((e) => e.on && e.slot && e.m.words >= MIN_WORDS)
-      .map((e) => ({ ...e, zs: AXES.map((id) => zScore(id, e.m.values[id])) })),
+    entries.map(({ key, slot }) => {
+      let label: string, m: Measured;
+      if (key.startsWith("a:")) {
+        const author = key.slice(2);
+        label = meanLabel(author);
+        m = values(pool(texts.get(author)!.map((id) => byId.get(id)!.c)));
+      } else {
+        const e = byId.get(+key.slice(2))!;
+        const author = e.author.trim();
+        // A one-text author's only text stands for the author.
+        label = texts.get(author)?.length === 1 ? `${author} · ${e.name}` : e.name;
+        m = e.m;
+      }
+      const zs = AXES.map((id) => zScore(id, m.values[id]));
+      return { key, label, slot, hidden: hidden.includes(key), m, zs };
+    }),
   );
   const plottable = $derived(measured.filter((e) => e.on && e.m.words >= MIN_WORDS));
-  const byId = (id: number) => samples.find((s) => s.id === id)!;
-  const series = $derived(shown.filter((e) => !e.hidden).map((e) => ({ label: e.name, slot: e.slot, zs: e.zs })));
+  // Author means first, then single samples, leaving out what's already on.
+  const addable = $derived.by(() => {
+    const on = new Set(entries.map((e) => e.key));
+    const authorKeys = [...texts].filter(([, ids]) => ids.length >= 2).map(([a]) => `a:${a}`);
+    return liveKeys([...authorKeys, ...plottable.map((e) => `s:${e.id}`)], cands, MIN_WORDS)
+      .filter((k) => !on.has(k))
+      .map((key) => {
+        if (key.startsWith("a:")) return { key, label: meanLabel(key.slice(2)) };
+        const e = byId.get(+key.slice(2))!;
+        return { key, label: e.name + (e.author.trim() ? ` · ${e.author}` : "") };
+      });
+  });
+  const series = $derived(
+    shown.filter((e) => !e.hidden).map((e) => ({ label: e.label, slot: e.slot, zs: e.zs })),
+  );
   const overlay = $derived(
     overlayType ? AXES.map((id) => zScore(id, means[overlayType as SourceType][id])) : undefined,
   );
@@ -366,7 +448,7 @@
     <div class="scroll list">
       <table class="samples">
         <caption>
-          Writing samples. Tick the ones to analyse; up to {SLOTS.length} go on the radar. Give a
+          Writing samples. Tick the ones to analyse; up to {CAP} go on the radar. Give a
           sample an author to use it as a known text for attribution.
         </caption>
         <thead>
@@ -392,6 +474,8 @@
         <tbody>
           {#each measured as e, i (e.id)}
             {@const s = samples[i]}
+            {@const plotted = slotOf(`s:${e.id}`) > 0}
+            {@const slot = swatch(e)}
             <tr class:selected={e.id === selId} class:off={!e.on} onclick={() => (selId = e.id)}>
               <td>
                 <input
@@ -407,15 +491,15 @@
                   type="button"
                   class="plot"
                   aria-label="Plot {e.name} on the radar"
-                  aria-pressed={!!e.slot}
-                  disabled={!e.on || (!e.slot && !freeSlot())}
-                  title={!e.slot && e.on && !freeSlot() ? `The radar holds ${SLOTS.length}` : undefined}
+                  aria-pressed={plotted}
+                  disabled={!plotted && (!e.on || e.m.words < MIN_WORDS || entries.length >= CAP)}
+                  title={!plotted && entries.length >= CAP ? `The radar holds ${CAP}` : undefined}
                   onclick={(ev) => {
                     ev.stopPropagation();
-                    togglePlot(s);
+                    togglePlot(`s:${e.id}`);
                   }}
                 >
-                  <span class="key" style:--c={e.slot ? `var(--series-${e.slot})` : "transparent"}
+                  <span class="key" style:--c={slot ? `var(--series-${slot})` : "transparent"}
                   ></span>
                 </button>
               </td>
@@ -465,7 +549,7 @@
         }}
       >
         <div class="entry-head">
-          {#if current.slot}<span class="key" style:--c="var(--series-{current.slot})"></span>{/if}
+          {#if swatch(current)}<span class="key" style:--c="var(--series-{swatch(current)})"></span>{/if}
           <input aria-label="Name" bind:value={current.name} autocomplete="off" />
           <input
             class="author-input"
@@ -524,39 +608,39 @@
         overlayLabel={overlayType ? SOURCE_LABELS[overlayType] : undefined}
       />
       <div class="on-radar" role="group" aria-label="On the radar">
-        {#each shown as e (e.id)}
+        {#each shown as e (e.key)}
           <span class="chip" class:hidden={e.hidden}>
             <button
               type="button"
-              aria-label="Show {e.name}"
+              aria-label="Show {e.label}"
               aria-pressed={!e.hidden}
-              onclick={() => (byId(e.id).hidden = !e.hidden)}
+              onclick={() => toggleHidden(e.key)}
             >
-              <span class="key" style:--c="var(--series-{e.slot})"></span>{e.name}
+              <span class="key" style:--c="var(--series-{e.slot})"></span>{e.label}
             </button>
             <button
               type="button"
               class="remove"
-              aria-label="Take {e.name} off the radar"
-              onclick={() => togglePlot(byId(e.id))}>×</button
+              aria-label="Take {e.label} off the radar"
+              onclick={() => togglePlot(e.key)}>×</button
             >
           </span>
         {/each}
-        {#if plottable.length > shown.length}
+        {#if addable.length}
           <select
-            aria-label="Add a sample to the radar"
-            disabled={!freeSlot()}
+            aria-label="Add to the radar"
+            disabled={entries.length >= CAP}
             value=""
             onchange={(ev) => {
-              togglePlot(byId(+ev.currentTarget.value));
+              togglePlot(ev.currentTarget.value);
               ev.currentTarget.value = "";
             }}
           >
             <option value="">
-              {freeSlot() ? "+ Add to radar" : `Radar full (${SLOTS.length})`}
+              {entries.length < CAP ? "+ Add to radar" : `Radar full (${CAP})`}
             </option>
-            {#each plottable.filter((e) => !e.slot) as e (e.id)}
-              <option value={e.id}>{e.name}{e.author.trim() ? ` · ${e.author}` : ""}</option>
+            {#each addable as a (a.key)}
+              <option value={a.key}>{a.label}</option>
             {/each}
           </select>
         {/if}
@@ -573,7 +657,7 @@
           <thead>
             <tr>
               <th scope="col">Axis</th>
-              {#each shown as e (e.id)}<th scope="col">{e.name}</th>{/each}
+              {#each shown as e (e.key)}<th scope="col">{e.label}</th>{/each}
             </tr>
           </thead>
           <tbody>
@@ -583,7 +667,7 @@
                   {FEATURE_LABELS[id]}
                   <span class="unit">{UNITS[id] ?? "per 1,000 words"}</span>
                 </th>
-                {#each shown as e (e.id)}
+                {#each shown as e (e.key)}
                   {@const v = e.m.values[id]}
                   <td>
                     {signed(zScore(id, v))}
@@ -606,14 +690,14 @@
             <thead>
               <tr>
                 <td></td>
-                {#each shown as e (e.id)}<th scope="col">{e.name}</th>{/each}
+                {#each shown as e (e.key)}<th scope="col">{e.label}</th>{/each}
               </tr>
             </thead>
             <tbody>
-              {#each shown as a (a.id)}
+              {#each shown as a (a.key)}
                 <tr>
-                  <th scope="row">{a.name}</th>
-                  {#each shown as b (b.id)}
+                  <th scope="row">{a.label}</th>
+                  {#each shown as b (b.key)}
                     <td>{a === b ? "—" : fmt(cosineDelta(a.zs, b.zs), 2)}</td>
                   {/each}
                 </tr>
@@ -632,13 +716,13 @@
       <h2 id="attribution-title">Attribution</h2>
       <Attribution
         {candidates}
-        texts={disputed.map((e) => ({ id: e.id, label: e.name, slot: e.slot, text: e.text }))}
+        texts={disputed.map((e) => ({ id: e.id, label: e.name, slot: slotOf(`s:${e.id}`), text: e.text }))}
       />
     </section>
   {/if}
 
   {#if shown.length}
-    <Flags texts={shown.map((e) => ({ label: e.name, slot: e.slot, values: e.m.values }))} />
+    <Flags texts={shown.map((e) => ({ key: e.key, label: e.label, slot: e.slot, values: e.m.values }))} />
   {/if}
 </main>
 

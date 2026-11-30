@@ -2,7 +2,7 @@
   import { FEATURE_LABELS, FLAGS, type Features } from "./features";
   import { SOURCE_LABELS, sourceTypes, typeMeans } from "./reference";
 
-  let { texts }: { texts: { label: string; slot: number; values: Features }[] } = $props();
+  let { texts }: { texts: { key: string; label: string; slot: number; values: Features }[] } = $props();
 
   const types = sourceTypes();
   const means = typeMeans();
@@ -12,8 +12,8 @@
   const bars = $derived(
     FLAGS.map((id) => {
       const rows = [
-        ...texts.map((t) => ({ label: t.label, slot: t.slot as number | null, v: t.values[id] })),
-        ...types.map((t) => ({ label: `${SOURCE_LABELS[t]} mean`, slot: null, v: means[t][id] })),
+        ...texts.map((t) => ({ key: t.key, label: t.label, slot: t.slot as number | null, v: t.values[id] })),
+        ...types.map((t) => ({ key: `type:${t}`, label: `${SOURCE_LABELS[t]} mean`, slot: null, v: means[t][id] })),
       ];
       const max = Math.max(0, ...rows.map((r) => r.v ?? 0));
       return { id, max, rows };
@@ -26,7 +26,7 @@
   {#each bars as f (f.id)}
     <h3>{FEATURE_LABELS[f.id]}</h3>
     <div class="bars">
-      {#each f.rows as r (r.label)}
+      {#each f.rows as r (r.key)}
         <span class:own={r.slot !== null}>{r.label}</span>
         {#if r.v === null}
           <span class="none">not enough text</span>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { FEATURE_IDS, matchedTokens, measure } from "./features";
+import { count, FEATURE_IDS, matchedTokens, measure, pool, values } from "./features";
 import mark1 from "./fixtures/kjv-mark-1.txt?raw";
 
 const name = (i: number) => String.fromCharCode(97 + Math.floor(i / 26), 97 + (i % 26));
@@ -85,6 +85,28 @@ describe("measure", () => {
       expect(measure(text).values.archaism).toBe(0);
     }
     expect(measure("Thou art here").values.archaism).toBeCloseTo((2 * 1000) / 3);
+  });
+});
+
+describe("pool", () => {
+  it("pooled counts match measure on joined texts", () => {
+    const other = Array.from(
+      { length: 45 },
+      (_, i) => `"I'm sure you're right," she said, ${i}. And we walked home, the nation's hope.`,
+    ).join(" ");
+    const pooled = values(pool([count(mark1), count(other)]));
+    const joined = measure(`${mark1}\n\n${other}`);
+    expect(pooled.words).toBe(joined.words);
+    expect(pooled.sentences).toBe(joined.sentences);
+    for (const id of FEATURE_IDS) {
+      const [p, j] = [pooled.values[id], joined.values[id]];
+      expect(p === null, id).toBe(j === null);
+      expect(Math.abs(p! - j!), id).toBeLessThan(id === "richness" ? 0.01 : 1e-9);
+    }
+  });
+
+  it("turns no counts into all-null values", () => {
+    expect(FEATURE_IDS.every((id) => values(pool([])).values[id] === null)).toBe(true);
   });
 });
 
