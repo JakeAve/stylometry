@@ -11,8 +11,13 @@
     type Candidates,
   } from "./attribution";
 
-  type Props = { candidates: Candidates; texts: { id: number; label: string; slot: number; text: string }[] };
-  let { candidates, texts }: Props = $props();
+  type Props = {
+    candidates: Candidates;
+    texts: { id: number; label: string; slot: number; text: string }[];
+    // The author's mean on the radar, 0 when it isn't plotted.
+    authorSlot?: (author: string) => number;
+  };
+  let { candidates, texts, authorSlot = () => 0 }: Props = $props();
 
   const MARKERS = 15;
   // Strip plot geometry, in SVG units.
@@ -27,6 +32,8 @@
   // The strip plot's two ends; with more than two authors the reader picks them.
   let rightPick = $state("");
   let leftPick = $state("");
+  // Off by default: the rings are useful but busy.
+  let showMisses = $state(false);
   const right = $derived(authors.includes(rightPick) ? rightPick : authors[0]);
   const left = $derived(
     authors.includes(leftPick) && leftPick !== right ? leftPick : authors.find((a) => a !== right)!,
@@ -38,7 +45,8 @@
   let countCache = new Map<string, ReturnType<typeof wordCounts>>();
   let countVocab: string[] = [];
 
-  const known = $derived(candidates.texts.map((p) => ({ ...p, x: at(p) })));
+  const missTo = $derived(new Map(loo.misses.map((m) => [m.index, m.to])));
+  const known = $derived(candidates.texts.map((p, i) => ({ ...p, x: at(p), miss: missTo.get(i) })));
   const tested = $derived.by(() => {
     const fresh = countVocab === candidates.vocab;
     const next = new Map<string, ReturnType<typeof wordCounts>>();
@@ -53,6 +61,33 @@
     countVocab = candidates.vocab;
     return out;
   });
+  // An author keeps their radar colour. An end that has none takes a series colour nothing on
+  // the radar is using; other authors without one stay grey.
+  const rowColors = $derived.by(() => {
+    const used = new Set([...tested.map((t) => t.slot), ...authors.map((a) => authorSlot(a))]);
+    const free = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((s) => !used.has(s));
+    const series = (s: number | undefined) => (s ? `var(--series-${s})` : undefined);
+    return new Map(
+      authors.map((a) => [
+        a,
+        series(authorSlot(a)) ??
+          (a === left ? series(free[0]) : a === right ? series(free[1]) : undefined),
+      ]),
+    );
+  });
+  const rowColor = (a: string) => rowColors.get(a) ?? (a === left || a === right ? "var(--color-accent)" : undefined);
+  // Each author's spread on the line: mean ± one standard deviation of their known texts.
+  const bands = $derived(
+    new Map(
+      authors.map((a) => {
+        const xs = known.filter((p) => p.author === a).map((p) => p.x);
+        const mean = xs.reduce((s, x) => s + x, 0) / xs.length;
+        const sd =
+          xs.length > 1 ? Math.sqrt(xs.reduce((s, x) => s + (x - mean) ** 2, 0) / (xs.length - 1)) : 0;
+        return [a, { mean, sd }];
+      }),
+    ),
+  );
   // Labels step through four heights in left-to-right order, so close neighbours don't collide.
   const LEVELS = [-11, 11, -24, 24];
   const labelDy = $derived(
@@ -122,8 +157,8 @@
 
 <section aria-labelledby="line-title">
   <h3 id="line-title">Where each text sits</h3>
-  {#if authors.length > 2}
-    <p class="ends">
+  <p class="ends">
+    {#if authors.length > 2}
       <label
         >Line from <select value={left} onchange={(e) => (leftPick = e.currentTarget.value)}>
           {#each authors.filter((a) => a !== right) as a (a)}<option value={a}>{a}</option>{/each}
@@ -134,8 +169,11 @@
           {#each authors as a (a)}<option value={a}>{a}</option>{/each}
         </select></label
       >
-    </p>
-  {/if}
+    {/if}
+    <label class="toggle"
+      ><input type="checkbox" bind:checked={showMisses} /> Ring misclassified known texts ({loo.misses.length})</label
+    >
+  </p>
   <svg
     viewBox="0 0 {W} {height}"
     role="img"
@@ -143,13 +181,33 @@
       .map((t) => `${t.label} is closer to ${t.best}`)
       .join('. ')}."
   >
+    <line class="midline" x1={sx(0)} x2={sx(0)} y1="0" y2={testedY + ROW / 2} />
+    {#each tested as t (t.id)}
+      <line class="guide" style:--c={t.color} x1={sx(t.x)} x2={sx(t.x)} y1="0" y2={testedY} />
+    {/each}
     {#each authors as a, r (a)}
-      <text class="row-label" x="0" y={(r + 0.5) * ROW}>{a}</text>
-      {#each known.filter((p) => p.author === a) as p, i (p.label)}
-        <circle class="known" cx={sx(p.x)} cy={(r + 0.5) * ROW + ((i % 5) - 2) * 3} r="3.5">
-          <title>{p.label}, {a}</title>
-        </circle>
-      {/each}
+      {@const y = (r + 0.5) * ROW}
+      {@const band = bands.get(a)!}
+      {@const end = a === left || a === right}
+      <g class="row" class:end class:coloured={!!rowColor(a)} style:--c={rowColor(a) ?? "var(--color-text-muted)"}>
+        <text class="row-label" x="0" {y}>{a}</text>
+        <rect
+          class="band"
+          x={sx(band.mean - band.sd)}
+          y={y - 9}
+          width={sx(band.mean + band.sd) - sx(band.mean - band.sd)}
+          height="18"
+          rx="4"
+        />
+        <line class="mean" x1={sx(band.mean)} x2={sx(band.mean)} y1={y - 11} y2={y + 11} />
+        {#each known.filter((p) => p.author === a) as p, i (p.label)}
+          {@const cy = y + ((i % 5) - 2) * 3}
+          <circle class="known" cx={sx(p.x)} {cy} r="3.5">
+            <title>{p.label}, {a}{p.miss ? ` (held out, it goes to ${p.miss})` : ""}</title>
+          </circle>
+          {#if showMisses && p.miss}<circle class="miss" cx={sx(p.x)} {cy} r="6.5" />{/if}
+        {/each}
+      </g>
     {/each}
     <text class="row-label" x="0" y={testedY}>Unknown author</text>
     {#each tested as t (t.id)}
@@ -164,13 +222,16 @@
         dominant-baseline={dy < 0 ? "auto" : "hanging"}>{t.label}</text
       >
     {/each}
-    <text class="axis" x={sx(-limit)} y={height - 4}>← closer to {left}</text>
-    <text class="axis" x={sx(limit)} y={height - 4} text-anchor="end">closer to {right} →</text>
+    <text class="axis" style:--c={rowColor(left)} x={sx(-limit)} y={height - 4}>← closer to {left}</text>
+    <text class="axis" style:--c={rowColor(right)} x={sx(limit)} y={height - 4} text-anchor="end">closer to {right} →</text>
   </svg>
   <details>
     <summary>Details</summary>
     <p class="hint">
-      Small dots are the known texts, one row per author; hover for the text. Big dots are the samples with no author.
+      Small dots are the known texts, one row per author; hover for the text. Big dots are the samples with no author,
+      with a dashed line up through the author rows. The shaded band covers each author's mean ± one standard
+      deviation, with a tick at the mean; dots outside it are that author's strays. With the checkbox on, a ring
+      marks a misclassified known text: held out of the model, it goes to another author. The faint centre line is equally far from both ends.
       Position is the cosine between a text's word-rate profile and the line from {left} to {right}.
     </p>
   </details>
@@ -244,10 +305,16 @@
   }
 
   .ends {
+    flex-wrap: wrap;
+    align-items: center;
     display: flex;
     gap: var(--space-3);
     margin: 0;
     font-size: var(--text-sm);
+  }
+
+  .toggle {
+    color: var(--color-text-muted);
   }
 
   select {
@@ -270,6 +337,49 @@
   .known {
     fill: var(--color-text-muted);
     fill-opacity: 0.6;
+  }
+
+  .row .known {
+    fill: var(--c);
+  }
+
+  .row.end .known {
+    fill-opacity: 0.9;
+  }
+
+  .row.coloured .row-label {
+    fill: var(--c);
+  }
+
+  .row.end .row-label {
+    font-weight: var(--weight-bold);
+  }
+
+  .band {
+    fill: var(--c);
+    fill-opacity: var(--chart-fill-opacity);
+  }
+
+  .mean {
+    stroke: var(--c);
+    stroke-width: var(--chart-stroke);
+  }
+
+  .miss {
+    fill: none;
+    stroke: var(--color-danger);
+    stroke-width: 1.5;
+  }
+
+  .midline {
+    stroke: var(--color-border);
+    stroke-width: 1;
+  }
+
+  .guide {
+    stroke: var(--c);
+    stroke-dasharray: var(--chart-dash);
+    stroke-opacity: 0.6;
   }
 
   .tested {
@@ -295,7 +405,7 @@
   }
 
   .axis {
-    fill: var(--color-text-muted);
+    fill: var(--c);
   }
 
   .scroll {

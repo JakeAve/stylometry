@@ -49,7 +49,12 @@ describe("attribution", () => {
   });
 
   it("gets every known text right when held out", () => {
-    expect(leaveOneOut(samples)).toEqual({ correct: 6, total: 6 });
+    expect(leaveOneOut(samples)).toEqual({ correct: 6, total: 6, misses: [] });
+  });
+
+  it("names the held-out text that goes to the wrong author", () => {
+    const stray = sample("H", "Whilst the people wait whilst the rest look on.");
+    expect(leaveOneOut([...samples, stray]).misses).toEqual([{ index: 6, to: "M" }]);
   });
 });
 
