@@ -122,16 +122,15 @@ export function matchedTokens(raw: string, id: keyof typeof HITS): string[] {
   return HITS[id](rawTokens(clean(raw).text).filter(isWord));
 }
 
-// Hits per 1,000 words, or null for no words. Skips the country "US", not the pronoun "us".
-function involvementRate(text: string): number | null {
+// First/second-person hits and word count. Skips the country "US", not the pronoun "us".
+function involvement(text: string): { hits: number; words: number } {
   const words = rawTokens(text).filter(isWord);
-  if (!words.length) return null;
   const hits = words.filter((w) => w !== "US" && FIRST_SECOND_PERSON.has(base(w))).length;
-  return (hits / words.length) * 1000;
+  return { hits, words: words.length };
 }
 
-// Moving-average type-token ratio, one running count map so it is O(n).
-function mattr(words: string[]): number {
+// Moving-average type-token ratio parts, one running count map so it is O(n).
+function mattr(words: string[]): { sum: number; windows: number } {
   const counts = new Map<string, number>();
   let sum = 0;
   words.forEach((w, i) => {
@@ -144,38 +143,103 @@ function mattr(words: string[]): number {
     }
     if (i >= WINDOW - 1) sum += counts.size / WINDOW;
   });
-  return sum / (words.length - WINDOW + 1);
+  return { sum, windows: Math.max(0, words.length - WINDOW + 1) };
 }
 
-export function measure(raw: string): Measured {
+// Summable totals: an author's counts are the sum of their texts' counts.
+export type Counts = {
+  words: number;
+  sentences: number;
+  letters: number;
+  functionWords: number;
+  thirdPerson: number;
+  contractions: number;
+  nominalization: number;
+  pastTense: number;
+  archaism: number;
+  paratacticAnd: number;
+  commas: number;
+  involvementHits: number;
+  involvementWords: number;
+  involvementUnquotedHits: number;
+  involvementUnquotedWords: number;
+  logLengthSum: number;
+  logLengthSqSum: number;
+  mattrSum: number;
+  mattrWindows: number;
+};
+
+export function count(raw: string): Counts {
   const cleaned = clean(raw);
   const sents = sentences(cleaned.text);
   const words = rawTokens(cleaned.text).filter(isWord);
-  const n = words.length;
+  const logs = sents
+    .map((s) => rawTokens(s).filter(isWord).length)
+    .filter((l) => l > 0)
+    .map(Math.log);
+  const inv = involvement(cleaned.text);
+  const unq = involvement(withoutQuoted(cleaned));
+  const m = mattr(words.map((w) => w.toLowerCase()));
+  return {
+    words: words.length,
+    sentences: logs.length,
+    letters: words.join("").match(/\p{L}/gu)?.length ?? 0,
+    functionWords: words.filter((w) => FUNCTION_WORDS.has(base(w))).length,
+    thirdPerson: words.filter((w) => THIRD_PERSON.has(base(w))).length,
+    contractions: words.filter(isContraction).length,
+    nominalization: HITS.nominalization(words).length,
+    pastTense: pastTenseHits(words).length,
+    archaism: archaismHits(words).length,
+    paratacticAnd: sents.filter((s) => /^["']?and\b/i.test(s)).length,
+    commas: cleaned.text.match(/(?<!\d),|,(?!\d)/g)?.length ?? 0,
+    involvementHits: inv.hits,
+    involvementWords: inv.words,
+    involvementUnquotedHits: unq.hits,
+    involvementUnquotedWords: unq.words,
+    logLengthSum: logs.reduce((a, b) => a + b, 0),
+    logLengthSqSum: logs.reduce((a, b) => a + b * b, 0),
+    mattrSum: m.sum,
+    mattrWindows: m.windows,
+  };
+}
+
+export function pool(cs: Counts[]): Counts {
+  const total = Object.fromEntries(Object.keys(count("")).map((k) => [k, 0])) as Counts;
+  for (const c of cs) for (const k in total) total[k as keyof Counts] += c[k as keyof Counts];
+  return total;
+}
+
+export function values(c: Counts): Measured {
+  const n = c.words;
+  const ns = c.sentences;
   const values = Object.fromEntries(FEATURE_IDS.map((id) => [id, null])) as Features;
-  const lengths = sents.map((s) => rawTokens(s).filter(isWord).length).filter((l) => l > 0);
-  const ns = lengths.length;
   if (n === 0) return { words: 0, sentences: ns, values };
 
-  const per1000 = (count: number) => (count / n) * 1000;
+  const per1000 = (hits: number) => (hits / n) * 1000;
+  const rate = (hits: number, words: number) => (words ? (hits / words) * 1000 : null);
 
   if (ns >= 5) values.sentenceLength = Math.log(n / ns);
-  values.wordLength = words.join("").match(/\p{L}/gu)!.length / n;
-  if (n >= WINDOW) values.richness = mattr(words.map((w) => w.toLowerCase()));
-  values.functionWords = per1000(words.filter((w) => FUNCTION_WORDS.has(base(w))).length);
-  values.involvement = involvementRate(cleaned.text);
-  values.involvementUnquoted = involvementRate(withoutQuoted(cleaned));
-  values.thirdPerson = per1000(words.filter((w) => THIRD_PERSON.has(base(w))).length);
-  values.contractions = per1000(words.filter(isContraction).length);
-  values.nominalization = per1000(HITS.nominalization(words).length);
-  values.pastTense = per1000(pastTenseHits(words).length);
-  values.archaism = per1000(archaismHits(words).length);
-  values.paratacticAnd = per1000(sents.filter((s) => /^["']?and\b/i.test(s)).length);
-  values.commas = per1000(cleaned.text.match(/(?<!\d),|,(?!\d)/g)?.length ?? 0);
+  values.wordLength = c.letters / n;
+  // Pooled short texts can pass n >= WINDOW with no whole window.
+  if (n >= WINDOW && c.mattrWindows) values.richness = c.mattrSum / c.mattrWindows;
+  values.functionWords = per1000(c.functionWords);
+  values.involvement = rate(c.involvementHits, c.involvementWords);
+  values.involvementUnquoted = rate(c.involvementUnquotedHits, c.involvementUnquotedWords);
+  values.thirdPerson = per1000(c.thirdPerson);
+  values.contractions = per1000(c.contractions);
+  values.nominalization = per1000(c.nominalization);
+  values.pastTense = per1000(c.pastTense);
+  values.archaism = per1000(c.archaism);
+  values.paratacticAnd = per1000(c.paratacticAnd);
+  values.commas = per1000(c.commas);
   if (ns >= 40) {
-    const logs = lengths.map(Math.log);
-    const mean = logs.reduce((a, b) => a + b, 0) / logs.length;
-    values.rhythm = Math.sqrt(logs.reduce((a, b) => a + (b - mean) ** 2, 0) / (logs.length - 1));
+    // Sample variance from the sums; clamped since rounding can dip just below 0.
+    const variance = (c.logLengthSqSum - c.logLengthSum ** 2 / ns) / (ns - 1);
+    values.rhythm = Math.sqrt(Math.max(0, variance));
   }
   return { words: n, sentences: ns, values };
+}
+
+export function measure(raw: string): Measured {
+  return values(count(raw));
 }
