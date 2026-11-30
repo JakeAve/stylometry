@@ -47,14 +47,27 @@ export const getProject = (key: string) => run<Project | undefined>("readonly", 
 
 export const putProject = (p: Project) => run("readwrite", (s) => s.put(p));
 
-// The project key in the URL, adding a new one (without a history entry) when there is none.
-// `asked` is whether the URL named a key, so a key with no saved project can be reported.
-export function projectKey(): { key: string; asked: boolean } {
+export const deleteProject = (key: string) => run("readwrite", (s) => s.delete(key));
+
+export type ProjectSummary = { key: string; name: string; updated: number; count: number };
+
+// Newest first.
+// ponytail: getAll reads every project's texts to list them; keep a summary store if it gets slow.
+export const listProjects = async (): Promise<ProjectSummary[]> =>
+  (await run<Project[]>("readonly", (s) => s.getAll()))
+    .map(({ key, name, updated, samples }) => ({ key, name, updated, count: samples.length }))
+    .sort((a, b) => b.updated - a.updated);
+
+// The project to open: the `?p=` key, a fresh key for `?new`, else the newest saved project. The
+// URL is rewritten to `?p=<key>` without a history entry. `asked` is whether the URL named the key,
+// so a key with no saved project can be reported.
+export async function projectKey(): Promise<{ key: string; asked: boolean }> {
   const url = new URL(location.href);
   const asked = url.searchParams.get("p");
   if (asked) return { key: asked, asked: true };
-  const key = crypto.randomUUID().slice(0, 8);
-  url.searchParams.set("p", key);
+  const fresh = url.searchParams.has("new");
+  const key = (!fresh && (await listProjects())[0]?.key) || crypto.randomUUID().slice(0, 8);
+  url.search = new URLSearchParams({ p: key }).toString();
   history.replaceState(null, "", url);
   return { key, asked: false };
 }
