@@ -12,6 +12,14 @@
     zScore,
     type SourceType,
   } from "./lib/reference";
+  import {
+    getProject,
+    nextIdAfter,
+    projectKey,
+    putProject,
+    type Project,
+    type StoredSample,
+  } from "./lib/store";
 
   const MIN_WORDS = 100;
   const CONFIDENT_WORDS = 500;
@@ -30,15 +38,7 @@
   // One kind of writing sample. An author makes it a known text for attribution; without one it is
   // a text to attribute. `slot` is its colour on the radar, 0 when not plotted; `hidden` keeps the
   // slot but leaves its shape off the radar.
-  type Sample = {
-    id: number;
-    name: string;
-    author: string;
-    text: string;
-    on: boolean;
-    slot: number;
-    hidden: boolean;
-  };
+  type Sample = StoredSample;
   let nextId = 1;
   const freeSlot = () => SLOTS.find((n) => !samples.some((s) => s.on && s.slot === n)) ?? 0;
   function make(name = "", text = "", author = ""): Sample {
@@ -46,10 +46,75 @@
     return { id, name: name || `Text ${id}`, author, text, on: true, slot: freeSlot(), hidden: false };
   }
   let samples = $state<Sample[]>([]);
-  samples.push(make());
   let overlayType = $state<SourceType | "">("");
   let selId = $state(1);
   const current = $derived(samples.find((s) => s.id === selId));
+
+  // The project lives in IndexedDB under the `?p=` key; this tab saves only while it holds the
+  // project's lock, so two tabs on one project can't overwrite each other.
+  const { key, asked } = projectKey();
+  let projectName = "Untitled";
+  let loaded = $state(false);
+  let locked = $state(false);
+  let taken = $state(false);
+  let missing = $state(false);
+  let stored = false;
+
+  async function restore() {
+    const p = await getProject(key);
+    if (p) {
+      projectName = p.name;
+      nextId = nextIdAfter(p.samples);
+      samples = p.samples;
+      selId = p.selId;
+      stored = true;
+    } else if (!samples.length) {
+      missing = asked;
+      samples.push(make());
+    }
+    loaded = true;
+  }
+
+  function hold(steal = false) {
+    navigator.locks
+      .request(`project:${key}`, steal ? { steal: true } : { ifAvailable: true }, (lock) => {
+        locked = !!lock;
+        taken = !lock;
+        // Held until the page closes or another tab takes it over.
+        return lock ? new Promise<never>(() => {}) : undefined;
+      })
+      .catch(() => {
+        locked = false;
+        taken = true;
+      });
+  }
+
+  async function takeOver() {
+    await restore();
+    hold(true);
+  }
+
+  restore().then(() => hold());
+
+  // ponytail: writes the whole project each time; per-sample records if large projects lag.
+  let pending: Project | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function flush() {
+    clearTimeout(timer);
+    if (pending) putProject(pending);
+    pending = undefined;
+  }
+  $effect(() => {
+    const snap = $state.snapshot(samples);
+    if (!loaded || !locked) return;
+    // An untouched new project isn't saved, so opening the page doesn't litter the database.
+    if (!stored && !snap.some((s) => s.text.trim())) return;
+    stored = true;
+    pending = { key, name: projectName, updated: Date.now(), selId, samples: snap };
+    clearTimeout(timer);
+    timer = setTimeout(flush, 400);
+  });
+  addEventListener("pagehide", flush);
 
   function add(name = "", text = "", author = "") {
     const s = make(name, text, author);
@@ -147,11 +212,31 @@
 <main>
   <h1>Stylometry</h1>
   <p class="lede">
-    Paste texts to see their style against a reference corpus. Everything runs in this page; nothing
-    is sent or saved.
+    Paste texts to see their style against a reference corpus. Everything runs in this page and
+    nothing leaves your computer; texts are saved in this browser.
   </p>
 
-  <section class="inputs" aria-label="Writing samples">
+  {#if !loaded}
+    <p class="loading" role="status">Loading project…</p>
+  {/if}
+
+  {#if missing}
+    <p class="banner" role="status">
+      No project found.
+      <button type="button" onclick={() => (location.href = location.pathname)}>
+        Create a new one
+      </button>
+    </p>
+  {/if}
+
+  {#if taken}
+    <p class="banner" role="status">
+      This project is open in another tab, so changes here aren't saved.
+      <button type="button" onclick={takeOver}>Edit here</button>
+    </p>
+  {/if}
+
+  <section class="inputs" aria-label="Writing samples" inert={taken} hidden={!loaded || missing}>
     <div class="scroll list">
       <table class="samples">
         <caption>
@@ -529,6 +614,28 @@
 
 
 
+
+  /* Shown only if loading is slow enough to notice. */
+  .loading {
+    color: var(--color-text-muted);
+    animation: appear 0s 300ms both;
+  }
+
+  @keyframes appear {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  .banner {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--radius-md);
+  }
+
+  .banner button {
+    margin-left: var(--space-2);
+  }
 
   .inputs {
     display: grid;
