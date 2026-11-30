@@ -11,7 +11,7 @@
     type Candidates,
   } from "./attribution";
 
-  type Props = { candidates: Candidates; texts: { label: string; slot: number; text: string }[] };
+  type Props = { candidates: Candidates; texts: { id: number; label: string; slot: number; text: string }[] };
   let { candidates, texts }: Props = $props();
 
   const MARKERS = 15;
@@ -38,13 +38,15 @@
   const tested = $derived(
     texts.map((t) => {
       const c = wordCounts(t.text, candidates.vocab);
-      return { ...t, c, x: at(c), d: distances(model, c), best: nearest(model, c) };
+      // Samples off the radar have no series colour.
+      const color = t.slot ? `var(--series-${t.slot})` : "var(--color-text)";
+      return { ...t, color, c, x: at(c), d: distances(model, c), best: nearest(model, c) };
     }),
   );
   // Labels step through four heights in left-to-right order, so close neighbours don't collide.
   const LEVELS = [-11, 11, -24, 24];
   const labelDy = $derived(
-    new Map([...tested].sort((a, b) => a.x - b.x).map((t, i) => [t.slot, LEVELS[i % 4]])),
+    new Map([...tested].sort((a, b) => a.x - b.x).map((t, i) => [t.id, LEVELS[i % 4]])),
   );
   const authorRates = $derived(
     authors.map((a) => {
@@ -69,8 +71,8 @@
 <section aria-labelledby="verdict-title">
   <h3 id="verdict-title">Verdict</h3>
   <ul class="verdict">
-    {#each tested as t (t.slot)}
-      <li><span class="key" style:--c="var(--series-{t.slot})"></span>{t.label} is closer to <strong>{t.best}</strong>.</li>
+    {#each tested as t (t.id)}
+      <li><span class="key" style:--c={t.color}></span>{t.label} is closer to <strong>{t.best}</strong>.</li>
     {/each}
   </ul>
   <p class="hint">
@@ -93,10 +95,10 @@
         </tr>
       </thead>
       <tbody>
-        {#each tested as t (t.slot)}
+        {#each tested as t (t.id)}
           <tr>
             <th scope="row">
-              <span class="key" style:--c="var(--series-{t.slot})"></span>{t.label}
+              <span class="key" style:--c={t.color}></span>{t.label}
             </th>
             {#each t.d as d, k (k)}<td class:best={authors[k] === t.best}>{fmt(d)}</td>{/each}
             <td class="best">{t.best}</td>
@@ -139,10 +141,10 @@
         </circle>
       {/each}
     {/each}
-    <text class="row-label" x="0" y={testedY}>Your texts</text>
-    {#each tested as t (t.slot)}
-      {@const dy = labelDy.get(t.slot)!}
-      <circle class="tested" style:--c="var(--series-{t.slot})" cx={sx(t.x)} cy={testedY} r="6">
+    <text class="row-label" x="0" y={testedY}>Unknown author</text>
+    {#each tested as t (t.id)}
+      {@const dy = labelDy.get(t.id)!}
+      <circle class="tested" style:--c={t.color} cx={sx(t.x)} cy={testedY} r="6">
         <title>{t.label}</title>
       </circle>
       <text
@@ -158,7 +160,7 @@
   <details>
     <summary>Details</summary>
     <p class="hint">
-      Small dots are the known texts, one row per author; hover for the text. Big dots are your texts.
+      Small dots are the known texts, one row per author; hover for the text. Big dots are the samples with no author.
       Position is the cosine between a text's word-rate profile and the line from {left} to {right}.
     </p>
   </details>
@@ -172,7 +174,7 @@
         <tr>
           <th scope="col">Word</th>
           {#each authors as a (a)}<th scope="col">{a} mean</th>{/each}
-          {#each tested as t (t.slot)}<th scope="col">{t.label}</th>{/each}
+          {#each tested as t (t.id)}<th scope="col">{t.label}</th>{/each}
         </tr>
       </thead>
       <tbody>
@@ -188,10 +190,10 @@
                 </svg>
               </td>
             {/each}
-            {#each tested as t, k (t.slot)}
+            {#each tested as t, k (t.id)}
               <td>
                 <svg viewBox="-12 -12 24 24" role="img" aria-label={own[k].toFixed(2)}>
-                  <circle class="tested" style:--c="var(--series-{t.slot})" r={radius(own[k], max)}
+                  <circle class="tested" style:--c={t.color} r={radius(own[k], max)}
                     ><title>{own[k].toFixed(2)}</title></circle
                   >
                 </svg>

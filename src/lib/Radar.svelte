@@ -72,14 +72,10 @@
       </text>
     {/each}
   </svg>
-  <figcaption>
-    {#each series as s (s.slot)}
-      <span><span class="key" style:--c="var(--series-{s.slot})"></span>{s.label}</span>
-    {/each}
-    {#if overlay}
-      <span><span class="key overlay-key"></span>{overlayLabel} mean</span>
-    {/if}
-  </figcaption>
+  <!-- The series legend is the caller's radar toggles. -->
+  {#if overlay}
+    <figcaption><span class="key overlay-key"></span>{overlayLabel} mean</figcaption>
+  {/if}
 </figure>
 
 <style>
