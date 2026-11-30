@@ -33,7 +33,14 @@ export function readManifests(): Manifest[] {
 
 export function readText(type: SourceType, text: ManifestText): string {
   const file = text.path ?? `corpus/raw/${type}/${text.id}.txt`;
-  return readFileSync(new URL(file, ROOT), "utf8");
+  try {
+    return readFileSync(new URL(file, ROOT), "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new Error(`${file} is missing; run \`npm run corpus:fetch-web\` to rebuild it`);
+    }
+    throw e;
+  }
 }
 
 const CHUNK_WORDS = 2000;

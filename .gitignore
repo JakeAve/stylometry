@@ -39,3 +39,6 @@ CLAUDE.local.md
 
 # Corpus cache
 corpus/raw/
+
+# Rebuilt from manifest URLs by corpus:fetch-web (licence forbids redistribution)
+corpus/web/news/mongabay.txt
