@@ -34,15 +34,25 @@
   const at = (c: Parameters<typeof position>[1]) =>
     position(model, c, authors.indexOf(right), authors.indexOf(left));
 
+  // Counts per text, kept while the vocabulary is the same array; only current texts stay.
+  let countCache = new Map<string, ReturnType<typeof wordCounts>>();
+  let countVocab: string[] = [];
+
   const known = $derived(candidates.texts.map((p) => ({ ...p, x: at(p) })));
-  const tested = $derived(
-    texts.map((t) => {
-      const c = wordCounts(t.text, candidates.vocab);
+  const tested = $derived.by(() => {
+    const fresh = countVocab === candidates.vocab;
+    const next = new Map<string, ReturnType<typeof wordCounts>>();
+    const out = texts.map((t) => {
+      const c = (fresh ? countCache.get(t.text) : undefined) ?? wordCounts(t.text, candidates.vocab);
+      next.set(t.text, c);
       // Samples off the radar have no series colour.
       const color = t.slot ? `var(--series-${t.slot})` : "var(--color-text)";
       return { ...t, color, c, x: at(c), d: distances(model, c), best: nearest(model, c) };
-    }),
-  );
+    });
+    countCache = next;
+    countVocab = candidates.vocab;
+    return out;
+  });
   // Labels step through four heights in left-to-right order, so close neighbours don't collide.
   const LEVELS = [-11, 11, -24, 24];
   const labelDy = $derived(

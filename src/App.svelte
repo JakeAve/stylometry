@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { AXES, FEATURE_LABELS, measure, type FeatureId } from "./lib/features";
-  import { candidatesFrom, splitTexts, tokens } from "./lib/attribution";
+  import { AXES, FEATURE_LABELS, measure, type FeatureId, type Measured } from "./lib/features";
+  import { candidatesFrom, splitTexts, tokens, type Candidates } from "./lib/attribution";
   import Attribution from "./lib/Attribution.svelte";
   import Flags from "./lib/Flags.svelte";
   import Radar from "./lib/Radar.svelte";
@@ -191,7 +191,18 @@
 
   const authors = $derived([...new Set(samples.map((s) => s.author.trim()).filter(Boolean))]);
 
-  const measured = $derived(samples.map((s) => ({ ...s, m: measure(s.text) })));
+  // Keyed by text, so an edit re-measures only the sample whose text changed.
+  let measureCache = new Map<string, Measured>();
+  const measured = $derived.by(() => {
+    const next = new Map<string, Measured>();
+    const out = samples.map((s) => {
+      const m = measureCache.get(s.text) ?? measure(s.text);
+      next.set(s.text, m);
+      return { ...s, m };
+    });
+    measureCache = next;
+    return out;
+  });
   const shown = $derived(
     measured
       .filter((e) => e.on && e.slot && e.m.words >= MIN_WORDS)
@@ -224,7 +235,22 @@
     return [...byAuthor].map(([author, texts]) => ({ author, texts }));
   });
   const enough = $derived(ready.filter((a) => a.texts.length >= 2));
-  const candidates = $derived(enough.length >= 2 ? candidatesFrom(enough) : null);
+  // Reuses the vocabulary and counts while the same token arrays go to the same authors, so a
+  // rename only relabels.
+  let lastKnown: { authors: string[]; toks: string[][]; result: Candidates } | undefined;
+  const candidates = $derived.by(() => {
+    if (enough.length < 2) return null;
+    const texts = enough.flatMap((a) => a.texts.map((t) => ({ ...t, author: a.author })));
+    const same =
+      lastKnown?.toks.length === texts.length &&
+      texts.every((t, i) => t.toks === lastKnown!.toks[i] && t.author === lastKnown!.authors[i]);
+    if (!same) {
+      const result = candidatesFrom(enough);
+      lastKnown = { authors: texts.map((t) => t.author), toks: texts.map((t) => t.toks), result };
+    }
+    const { vocab, texts: counted } = lastKnown!.result;
+    return { vocab, texts: counted.map((t, i) => ({ ...t, label: texts[i].label })) };
+  });
   const disputed = $derived(
     measured.filter((e) => e.on && !e.author.trim() && e.m.words >= MIN_WORDS),
   );
