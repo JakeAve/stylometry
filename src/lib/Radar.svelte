@@ -1,7 +1,7 @@
 <script lang="ts">
   import { radarPoints } from "./radar";
 
-  // `slot` picks the series colour (1–4) and stays with the text, not its position in the list.
+  // `slot` picks the series colour (1–10) and stays with the text, not its position in the list.
   export type Series = { label: string; slot: number; zs: (number | null)[] };
 
   type Props = {
