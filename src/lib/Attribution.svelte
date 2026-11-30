@@ -66,6 +66,48 @@
   const radius = (v: number, max: number) => (max ? Math.sqrt(v / max) * 11 : 0);
 </script>
 
+<section aria-labelledby="verdict-title">
+  <h3 id="verdict-title">Verdict</h3>
+  <ul class="verdict">
+    {#each tested as t (t.slot)}
+      <li><span class="key" style:--c="var(--series-{t.slot})"></span>{t.label} is closer to <strong>{t.best}</strong>.</li>
+    {/each}
+  </ul>
+  <p class="hint">
+    Track record: holding out one known text at a time, {loo.correct} of {loo.total} go back to the right
+    author.
+  </p>
+  <details>
+    <summary>Details</summary>
+  <div class="scroll">
+    <table>
+      <caption>
+        Cosine Delta to each author's known texts over their {candidates.vocab.length} most frequent
+        words; lower is closer.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Text</th>
+          {#each authors as a (a)}<th scope="col">to {a}</th>{/each}
+          <th scope="col">Closer to</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each tested as t (t.slot)}
+          <tr>
+            <th scope="row">
+              <span class="key" style:--c="var(--series-{t.slot})"></span>{t.label}
+            </th>
+            {#each t.d as d, k (k)}<td class:best={authors[k] === t.best}>{fmt(d)}</td>{/each}
+            <td class="best">{t.best}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+  </details>
+</section>
+
 <section aria-labelledby="line-title">
   <h3 id="line-title">Where each text sits</h3>
   {#if authors.length > 2}
@@ -82,10 +124,6 @@
       >
     </p>
   {/if}
-  <p class="hint">
-    Small dots are the known texts, one row per author; hover for the text. Big dots are your texts.
-    Position is the cosine between a text's word-rate profile and the line from {left} to {right}.
-  </p>
   <svg
     viewBox="0 0 {W} {height}"
     role="img"
@@ -117,16 +155,19 @@
     <text class="axis" x={sx(-limit)} y={height - 4}>← closer to {left}</text>
     <text class="axis" x={sx(limit)} y={height - 4} text-anchor="end">closer to {right} →</text>
   </svg>
+  <details>
+    <summary>Details</summary>
+    <p class="hint">
+      Small dots are the known texts, one row per author; hover for the text. Big dots are your texts.
+      Position is the cosine between a text's word-rate profile and the line from {left} to {right}.
+    </p>
+  </details>
 </section>
 
 <section aria-labelledby="markers-title">
   <h3 id="markers-title">The words that separate them</h3>
   <div class="scroll">
     <table>
-      <caption>
-        The {MARKERS} words whose rates differ most between the authors' known texts. Circle area
-        is the rate per 1,000 words, scaled within each row; hover for the number.
-      </caption>
       <thead>
         <tr>
           <th scope="col">Word</th>
@@ -161,38 +202,15 @@
       </tbody>
     </table>
   </div>
+  <details>
+    <summary>Details</summary>
+    <p class="hint">
+      The {MARKERS} words whose rates differ most between the authors' known texts. Circle area
+        is the rate per 1,000 words, scaled within each row; hover for the number.
+    </p>
+  </details>
 </section>
 
-<section aria-labelledby="verdict-title">
-  <h3 id="verdict-title">Verdict</h3>
-  <div class="scroll">
-    <table>
-      <caption>
-        Cosine Delta to each author's known texts over their {candidates.vocab.length} most frequent
-        words; lower is closer. Track record: holding out one known text at a time, {loo.correct} of
-        {loo.total} go back to the right author.
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Text</th>
-          {#each authors as a (a)}<th scope="col">to {a}</th>{/each}
-          <th scope="col">Closer to</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each tested as t (t.slot)}
-          <tr>
-            <th scope="row">
-              <span class="key" style:--c="var(--series-{t.slot})"></span>{t.label}
-            </th>
-            {#each t.d as d, k (k)}<td class:best={authors[k] === t.best}>{fmt(d)}</td>{/each}
-            <td class="best">{t.best}</td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-  </div>
-</section>
 
 <style>
   section {
@@ -310,6 +328,12 @@
   td {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  .verdict {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .best {

@@ -33,30 +33,44 @@
 
   // Candidate authors for attribution, each with a block of known texts.
   type Known = { name: string; text: string };
-let known = $state<Known[]>([
+  let known = $state<Known[]>([
     { name: "Author A", text: "" },
     { name: "Author B", text: "" },
   ]);
 
-  async function addFiles(i: number, input: HTMLInputElement) {
-    for (const f of input.files ?? []) {
-      known[i].text += `${known[i].text.trim() ? "\n\n" : ""}--- ${f.name}\n\n${await f.text()}`;
-    }
-    input.value = "";
-  }
+  // The one editor shows whichever text or author is selected.
+  type Selection = { kind: "text" | "author"; i: number };
+  let sel = $state<Selection>({ kind: "text", i: 0 });
+  const current = $derived(sel.kind === "text" ? entries[sel.i] : known[sel.i]);
 
   function add() {
     const slot = SLOTS.find((n) => !entries.some((e) => e.slot === n))!;
     entries.push({ slot, name: `Text ${slot}`, text: "" });
+    sel = { kind: "text", i: entries.length - 1 };
   }
 
-  // Loads one .txt file into a text slot, naming the slot after the file if it still has its default name.
-  async function loadFile(i: number, input: HTMLInputElement) {
-    const f = input.files?.[0];
-    if (!f) return;
-    entries[i].text = await f.text();
-    if (/^Text \d+$/.test(entries[i].name)) entries[i].name = f.name.replace(/\.txt$/i, "");
-    input.value = "";
+  function addAuthor() {
+    known.push({ name: `Author ${String.fromCharCode(65 + known.length)}`, text: "" });
+    sel = { kind: "author", i: known.length - 1 };
+  }
+
+  function remove() {
+    (sel.kind === "text" ? entries : known).splice(sel.i, 1);
+    sel = { kind: "text", i: 0 };
+  }
+
+  // A text takes one file, named after it if it still has its default name; an author collects
+  // every file as another known text.
+  async function load(files: FileList | null | undefined) {
+    if (!files?.length) return;
+    if (sel.kind === "text") {
+      const e = entries[sel.i];
+      e.text = await files[0].text();
+      if (/^Text \d+$/.test(e.name)) e.name = files[0].name.replace(/\.txt$/i, "");
+    } else {
+      const k = known[sel.i];
+      for (const f of files) k.text += `${k.text.trim() ? "\n\n" : ""}--- ${f.name}\n\n${await f.text()}`;
+    }
   }
 
   const measured = $derived(entries.map((e) => ({ ...e, m: measure(e.text) })));
@@ -104,40 +118,95 @@ let known = $state<Known[]>([
 <main>
   <h1>Stylometry</h1>
   <p class="lede">
-    Paste up to four texts to see where their styles fall against a reference corpus and against
-    each other. They are measured in this page; nothing is sent or saved.
+    Paste texts to see their style against a reference corpus. Everything runs in this page; nothing
+    is sent or saved.
   </p>
 
-  {#each measured as e, i (e.slot)}
-    <div class="entry">
+  <section class="inputs" aria-label="Inputs">
+    <div class="group" role="group" aria-label="Texts">
+      <span class="group-label">Texts</span>
+      {#each measured as e, i (e.slot)}
+        <button
+          type="button"
+          class="chip"
+          aria-pressed={sel.kind === "text" && sel.i === i}
+          onclick={() => (sel = { kind: "text", i })}
+        >
+          <span class="key" style:--c="var(--series-{e.slot})"></span>{e.name}
+          <span class="meta" class:warn={e.m.words < MIN_WORDS}>
+            {#if e.m.words < MIN_WORDS}needs 100 words{:else}{e.m.words.toLocaleString()} words{#if e.m.words < CONFIDENT_WORDS},
+                low confidence{/if}{/if}
+          </span>
+        </button>
+      {/each}
+      {#if entries.length < SLOTS.length}
+        <button type="button" class="chip add" onclick={add}>+ Text</button>
+      {/if}
+    </div>
+    <div class="group" role="group" aria-label="Known authors">
+      <span class="group-label">Known authors <span class="meta">optional</span></span>
+      {#each known as k, i (i)}
+        {@const n = knownTexts[i].length}
+        <button
+          type="button"
+          class="chip"
+          aria-pressed={sel.kind === "author" && sel.i === i}
+          onclick={() => (sel = { kind: "author", i })}
+        >
+          {k.name}
+          <span class="meta" class:warn={n === 1}>{n < 2 && n ? "needs 2 texts" : `${n} texts`}</span>
+        </button>
+      {/each}
+      <button type="button" class="chip add" onclick={addAuthor}>+ Author</button>
+    </div>
+
+    <div
+      class="editor"
+      role="group"
+      aria-label="Edit {current.name}"
+      ondragover={(ev) => ev.preventDefault()}
+      ondrop={(ev) => {
+        ev.preventDefault();
+        load(ev.dataTransfer?.files);
+      }}
+    >
       <div class="entry-head">
-        <span class="key" style:--c="var(--series-{e.slot})"></span>
-        <input aria-label="Name of text {i + 1}" bind:value={entries[i].name} autocomplete="off" />
+        {#if sel.kind === "text"}
+          <span class="key" style:--c="var(--series-{entries[sel.i].slot})"></span>
+        {/if}
+        <input aria-label="Name" bind:value={current.name} autocomplete="off" />
         <label class="file">
-          Load file
-          <input type="file" accept=".txt,text/plain" onchange={(ev) => loadFile(i, ev.currentTarget)} />
+          {sel.kind === "text" ? "Load file" : "Add files"}
+          <input
+            type="file"
+            accept=".txt,text/plain"
+            multiple={sel.kind === "author"}
+            onchange={async (ev) => {
+              const input = ev.currentTarget;
+              await load(input.files);
+              input.value = "";
+            }}
+          />
         </label>
-        {#if entries.length > 1}
-          <button type="button" class="quiet" onclick={() => entries.splice(i, 1)}>Remove</button>
+        {#if (sel.kind === "text" ? entries : known).length > (sel.kind === "text" ? 1 : 2)}
+          <button type="button" class="quiet" onclick={remove}>Remove</button>
         {/if}
       </div>
       <textarea
-        aria-label="{e.name} text"
-        bind:value={entries[i].text}
-        rows="6"
+        aria-label="{current.name} text"
+        bind:value={current.text}
+        rows="8"
         spellcheck="false"
         autocomplete="off"
+        placeholder={sel.kind === "text"
+          ? "Paste a text of 100 words or more, or drop a .txt file here."
+          : "Paste two or more known texts by this author, each starting with a line like\n--- Title\nor drop .txt files here."}
       ></textarea>
-      <p class="count">
-        {e.m.words.toLocaleString()} words{#if e.m.words < MIN_WORDS}. Paste at least 100 words.
-        {:else if e.m.words < CONFIDENT_WORDS}. Under 500 words: treat these results as low
-          confidence.{/if}
-      </p>
     </div>
-  {/each}
-  {#if entries.length < SLOTS.length}
-    <button type="button" class="add" onclick={add}>Add text</button>
-  {/if}
+    {#if !candidates && knownTexts.some((t) => t.length)}
+      <p class="count">Attribution needs two differently named authors with two or more texts each.</p>
+    {/if}
+  </section>
 
   {#if shown.length}
     <section aria-labelledby="radar-title">
@@ -151,7 +220,6 @@ let known = $state<Known[]>([
           </select>
         </label>
       </div>
-      <p class="hint">Distance from the reference mean in standard deviations, clipped to ±3.</p>
       <Radar
         axes={AXES.map((id) => FEATURE_LABELS[id])}
         {series}
@@ -159,6 +227,11 @@ let known = $state<Known[]>([
         overlayLabel={overlayType ? SOURCE_LABELS[overlayType] : undefined}
       />
 
+      <details>
+        <summary>Details</summary>
+        <p class="hint">
+          Each axis is the distance from the reference mean in standard deviations, clipped to ±3.
+        </p>
       <div class="scroll">
         <table>
           <caption>z-score, with the raw value beneath.</caption>
@@ -187,11 +260,8 @@ let known = $state<Known[]>([
           </tbody>
         </table>
       </div>
-    </section>
 
     {#if shown.length > 1}
-      <section aria-labelledby="distance-title">
-        <h2 id="distance-title">Distance</h2>
         <div class="scroll">
           <table>
             <caption>
@@ -216,63 +286,21 @@ let known = $state<Known[]>([
             </tbody>
           </table>
         </div>
-      </section>
     {/if}
+      </details>
+    </section>
 
+    {#if candidates}
     <section aria-labelledby="attribution-title">
       <h2 id="attribution-title">Attribution</h2>
-      <p class="hint">
-        Paste known texts for each candidate author, starting each with a line <code>---</code>
-        (anything after the dashes becomes its label), or add .txt files. Each author needs at least
-        two texts; your texts above are then compared with them.
-      </p>
-      {#each known as k, i (i)}
-        {@const words = knownTexts[i].reduce((n, t) => n + t.toks.length, 0)}
-        <div class="entry">
-          <div class="entry-head">
-            <input aria-label="Name of author {i + 1}" bind:value={known[i].name} autocomplete="off" />
-            <label class="file">
-              Add files
-              <input
-                type="file"
-                accept=".txt,text/plain"
-                multiple
-                onchange={(ev) => addFiles(i, ev.currentTarget)}
-              />
-            </label>
-            {#if known.length > 2}
-              <button type="button" class="quiet" onclick={() => known.splice(i, 1)}>Remove</button>
-            {/if}
-          </div>
-          <textarea
-            aria-label="Known texts by {k.name}"
-            bind:value={known[i].text}
-            rows="4"
-            spellcheck="false"
-            autocomplete="off"
-          ></textarea>
-          <p class="count">
-            {knownTexts[i].length} texts, {words.toLocaleString()} words
-          </p>
-        </div>
-      {/each}
-      <button
-        type="button"
-        class="add"
-        onclick={() => known.push({ name: `Author ${String.fromCharCode(65 + known.length)}`, text: "" })}
-        >Add author</button
-      >
-      {#if candidates}
         <Attribution
           {candidates}
           texts={shown.map((e) => ({ label: e.name, slot: e.slot, text: e.text }))}
         />
-      {:else}
-        <p class="notice">Needs two differently named authors with two or more known texts each.</p>
-      {/if}
     </section>
+    {/if}
 
-    <Flags texts={shown.map((e) => ({ label: e.name, values: e.m.values }))} />
+    <Flags texts={shown.map((e) => ({ label: e.name, slot: e.slot, values: e.m.values }))} />
   {/if}
 </main>
 
@@ -351,9 +379,6 @@ let known = $state<Known[]>([
     color: var(--color-text-muted);
   }
 
-  .add {
-    justify-self: start;
-  }
 
   .file {
     font-size: var(--text-sm);
@@ -376,18 +401,61 @@ let known = $state<Known[]>([
     height: 1px;
   }
 
-  .notice {
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-left: var(--chart-stroke) solid var(--color-accent);
-    border-radius: var(--radius-sm);
+
+
+
+  .inputs {
+    display: grid;
+    gap: var(--space-3);
   }
 
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
 
-  .entry {
+  .group-label {
+    flex-basis: 100%;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    border-radius: var(--radius-lg);
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
+  }
+
+  .chip.add {
+    color: var(--color-text-muted);
+    border-style: dashed;
+  }
+
+  .meta {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-normal);
+    color: var(--color-text-muted);
+  }
+
+  .meta.warn {
+    color: var(--color-danger);
+  }
+
+  .editor {
     display: grid;
     gap: var(--space-2);
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
   }
 
   .entry-head {
@@ -397,7 +465,8 @@ let known = $state<Known[]>([
   }
 
   .key {
-    width: var(--space-5);
+    flex: none;
+    width: var(--space-4);
     border-top: var(--chart-stroke) solid var(--c);
   }
 

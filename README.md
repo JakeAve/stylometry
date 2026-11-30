@@ -237,7 +237,8 @@ map is off-label, so the calibration above is the only real validation.
 ## Several texts and attribution
 
 Up to four texts share the radar, one polygon each, with a pairwise
-**Cosine Delta** table on their eight radar z-scores. The radar measures
+**Cosine Delta** table on their eight radar z-scores. Charts are the default
+view; each chart's exact numbers sit behind a "Show numbers" disclosure. The radar measures
 register, so two chapters of one novel land together and a magazine article
 lands far off, but two authors writing the same kind of prose overlap.
 
@@ -255,9 +256,10 @@ in the page:
 - **Scores:** rate per 1,000 words, z-scored across the known texts; each
   author's centroid is the mean of their z-vectors.
 - **Distance:** Cosine Delta from a text to each centroid.
-- **Views:** a strip plot along the line between two chosen authors (known
-  texts as small dots, one row per author), the 15 words whose centroids sit
-  furthest apart as a circle grid (area = rate), and a verdict table.
+- **Views:** a one-line verdict per text (distances behind a disclosure), a
+  strip plot along the line between two chosen authors (known texts as small
+  dots, one row per author), and the 15 words whose centroids sit furthest
+  apart as a circle grid (area = rate).
 - **Track record:** leave-one-out over the known texts, shown with every
   verdict, so a weak setup reads as weak.
 

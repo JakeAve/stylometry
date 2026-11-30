@@ -2,18 +2,52 @@
   import { FEATURE_LABELS, FLAGS, type Features } from "./features";
   import { SOURCE_LABELS, sourceTypes, typeMeans } from "./reference";
 
-  let { texts }: { texts: { label: string; values: Features }[] } = $props();
+  let { texts }: { texts: { label: string; slot: number; values: Features }[] } = $props();
 
   const types = sourceTypes();
   const means = typeMeans();
   const rate = (v: number | null) => (v === null ? "not enough text" : v.toFixed(1));
+
+  // Each flag's bars share one scale: its largest rate across your texts and the source types.
+  const bars = $derived(
+    FLAGS.map((id) => {
+      const rows = [
+        ...texts.map((t) => ({ label: t.label, slot: t.slot as number | null, v: t.values[id] })),
+        ...types.map((t) => ({ label: `${SOURCE_LABELS[t]} mean`, slot: null, v: means[t][id] })),
+      ];
+      const max = Math.max(0, ...rows.map((r) => r.v ?? 0));
+      return { id, max, rows };
+    }),
+  );
 </script>
 
 <section aria-labelledby="flags-title">
   <h2 id="flags-title">Flags</h2>
+  {#each bars as f (f.id)}
+    <h3>{FEATURE_LABELS[f.id]}</h3>
+    <div class="bars">
+      {#each f.rows as r (r.label)}
+        <span class:own={r.slot !== null}>{r.label}</span>
+        {#if r.v === null}
+          <span class="none">not enough text</span>
+        {:else}
+          <span
+            class="bar"
+            role="img"
+            aria-label={rate(r.v)}
+            title={rate(r.v)}
+            style:--c={r.slot === null ? "var(--color-text-muted)" : `var(--series-${r.slot})`}
+            style:width="{f.max ? (r.v / f.max) * 100 : 0}%"
+          ></span>
+        {/if}
+      {/each}
+    </div>
+  {/each}
+  <details>
+    <summary>Details</summary>
   <div class="scroll">
     <table>
-      <caption>Rate per 1,000 words, beside each source type's mean.</caption>
+      <caption>Rate per 1,000 words; your texts in colour, each source type's mean in grey.</caption>
       <thead>
         <tr>
           <th scope="col">Flag</th>
@@ -32,13 +66,45 @@
       </tbody>
     </table>
   </div>
+  </details>
 </section>
 
 <style>
   h2 {
     font-size: var(--text-xl);
     line-height: var(--leading-tight);
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-2);
+  }
+
+  h3 {
+    font-size: var(--text-sm);
+    margin: var(--space-3) 0 var(--space-1);
+  }
+
+  .none {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .bars {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .bar {
+    /* A zero rate still shows a sliver, so it reads as measured rather than missing. */
+    min-width: var(--border-width);
+    height: var(--space-3);
+    background: var(--c);
+    border-radius: var(--radius-sm);
+  }
+
+  details {
+    margin-top: var(--space-3);
   }
 
   .scroll {

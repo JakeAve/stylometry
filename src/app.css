@@ -5,3 +5,15 @@ body {
   font-family: var(--font-sans);
   line-height: var(--leading-normal);
 }
+
+/* Numbers sit behind a disclosure under each chart; the chart is the default view. */
+details > summary {
+  cursor: pointer;
+  width: max-content;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+details[open] > summary {
+  margin-bottom: var(--space-2);
+}
