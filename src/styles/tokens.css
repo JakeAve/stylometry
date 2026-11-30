@@ -58,6 +58,8 @@
   --chart-stroke: 2px;
   --chart-dash: 0.375rem 0.25rem;
   --chart-fill-opacity: 0.12;
+  /* Most fill all radar shapes may add up to, so overlap stays readable as the count grows. */
+  --chart-fill-total: 0.4;
 
   /* Categorical series, fixed order (dataviz reference palette, validated for adjacent pairs; 9-10 added, not from the reference set). */
   --series-1: #2a78d6;
