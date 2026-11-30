@@ -12,5 +12,6 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
+  base: "./", // project page is served under /stylometry/
   plugins: lazyPlugins(() => [svelte()]),
 });
