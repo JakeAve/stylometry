@@ -2,6 +2,7 @@
   import {
     distances,
     fit,
+    balancedAccuracy,
     leaveOneOut,
     markers,
     nearest,
@@ -55,7 +56,18 @@
       next.set(t.text, c);
       // Samples off the radar have no series colour.
       const color = t.slot ? `var(--series-${t.slot})` : "var(--color-text)";
-      return { ...t, color, c, x: at(c), d: distances(model, c), best: nearest(model, c) };
+      const d = distances(model, c);
+      // The three closest authors, shaded in Details; with two authors that's everyone, so none.
+      const near = new Set(
+        authors.length > 2
+          ? d
+              .map((v, k) => [v ?? Infinity, k])
+              .sort((a, b) => a[0] - b[0])
+              .slice(0, 3)
+              .map(([, k]) => k)
+          : [],
+      );
+      return { ...t, color, c, x: at(c), d, near, best: nearest(model, c) };
     });
     countCache = next;
     countVocab = candidates.vocab;
@@ -122,7 +134,8 @@
   </ul>
   <p class="hint">
     Track record: holding out one known text at a time, {loo.correct} of {loo.total} go back to the right
-    author.
+    author, {Math.round(balancedAccuracy(loo.byAuthor) * 100)}% per author on average, where guessing
+    would get {Math.round(100 / loo.byAuthor.length)}%.
   </p>
   <details>
     <summary>Details</summary>
@@ -145,9 +158,22 @@
             <th scope="row">
               <span class="key" style:--c={t.color}></span>{t.label}
             </th>
-            {#each t.d as d, k (k)}<td class:best={authors[k] === t.best}>{fmt(d)}</td>{/each}
+            {#each t.d as d, k (k)}<td class:best={authors[k] === t.best} class:near={t.near.has(k)}>{fmt(d)}</td>{/each}
             <td class="best">{t.best}</td>
           </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+  <div class="scroll">
+    <table>
+      <caption>Track record by author: known texts that go back to their author when held out.</caption>
+      <thead>
+        <tr><th scope="col">Author</th><th scope="col">Back to author</th></tr>
+      </thead>
+      <tbody>
+        {#each loo.byAuthor as a (a.author)}
+          <tr><th scope="row">{a.author}</th><td>{a.correct} of {a.total}</td></tr>
         {/each}
       </tbody>
     </table>
@@ -460,6 +486,10 @@
 
   .best {
     font-weight: var(--weight-bold);
+  }
+
+  .near {
+    background: color-mix(in oklab, var(--color-accent) 22%, transparent);
   }
 
   .key {
