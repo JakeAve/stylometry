@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { AXES, FEATURE_LABELS, measure, type FeatureId, type Measured } from "./lib/features";
   import { candidatesFrom, splitTexts, tokens, type Candidates } from "./lib/attribution";
   import Attribution from "./lib/Attribution.svelte";
@@ -69,6 +70,7 @@
     if (p) {
       projectName = p.name;
       nextId = nextIdAfter(p.samples);
+      settled = new Map(); // restored texts are analysed at once
       samples = p.samples;
       selId = p.selId;
       stored = true;
@@ -191,14 +193,54 @@
 
   const authors = $derived([...new Set(samples.map((s) => s.author.trim()).filter(Boolean))]);
 
+  // Analysis reads each sample's settled text, which catches up once typing pauses for a delay
+  // that grows with the text, so a keystroke in a long text doesn't re-run the analysis. A sample
+  // seen for the first time (load, new, split) settles at once.
+  let settled = $state.raw(new Map<number, string>());
+  const timers = new Map<number, ReturnType<typeof setTimeout>>();
+  // ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
+  const settleDelay = (chars: number) =>
+    chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600);
+  const settle = (id: number, text: string) => (settled = new Map(settled).set(id, text));
+  // The analysis blocks the page, so the message is painted first and cleared in the same update
+  // that shows the results. A text edited again meanwhile is left to its newer timer.
+  let analysing = $state(false);
+  function settleAfterPaint(id: number, text: string) {
+    analysing = true;
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (samples.find((s) => s.id === id)?.text === text) settle(id, text);
+        analysing = false;
+      }),
+    );
+  }
+  $effect(() => {
+    const ids = new Set<number>();
+    for (const { id, text } of samples) {
+      ids.add(id);
+      clearTimeout(timers.get(id));
+      const was = untrack(() => settled.get(id));
+      if (was === text) continue;
+      const wait = was === undefined ? 0 : settleDelay(text.length);
+      if (wait) timers.set(id, setTimeout(() => settleAfterPaint(id, text), wait));
+      else untrack(() => settle(id, text));
+    }
+    untrack(() => {
+      if ([...settled.keys()].some((id) => !ids.has(id)))
+        settled = new Map([...settled].filter(([id]) => ids.has(id)));
+    });
+  });
+  const analysed = (s: Sample) => settled.get(s.id) ?? s.text;
+
   // Keyed by text, so an edit re-measures only the sample whose text changed.
   let measureCache = new Map<string, Measured>();
   const measured = $derived.by(() => {
     const next = new Map<string, Measured>();
     const out = samples.map((s) => {
-      const m = measureCache.get(s.text) ?? measure(s.text);
-      next.set(s.text, m);
-      return { ...s, m };
+      const text = analysed(s);
+      const m = measureCache.get(text) ?? measure(text);
+      next.set(text, m);
+      return { ...s, text, m };
     });
     measureCache = next;
     return out;
@@ -226,9 +268,10 @@
     const byAuthor = new Map<string, { label: string; toks: string[] }[]>();
     for (const s of samples) {
       const a = s.author.trim();
-      if (!s.on || !a || !s.text.trim()) continue;
-      const toks = tokenCache.get(s.text) ?? tokens(s.text);
-      next.set(s.text, toks);
+      const text = analysed(s);
+      if (!s.on || !a || !text.trim()) continue;
+      const toks = tokenCache.get(text) ?? tokens(text);
+      next.set(text, toks);
       byAuthor.set(a, [...(byAuthor.get(a) ?? []), { label: s.name, toks }]);
     }
     tokenCache = next;
@@ -442,6 +485,7 @@
           autocomplete="off"
           placeholder="Paste a text of 100 words or more, or drop .txt files here."
         ></textarea>
+        <p class="count status" role="status">{analysing ? "Running analytics…" : ""}</p>
         {#if parts.length > 1}
           <p class="count">
             This holds {parts.length} texts marked with "---" lines.
@@ -651,6 +695,11 @@
     background: var(--color-surface);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
+  }
+
+  /* Holds its line while empty, so the message appearing doesn't shift the page. */
+  .status {
+    min-block-size: 1lh;
   }
 
   textarea {
