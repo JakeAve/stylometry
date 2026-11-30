@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { FEATURE_IDS, type Features } from "./features";
-import { type Reference, sourceTypes, typeMeans, zScore } from "./reference";
+import { cosineDelta, type Reference, sourceTypes, typeMeans, zScore } from "./reference";
 
 const features = Object.fromEntries(
   FEATURE_IDS.map((id) => [id, { mean: 10, std: 2 }]),
@@ -47,5 +47,14 @@ describe("reference helpers", () => {
 
   it("loads the real reference with its present types", () => {
     expect(sourceTypes().length).toBeGreaterThan(0);
+  });
+});
+
+describe("cosineDelta", () => {
+  it("is 0 for the same direction, 2 for opposite, and skips nulls", () => {
+    expect(cosineDelta([1, 2, null], [2, 4, 9])).toBeCloseTo(0);
+    expect(cosineDelta([1, -1], [-1, 1])).toBeCloseTo(2);
+    expect(cosineDelta([1, 0], [0, 1])).toBeCloseTo(1);
+    expect(cosineDelta([null, 1], [1, null])).toBeNull();
   });
 });

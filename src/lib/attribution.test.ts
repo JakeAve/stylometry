@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vite-plus/test";
+import {
+  candidatesFrom,
+  fit,
+  leaveOneOut,
+  markers,
+  nearest,
+  position,
+  splitTexts,
+  tokens,
+  wordCounts,
+  type KnownText,
+} from "./attribution";
+
+const vocab = ["upon", "whilst", "the"];
+const sample = (author: string, text: string): KnownText => ({
+  label: author,
+  author,
+  ...wordCounts(text, vocab),
+});
+// Hamilton says "upon", Madison "whilst"; "the" is shared and should not separate them.
+const samples = [
+  sample("H", "Upon the hill upon the road and the rest."),
+  sample("H", "We rely upon the people upon the whole for the rest."),
+  sample("H", "Upon reflection the plan upon the table is the one."),
+  sample("M", "Whilst the hill stands whilst the road and the rest."),
+  sample("M", "We wait whilst the people talk whilst the rest look on."),
+  sample("M", "Whilst reflecting the plan whilst at the table is the one."),
+];
+
+describe("attribution", () => {
+  it("counts vocabulary words case-blind against all words", () => {
+    expect(wordCounts("Upon the THE whilst, upon it.", vocab)).toEqual({
+      words: 6,
+      counts: [2, 1, 2],
+    });
+  });
+
+  it("gives an upon-heavy text to H and a whilst-heavy one to M", () => {
+    const m = fit(samples);
+    expect(nearest(m, wordCounts("They rest upon the matter upon the hill.", vocab))).toBe("H");
+    expect(nearest(m, wordCounts("They rest whilst the matter waits whilst.", vocab))).toBe("M");
+    expect(position(m, wordCounts("upon upon the", vocab))).toBeGreaterThan(0);
+    expect(position(m, wordCounts("whilst whilst the", vocab))).toBeLessThan(0);
+  });
+
+  it("ranks the separating words above the shared one", () => {
+    expect(markers(fit(samples), 3).at(-1)).toBe(2);
+  });
+
+  it("gets every known text right when held out", () => {
+    expect(leaveOneOut(samples)).toEqual({ correct: 6, total: 6 });
+  });
+});
+
+describe("known texts", () => {
+  it("splits a block on --- lines, keeping labels and dropping empty parts", () => {
+    expect(splitTexts("--- No. 1\nFirst text.\n---\n\n--- \nThird.")).toEqual([
+      { label: "No. 1", text: "\nFirst text.\n" },
+      { label: "Text 2", text: "\nThird." },
+    ]);
+    expect(splitTexts("Just one text.")).toEqual([{ label: "Text 1", text: "Just one text." }]);
+  });
+
+  it("builds the vocabulary from the known texts' most frequent words", () => {
+    const c = candidatesFrom(
+      [
+        { author: "H", texts: [{ label: "a", toks: tokens("upon upon the the the") }] },
+        { author: "M", texts: [{ label: "b", toks: tokens("whilst the") }] },
+      ],
+      2,
+    );
+    expect(c.vocab).toEqual(["the", "upon"]);
+    expect(c.texts[1]).toEqual({ label: "b", author: "M", words: 2, counts: [1, 0] });
+  });
+});

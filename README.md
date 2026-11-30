@@ -234,6 +234,40 @@ Delta on most-frequent words with PCA is the standard toolkit for authorship
 within one genre (R `stylo` is the reference tool). Using it as a register
 map is off-label, so the calibration above is the only real validation.
 
+## Several texts and attribution
+
+Up to four texts share the radar, one polygon each, with a pairwise
+**Cosine Delta** table on their eight radar z-scores. The radar measures
+register, so two chapters of one novel land together and a magazine article
+lands far off, but two authors writing the same kind of prose overlap.
+
+**Attribution** is a separate panel, the same-genre Delta setup this README
+calls the standard toolkit. The user supplies candidate authors, each with
+known texts (pasted with a `--- label` line before each, or loaded as `.txt`
+files), and the texts above are compared with them. Everything is computed
+in the page:
+
+- **Words:** the 100 most frequent words across the known texts, topic words
+  included. Not the fixed function-word list: among same-genre texts the
+  batch's own most frequent words are standard (`stylo`'s default), and in a
+  Federalist test 100 did best (50/65 known papers, against 46/65 for the
+  213-word list; 500 fell to 40 as topic words took over).
+- **Scores:** rate per 1,000 words, z-scored across the known texts; each
+  author's centroid is the mean of their z-vectors.
+- **Distance:** Cosine Delta from a text to each centroid.
+- **Views:** a strip plot along the line between two chosen authors (known
+  texts as small dots, one row per author), the 15 words whose centroids sit
+  furthest apart as a circle grid (area = rate), and a verdict table.
+- **Track record:** leave-one-out over the known texts, shown with every
+  verdict, so a weak setup reads as weak.
+
+Checks so far: the disputed Federalist papers go to Madison, as in Mosteller
+& Wallace (1964), with _upon, on, there, by, an_ among the top markers. Genre
+beats author when the candidates' known texts differ in genre: with Joseph
+Smith's revelations against Brigham Young's sermons, Young's own revelation
+(D&C 136) is assigned to Smith. Known texts must match the disputed text's
+genre, or the verdict measures genre.
+
 ## Known confounds
 
 - **KJV punctuation** was revised across printings, and the 1769 Oxford

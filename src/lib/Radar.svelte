@@ -1,12 +1,16 @@
 <script lang="ts">
   import { radarPoints } from "./radar";
 
+  // `slot` picks the series colour (1–4) and stays with the text, not its position in the list.
+  export type Series = { label: string; slot: number; zs: (number | null)[] };
+
   type Props = {
-    axes: { label: string; z: number | null }[];
+    axes: string[];
+    series: Series[];
     overlay?: (number | null)[];
     overlayLabel?: string;
   };
-  let { axes, overlay, overlayLabel }: Props = $props();
+  let { axes, series, overlay, overlayLabel }: Props = $props();
 
   const R = 130;
   const RINGS = [-2, 0, 2];
@@ -15,19 +19,21 @@
       .map((p) => `${p.x},${p.y}`)
       .join(" ");
 
-  const zs = $derived(axes.map((a) => a.z));
   const spokes = $derived(radarPoints(Array(axes.length).fill(3), R));
   const labels = $derived(radarPoints(Array(axes.length).fill(3), R + 12));
+  const missing = $derived(axes.map((_, i) => series.some((s) => s.zs[i] === null)));
 
   const summary = $derived.by(() => {
-    const unusual = axes
-      .filter((a): a is { label: string; z: number } => a.z !== null)
-      .sort((a, b) => Math.abs(b.z) - Math.abs(a.z))
-      .slice(0, 2)
-      .map((a) => `${a.label} (z ${a.z > 0 ? "+" : ""}${a.z.toFixed(1)})`);
-    return unusual.length
-      ? `Style radar. Most unusual axes: ${unusual.join(", ")}.`
-      : "Style radar. Not enough text for any axis.";
+    const parts = series.map((s) => {
+      const unusual = s.zs
+        .map((z, i) => ({ label: axes[i], z }))
+        .filter((a): a is { label: string; z: number } => a.z !== null)
+        .sort((a, b) => Math.abs(b.z) - Math.abs(a.z))
+        .slice(0, 2)
+        .map((a) => `${a.label} (z ${a.z > 0 ? "+" : ""}${a.z.toFixed(1)})`);
+      return `${s.label}: ${unusual.join(", ") || "not enough text"}`;
+    });
+    return `Style radar. Most unusual axes. ${parts.join("; ")}.`;
   });
 
   const anchor = (x: number) => (Math.abs(x) < 1 ? "middle" : x > 0 ? "start" : "end");
@@ -47,8 +53,12 @@
     {#if overlay}
       <polygon class="overlay" points={path(overlay)} />
     {/if}
-    <polygon class="text" points={path(zs)} />
-    {#each axes as a, i (a.label)}
+    {#each series as s (s.slot)}
+      <polygon class="text" style:--c="var(--series-{s.slot})" points={path(s.zs)}>
+        <title>{s.label}</title>
+      </polygon>
+    {/each}
+    {#each axes as label, i (label)}
       {@const p = labels[i]}
       <text
         class="label"
@@ -57,18 +67,19 @@
         text-anchor={anchor(p.x)}
         dominant-baseline={p.y < -R ? "auto" : p.y > R ? "hanging" : "middle"}
       >
-        {a.label}
-        {#if a.z === null}<tspan class="missing" x={p.x} dy="1.2em">not enough text</tspan>{/if}
+        {label}
+        {#if missing[i]}<tspan class="missing" x={p.x} dy="1.2em">not enough text</tspan>{/if}
       </text>
     {/each}
   </svg>
-  {#if overlay}
-    <figcaption>
-      <span class="key text-key"></span> This text
-      <span class="key overlay-key"></span>
-      {overlayLabel} mean
-    </figcaption>
-  {/if}
+  <figcaption>
+    {#each series as s (s.slot)}
+      <span><span class="key" style:--c="var(--series-{s.slot})"></span>{s.label}</span>
+    {/each}
+    {#if overlay}
+      <span><span class="key overlay-key"></span>{overlayLabel} mean</span>
+    {/if}
+  </figcaption>
 </figure>
 
 <style>
@@ -94,10 +105,11 @@
   }
 
   .text {
-    fill: var(--color-accent);
+    fill: var(--c);
     fill-opacity: var(--chart-fill-opacity);
-    stroke: var(--color-accent);
+    stroke: var(--c);
     stroke-width: var(--chart-stroke);
+    stroke-linejoin: round;
   }
 
   .overlay {
@@ -120,8 +132,9 @@
 
   figcaption {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-4);
     justify-content: center;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
@@ -130,11 +143,12 @@
   .key {
     display: inline-block;
     width: var(--space-5);
-    border-top: var(--chart-stroke) solid var(--color-accent);
+    margin-right: var(--space-2);
+    vertical-align: middle;
+    border-top: var(--chart-stroke) solid var(--c);
   }
 
   .overlay-key {
-    margin-left: var(--space-3);
     border-top-style: dashed;
     border-top-color: var(--color-text);
   }

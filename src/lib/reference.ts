@@ -45,3 +45,18 @@ export function typeMeans(ref = reference): Record<SourceType, Features> {
   }
   return out;
 }
+
+// Cosine Delta (1 − cosine similarity) between two z-vectors, over the positions both have; 0 is the same direction, 2 opposite.
+export function cosineDelta(a: (number | null)[], b: (number | null)[]): number | null {
+  let dot = 0;
+  let na = 0;
+  let nb = 0;
+  a.forEach((x, i) => {
+    const y = b[i];
+    if (x === null || y === null) return;
+    dot += x * y;
+    na += x * x;
+    nb += y * y;
+  });
+  return na && nb ? 1 - dot / Math.sqrt(na * nb) : null;
+}

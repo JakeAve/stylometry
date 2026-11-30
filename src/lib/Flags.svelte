@@ -2,7 +2,7 @@
   import { FEATURE_LABELS, FLAGS, type Features } from "./features";
   import { SOURCE_LABELS, sourceTypes, typeMeans } from "./reference";
 
-  let { values }: { values: Features } = $props();
+  let { texts }: { texts: { label: string; values: Features }[] } = $props();
 
   const types = sourceTypes();
   const means = typeMeans();
@@ -17,7 +17,7 @@
       <thead>
         <tr>
           <th scope="col">Flag</th>
-          <th scope="col">This text</th>
+          {#each texts as t, i (i)}<th scope="col" class="own">{t.label}</th>{/each}
           {#each types as t (t)}<th scope="col">{SOURCE_LABELS[t]}</th>{/each}
         </tr>
       </thead>
@@ -25,7 +25,7 @@
         {#each FLAGS as id (id)}
           <tr>
             <th scope="row">{FEATURE_LABELS[id]}</th>
-            <td class="own">{rate(values[id])}</td>
+            {#each texts as t, i (i)}<td class="own">{rate(t.values[id])}</td>{/each}
             {#each types as t (t)}<td>{rate(means[t][id])}</td>{/each}
           </tr>
         {/each}
