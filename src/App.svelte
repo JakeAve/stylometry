@@ -717,6 +717,7 @@
       <Attribution
         {candidates}
         texts={disputed.map((e) => ({ id: e.id, label: e.name, slot: slotOf(`s:${e.id}`), text: e.text }))}
+        authorSlot={(a) => slotOf(`a:${a}`)}
       />
     </section>
   {/if}

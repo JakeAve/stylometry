@@ -95,12 +95,17 @@ export function position(m: Model, c: Counts, a = 0, b = 1): number {
   return 1 - (cosineDelta(zs(m, c), axis) ?? 1);
 }
 
-// Refit without each known text in turn and check it is given back to its author.
-export function leaveOneOut(texts: KnownText[]): { correct: number; total: number } {
-  const correct = texts.filter(
-    (p) => nearest(fit(texts.filter((o) => o !== p)), p) === p.author,
-  ).length;
-  return { correct, total: texts.length };
+// Refit without each known text in turn and check it is given back to its author;
+// `misses` are the ones that are not, with the author they went to.
+export function leaveOneOut(texts: KnownText[]): {
+  correct: number;
+  total: number;
+  misses: { index: number; to: string }[];
+} {
+  const misses = texts
+    .map((p, index) => ({ index, to: nearest(fit(texts.filter((o) => o !== p)), p) }))
+    .filter((m) => m.to !== texts[m.index].author);
+  return { correct: texts.length - misses.length, total: texts.length, misses };
 }
 
 // Vocabulary indices whose author centroids sit furthest apart, in z units.
