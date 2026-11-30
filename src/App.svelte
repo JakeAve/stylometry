@@ -27,59 +27,90 @@
   const types = sourceTypes();
   const means = typeMeans();
 
-  type Entry = { slot: number; name: string; text: string };
-  let entries = $state<Entry[]>([{ slot: 1, name: "Text 1", text: "" }]);
+  // One kind of writing sample. An author makes it a known text for attribution; without one it is
+  // a text to attribute. `slot` is its colour on the radar, 0 when not plotted; `hidden` keeps the
+  // slot but leaves its shape off the radar.
+  type Sample = {
+    id: number;
+    name: string;
+    author: string;
+    text: string;
+    on: boolean;
+    slot: number;
+    hidden: boolean;
+  };
+  let nextId = 1;
+  const freeSlot = () => SLOTS.find((n) => !samples.some((s) => s.on && s.slot === n)) ?? 0;
+  function make(name = "", text = "", author = ""): Sample {
+    const id = nextId++;
+    return { id, name: name || `Text ${id}`, author, text, on: true, slot: freeSlot(), hidden: false };
+  }
+  let samples = $state<Sample[]>([]);
+  samples.push(make());
   let overlayType = $state<SourceType | "">("");
+  let selId = $state(1);
+  const current = $derived(samples.find((s) => s.id === selId));
 
-  // Candidate authors for attribution, each with a block of known texts.
-  type Known = { name: string; text: string };
-  let known = $state<Known[]>([
-    { name: "Author A", text: "" },
-    { name: "Author B", text: "" },
-  ]);
-
-  // The one editor shows whichever text or author is selected.
-  type Selection = { kind: "text" | "author"; i: number };
-  let sel = $state<Selection>({ kind: "text", i: 0 });
-  const current = $derived(sel.kind === "text" ? entries[sel.i] : known[sel.i]);
-
-  function add() {
-    const slot = SLOTS.find((n) => !entries.some((e) => e.slot === n))!;
-    entries.push({ slot, name: `Text ${slot}`, text: "" });
-    sel = { kind: "text", i: entries.length - 1 };
+  function add(name = "", text = "", author = "") {
+    const s = make(name, text, author);
+    samples.push(s);
+    selId = s.id;
   }
 
-  function addAuthor() {
-    known.push({ name: `Author ${String.fromCharCode(65 + known.length)}`, text: "" });
-    sel = { kind: "author", i: known.length - 1 };
+  function remove(id: number) {
+    const i = samples.findIndex((s) => s.id === id);
+    samples.splice(i, 1);
+    if (selId === id) selId = samples[Math.min(i, samples.length - 1)]?.id ?? 0;
   }
 
-  function remove() {
-    (sel.kind === "text" ? entries : known).splice(sel.i, 1);
-    sel = { kind: "text", i: 0 };
+  function toggleOn(s: Sample) {
+    s.on = !s.on;
+    s.slot = s.on ? freeSlot() : 0;
   }
 
-  // A text takes one file, named after it if it still has its default name; an author collects
-  // every file as another known text.
+  function togglePlot(s: Sample) {
+    s.slot = s.slot ? 0 : freeSlot();
+    s.hidden = false;
+  }
+
+  // Every file becomes its own sample; the selected sample takes the first if it is still empty.
   async function load(files: FileList | null | undefined) {
     if (!files?.length) return;
-    if (sel.kind === "text") {
-      const e = entries[sel.i];
-      e.text = await files[0].text();
-      if (/^Text \d+$/.test(e.name)) e.name = files[0].name.replace(/\.txt$/i, "");
-    } else {
-      const k = known[sel.i];
-      for (const f of files) k.text += `${k.text.trim() ? "\n\n" : ""}--- ${f.name}\n\n${await f.text()}`;
+    const author = current?.author ?? "";
+    for (const f of files) {
+      const name = f.name.replace(/\.txt$/i, "");
+      const text = await f.text();
+      if (current && !current.text.trim()) {
+        current.text = text;
+        if (/^Text \d+$/.test(current.name)) current.name = name;
+      } else add(name, text, author);
     }
   }
 
-  const measured = $derived(entries.map((e) => ({ ...e, m: measure(e.text) })));
+  // A block with "--- Title" lines splits into one sample per text, keeping the author.
+  const parts = $derived(current ? splitTexts(current.text) : []);
+  function split() {
+    if (!current) return;
+    const { author, id } = current;
+    const i = samples.indexOf(current);
+    const pieces = parts;
+    remove(id);
+    // One at a time, so each sees the radar slots taken by the ones before it.
+    pieces.forEach((p, k) => samples.splice(i + k, 0, make(p.label, p.text, author)));
+    selId = samples[i].id;
+  }
+
+  const authors = $derived([...new Set(samples.map((s) => s.author.trim()).filter(Boolean))]);
+
+  const measured = $derived(samples.map((s) => ({ ...s, m: measure(s.text) })));
   const shown = $derived(
     measured
-      .filter((e) => e.m.words >= MIN_WORDS)
+      .filter((e) => e.on && e.slot && e.m.words >= MIN_WORDS)
       .map((e) => ({ ...e, zs: AXES.map((id) => zScore(id, e.m.values[id])) })),
   );
-  const series = $derived(shown.map((e) => ({ label: e.name, slot: e.slot, zs: e.zs })));
+  const plottable = $derived(measured.filter((e) => e.on && e.m.words >= MIN_WORDS));
+  const byId = (id: number) => samples.find((s) => s.id === id)!;
+  const series = $derived(shown.filter((e) => !e.hidden).map((e) => ({ label: e.name, slot: e.slot, zs: e.zs })));
   const overlay = $derived(
     overlayType ? AXES.map((id) => zScore(id, means[overlayType as SourceType][id])) : undefined,
   );
@@ -87,28 +118,26 @@
     AXES.flatMap((id) => (id === "involvement" ? [id, "involvementUnquoted" as const] : [id])),
   );
 
-  // Reads only each block's text, so renaming an author doesn't redo it; the cache keeps an edit
-  // from re-tokenizing every other known text.
+  // Reads only each sample's text, so renaming doesn't redo it; the cache keeps an edit from
+  // re-tokenizing every other known text.
   let tokenCache = new Map<string, string[]>();
-  const knownTexts = $derived.by(() => {
+  const ready = $derived.by(() => {
     const next = new Map<string, string[]>();
-    const out = known.map((k) =>
-      splitTexts(k.text).map((p) => {
-        const toks = tokenCache.get(p.text) ?? tokens(p.text);
-        next.set(p.text, toks);
-        return { label: p.label, toks };
-      }),
-    );
+    const byAuthor = new Map<string, { label: string; toks: string[] }[]>();
+    for (const s of samples) {
+      const a = s.author.trim();
+      if (!s.on || !a || !s.text.trim()) continue;
+      const toks = tokenCache.get(s.text) ?? tokens(s.text);
+      next.set(s.text, toks);
+      byAuthor.set(a, [...(byAuthor.get(a) ?? []), { label: s.name, toks }]);
+    }
     tokenCache = next;
-    return out;
+    return [...byAuthor].map(([author, texts]) => ({ author, texts }));
   });
-  const ready = $derived(
-    known
-      .map((k, i) => ({ author: k.name.trim() || `Author ${i + 1}`, texts: knownTexts[i] }))
-      .filter((a) => a.texts.length >= 2),
-  );
-  const candidates = $derived(
-    new Set(ready.map((a) => a.author)).size >= 2 ? candidatesFrom(ready) : null,
+  const enough = $derived(ready.filter((a) => a.texts.length >= 2));
+  const candidates = $derived(enough.length >= 2 ? candidatesFrom(enough) : null);
+  const disputed = $derived(
+    measured.filter((e) => e.on && !e.author.trim() && e.m.words >= MIN_WORDS),
   );
 
   const fmt = (v: number | null, digits: number) => (v === null ? "not enough text" : v.toFixed(digits));
@@ -122,93 +151,149 @@
     is sent or saved.
   </p>
 
-  <section class="inputs" aria-label="Inputs">
-    <div class="group" role="group" aria-label="Texts">
-      <span class="group-label">Texts</span>
-      {#each measured as e, i (e.slot)}
-        <button
-          type="button"
-          class="chip"
-          aria-pressed={sel.kind === "text" && sel.i === i}
-          onclick={() => (sel = { kind: "text", i })}
-        >
-          <span class="key" style:--c="var(--series-{e.slot})"></span>{e.name}
-          <span class="meta" class:warn={e.m.words < MIN_WORDS}>
-            {#if e.m.words < MIN_WORDS}needs 100 words{:else}{e.m.words.toLocaleString()} words{#if e.m.words < CONFIDENT_WORDS},
-                low confidence{/if}{/if}
-          </span>
-        </button>
-      {/each}
-      {#if entries.length < SLOTS.length}
-        <button type="button" class="chip add" onclick={add}>+ Text</button>
-      {/if}
+  <section class="inputs" aria-label="Writing samples">
+    <div class="scroll list">
+      <table class="samples">
+        <caption>
+          Writing samples. Tick the ones to analyse; up to {SLOTS.length} go on the radar. Give a
+          sample an author to use it as a known text for attribution.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <input
+                type="checkbox"
+                aria-label="Analyse all"
+                checked={samples.length > 0 && samples.every((s) => s.on)}
+                indeterminate={samples.some((s) => s.on) && !samples.every((s) => s.on)}
+                onchange={(ev) => {
+                  const on = ev.currentTarget.checked;
+                  for (const s of samples) if (s.on !== on) toggleOn(s);
+                }}
+              />
+            </th>
+            <th scope="col">Radar</th>
+            <th scope="col">Name</th>
+            <th scope="col">Author</th>
+            <th scope="col">Words</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each measured as e, i (e.id)}
+            {@const s = samples[i]}
+            <tr class:selected={e.id === selId} class:off={!e.on} onclick={() => (selId = e.id)}>
+              <td>
+                <input
+                  type="checkbox"
+                  aria-label="Analyse {e.name}"
+                  checked={e.on}
+                  onclick={(ev) => ev.stopPropagation()}
+                  onchange={() => toggleOn(s)}
+                />
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="plot"
+                  aria-label="Plot {e.name} on the radar"
+                  aria-pressed={!!e.slot}
+                  disabled={!e.on || (!e.slot && !freeSlot())}
+                  title={!e.slot && e.on && !freeSlot() ? `The radar holds ${SLOTS.length}` : undefined}
+                  onclick={(ev) => {
+                    ev.stopPropagation();
+                    togglePlot(s);
+                  }}
+                >
+                  <span class="key" style:--c={e.slot ? `var(--series-${e.slot})` : "transparent"}
+                  ></span>
+                </button>
+              </td>
+              <th scope="row">
+                <button type="button" class="link" aria-pressed={e.id === selId}>{e.name}</button>
+              </th>
+              <td class="author">{e.author.trim() || "unknown"}</td>
+              <td class="words" class:warn={e.m.words < MIN_WORDS && !e.author.trim()}>
+                {e.m.words.toLocaleString()}{#if !e.author.trim() && e.m.words < MIN_WORDS}
+                  <span class="unit">needs {MIN_WORDS}</span>{:else if e.m.words < CONFIDENT_WORDS && e.m.words}
+                  <span class="unit">low confidence</span>{/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
     </div>
-    <div class="group" role="group" aria-label="Known authors">
-      <span class="group-label">Known authors <span class="meta">optional</span></span>
-      {#each known as k, i (i)}
-        {@const n = knownTexts[i].length}
-        <button
-          type="button"
-          class="chip"
-          aria-pressed={sel.kind === "author" && sel.i === i}
-          onclick={() => (sel = { kind: "author", i })}
-        >
-          {k.name}
-          <span class="meta" class:warn={n === 1}>{n < 2 && n ? "needs 2 texts" : `${n} texts`}</span>
-        </button>
-      {/each}
-      <button type="button" class="chip add" onclick={addAuthor}>+ Author</button>
+    <div class="actions">
+      <button type="button" class="add" onclick={() => add()}>+ Sample</button>
+      <label class="file">
+        Add files
+        <input
+          type="file"
+          accept=".txt,text/plain"
+          multiple
+          onchange={async (ev) => {
+            const input = ev.currentTarget;
+            await load(input.files);
+            input.value = "";
+          }}
+        />
+      </label>
+      <span class="count">
+        {samples.filter((s) => s.on).length} of {samples.length} analysed · {shown.length} on the radar
+      </span>
     </div>
 
-    <div
-      class="editor"
-      role="group"
-      aria-label="Edit {current.name}"
-      ondragover={(ev) => ev.preventDefault()}
-      ondrop={(ev) => {
-        ev.preventDefault();
-        load(ev.dataTransfer?.files);
-      }}
-    >
-      <div class="entry-head">
-        {#if sel.kind === "text"}
-          <span class="key" style:--c="var(--series-{entries[sel.i].slot})"></span>
-        {/if}
-        <input aria-label="Name" bind:value={current.name} autocomplete="off" />
-        <label class="file">
-          {sel.kind === "text" ? "Load file" : "Add files"}
+    {#if current}
+      <div
+        class="editor"
+        role="group"
+        aria-label="Edit {current.name}"
+        ondragover={(ev) => ev.preventDefault()}
+        ondrop={(ev) => {
+          ev.preventDefault();
+          load(ev.dataTransfer?.files);
+        }}
+      >
+        <div class="entry-head">
+          {#if current.slot}<span class="key" style:--c="var(--series-{current.slot})"></span>{/if}
+          <input aria-label="Name" bind:value={current.name} autocomplete="off" />
           <input
-            type="file"
-            accept=".txt,text/plain"
-            multiple={sel.kind === "author"}
-            onchange={async (ev) => {
-              const input = ev.currentTarget;
-              await load(input.files);
-              input.value = "";
-            }}
+            class="author-input"
+            aria-label="Author"
+            placeholder="Author (optional)"
+            list="authors"
+            bind:value={current.author}
+            autocomplete="off"
           />
-        </label>
-        {#if (sel.kind === "text" ? entries : known).length > (sel.kind === "text" ? 1 : 2)}
-          <button type="button" class="quiet" onclick={remove}>Remove</button>
+          <button type="button" class="quiet" onclick={() => remove(current.id)}>Remove</button>
+        </div>
+        <textarea
+          aria-label="{current.name} text"
+          bind:value={current.text}
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste a text of 100 words or more, or drop .txt files here."
+        ></textarea>
+        {#if parts.length > 1}
+          <p class="count">
+            This holds {parts.length} texts marked with "---" lines.
+            <button type="button" class="quiet" onclick={split}>Split into {parts.length} samples</button>
+          </p>
         {/if}
       </div>
-      <textarea
-        aria-label="{current.name} text"
-        bind:value={current.text}
-        rows="8"
-        spellcheck="false"
-        autocomplete="off"
-        placeholder={sel.kind === "text"
-          ? "Paste a text of 100 words or more, or drop a .txt file here."
-          : "Paste two or more known texts by this author, each starting with a line like\n--- Title\nor drop .txt files here."}
-      ></textarea>
-    </div>
-    {#if !candidates && knownTexts.some((t) => t.length)}
-      <p class="count">Attribution needs two differently named authors with two or more texts each.</p>
+    {/if}
+    <datalist id="authors">
+      {#each authors as a (a)}<option value={a}></option>{/each}
+    </datalist>
+    {#if !candidates && ready.length}
+      <p class="count">
+        Attribution needs two authors with two or more ticked samples each{#if !disputed.length},
+          and a ticked sample with no author to attribute{/if}.
+      </p>
     {/if}
   </section>
 
-  {#if shown.length}
+  {#if plottable.length}
     <section aria-labelledby="radar-title">
       <div class="radar-head">
         <h2 id="radar-title">Style radar</h2>
@@ -226,6 +311,44 @@
         {overlay}
         overlayLabel={overlayType ? SOURCE_LABELS[overlayType] : undefined}
       />
+      <div class="on-radar" role="group" aria-label="On the radar">
+        {#each shown as e (e.id)}
+          <span class="chip" class:hidden={e.hidden}>
+            <button
+              type="button"
+              aria-label="Show {e.name}"
+              aria-pressed={!e.hidden}
+              onclick={() => (byId(e.id).hidden = !e.hidden)}
+            >
+              <span class="key" style:--c="var(--series-{e.slot})"></span>{e.name}
+            </button>
+            <button
+              type="button"
+              class="remove"
+              aria-label="Take {e.name} off the radar"
+              onclick={() => togglePlot(byId(e.id))}>×</button
+            >
+          </span>
+        {/each}
+        {#if plottable.length > shown.length}
+          <select
+            aria-label="Add a sample to the radar"
+            disabled={!freeSlot()}
+            value=""
+            onchange={(ev) => {
+              togglePlot(byId(+ev.currentTarget.value));
+              ev.currentTarget.value = "";
+            }}
+          >
+            <option value="">
+              {freeSlot() ? "+ Add to radar" : `Radar full (${SLOTS.length})`}
+            </option>
+            {#each plottable.filter((e) => !e.slot) as e (e.id)}
+              <option value={e.id}>{e.name}{e.author.trim() ? ` · ${e.author}` : ""}</option>
+            {/each}
+          </select>
+        {/if}
+      </div>
 
       <details>
         <summary>Details</summary>
@@ -238,7 +361,7 @@
           <thead>
             <tr>
               <th scope="col">Axis</th>
-              {#each shown as e (e.slot)}<th scope="col">{e.name}</th>{/each}
+              {#each shown as e (e.id)}<th scope="col">{e.name}</th>{/each}
             </tr>
           </thead>
           <tbody>
@@ -248,7 +371,7 @@
                   {FEATURE_LABELS[id]}
                   <span class="unit">{UNITS[id] ?? "per 1,000 words"}</span>
                 </th>
-                {#each shown as e (e.slot)}
+                {#each shown as e (e.id)}
                   {@const v = e.m.values[id]}
                   <td>
                     {signed(zScore(id, v))}
@@ -271,14 +394,14 @@
             <thead>
               <tr>
                 <td></td>
-                {#each shown as e (e.slot)}<th scope="col">{e.name}</th>{/each}
+                {#each shown as e (e.id)}<th scope="col">{e.name}</th>{/each}
               </tr>
             </thead>
             <tbody>
-              {#each shown as a (a.slot)}
+              {#each shown as a (a.id)}
                 <tr>
                   <th scope="row">{a.name}</th>
-                  {#each shown as b (b.slot)}
+                  {#each shown as b (b.id)}
                     <td>{a === b ? "—" : fmt(cosineDelta(a.zs, b.zs), 2)}</td>
                   {/each}
                 </tr>
@@ -290,16 +413,19 @@
       </details>
     </section>
 
-    {#if candidates}
+  {/if}
+
+  {#if candidates && disputed.length}
     <section aria-labelledby="attribution-title">
       <h2 id="attribution-title">Attribution</h2>
-        <Attribution
-          {candidates}
-          texts={shown.map((e) => ({ label: e.name, slot: e.slot, text: e.text }))}
-        />
+      <Attribution
+        {candidates}
+        texts={disputed.map((e) => ({ id: e.id, label: e.name, slot: e.slot, text: e.text }))}
+      />
     </section>
-    {/if}
+  {/if}
 
+  {#if shown.length}
     <Flags texts={shown.map((e) => ({ label: e.name, slot: e.slot, values: e.m.values }))} />
   {/if}
 </main>
@@ -409,46 +535,12 @@
     gap: var(--space-3);
   }
 
-  .group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
 
-  .group-label {
-    flex-basis: 100%;
-    font-size: var(--text-sm);
-    font-weight: var(--weight-bold);
-  }
 
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-sm);
-    border-radius: var(--radius-lg);
-  }
 
-  .chip[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
-  }
 
-  .chip.add {
-    color: var(--color-text-muted);
-    border-style: dashed;
-  }
 
-  .meta {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-normal);
-    color: var(--color-text-muted);
-  }
 
-  .meta.warn {
-    color: var(--color-danger);
-  }
 
   .editor {
     display: grid;
@@ -555,5 +647,148 @@
   .unit {
     display: block;
     font-size: var(--text-xs);
+  }
+
+  .list {
+    max-height: var(--list-max-height);
+    overflow-y: auto;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .samples thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-bg);
+  }
+
+  .on-radar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--text-sm);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .chip button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: none;
+    background: none;
+    border-radius: var(--radius-lg);
+  }
+
+  .chip .remove {
+    padding-left: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .chip.hidden {
+    border-style: dashed;
+    color: var(--color-text-muted);
+  }
+
+  .chip.hidden .key {
+    opacity: 0.4;
+  }
+
+  .on-radar select {
+    margin-left: 0;
+    font-size: var(--text-sm);
+  }
+
+  .samples tbody tr {
+    cursor: pointer;
+  }
+
+  .samples tr.selected {
+    background: var(--color-surface);
+    box-shadow: inset var(--chart-stroke) 0 0 var(--color-accent);
+  }
+
+  .samples tr.off th,
+  .samples tr.off .author,
+  .samples tr.off .words {
+    color: var(--color-text-muted);
+  }
+
+  .samples td:first-child,
+  .samples td:nth-child(2),
+  .samples thead th:nth-child(-n + 2) {
+    width: 1%;
+    text-align: center;
+  }
+
+  .samples .author {
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .samples th:nth-child(3),
+  .samples thead th:nth-child(4) {
+    text-align: left;
+  }
+
+  .samples input[type="checkbox"] {
+    flex: none;
+    accent-color: var(--color-accent);
+  }
+
+  .samples .words.warn {
+    color: var(--color-danger);
+  }
+
+  button.plot {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2);
+  }
+
+  button.plot:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  button.plot[aria-pressed="false"] .key {
+    border-top-style: dashed;
+    border-top-color: var(--color-border);
+  }
+
+  button.link {
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .actions .count {
+    margin-left: auto;
+  }
+
+  button.add {
+    color: var(--color-text-muted);
+    border-style: dashed;
+    font-size: var(--text-sm);
+  }
+
+  .author-input {
+    font-weight: var(--weight-normal);
   }
 </style>
