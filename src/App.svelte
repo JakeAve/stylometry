@@ -110,7 +110,6 @@
     // An untouched new project isn't saved, so opening the page doesn't litter the database.
     if (!stored && !snap.some((s) => s.text.trim())) return;
     stored = true;
-    missing = false;
     pending = { key, name: projectName, updated: Date.now(), selId, samples: snap };
     clearTimeout(timer);
     timer = setTimeout(flush, 400);
@@ -223,8 +222,10 @@
 
   {#if missing}
     <p class="banner" role="status">
-      No project "{key}" is saved in this browser, so this is a new, empty one under that key.
-      Projects are kept in the browser that made them; a link opened elsewhere starts empty.
+      No project found.
+      <button type="button" onclick={() => (location.href = location.pathname)}>
+        Create a new one
+      </button>
     </p>
   {/if}
 
@@ -235,7 +236,7 @@
     </p>
   {/if}
 
-  <section class="inputs" aria-label="Writing samples" inert={taken} hidden={!loaded}>
+  <section class="inputs" aria-label="Writing samples" inert={taken} hidden={!loaded || missing}>
     <div class="scroll list">
       <table class="samples">
         <caption>
