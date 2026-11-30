@@ -159,11 +159,27 @@
     const s = make(name, text, author);
     samples.push(s);
     selId = s.id;
+    joinRadar([s]);
+  }
+
+  // A saved selection takes new texts that no author mean covers, while the radar has room.
+  function joinRadar(added: Sample[]) {
+    if (!radar) return;
+    const keys = radar.map((e) => e.key);
+    for (const s of added) {
+      const a = s.author.trim();
+      const covered = a && samples.some((o) => o.id !== s.id && o.on && o.author.trim() === a);
+      if (!covered && entries.length + keys.length - radar.length < CAP) keys.push(`s:${s.id}`);
+    }
+    radar = assignSlots(keys, radar);
   }
 
   function remove(id: number) {
     const i = samples.findIndex((s) => s.id === id);
     samples.splice(i, 1);
+    // Ids are reused after a reload, so a stale key would attach to a new sample.
+    if (radar) radar = radar.filter((e) => e.key !== `s:${id}`);
+    hidden = hidden.filter((k) => k !== `s:${id}`);
     if (selId === id) selId = samples[Math.min(i, samples.length - 1)]?.id ?? 0;
   }
 
@@ -202,7 +218,9 @@
     const i = samples.indexOf(current);
     const pieces = parts;
     remove(id);
-    samples.splice(i, 0, ...pieces.map((p) => make(p.label, p.text, author)));
+    const added = pieces.map((p) => make(p.label, p.text, author));
+    samples.splice(i, 0, ...added);
+    joinRadar(added);
     selId = samples[i].id;
   }
 
@@ -704,7 +722,7 @@
   {/if}
 
   {#if shown.length}
-    <Flags texts={shown.map((e) => ({ label: e.label, slot: e.slot, values: e.m.values }))} />
+    <Flags texts={shown.map((e) => ({ key: e.key, label: e.label, slot: e.slot, values: e.m.values }))} />
   {/if}
 </main>
 
