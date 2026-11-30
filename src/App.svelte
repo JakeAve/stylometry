@@ -52,11 +52,12 @@
 
   // The project lives in IndexedDB under the `?p=` key; this tab saves only while it holds the
   // project's lock, so two tabs on one project can't overwrite each other.
-  const key = projectKey();
+  const { key, asked } = projectKey();
   let projectName = "Untitled";
   let loaded = $state(false);
   let locked = $state(false);
   let taken = $state(false);
+  let missing = $state(false);
   let stored = false;
 
   async function restore() {
@@ -67,7 +68,10 @@
       samples = p.samples;
       selId = p.selId;
       stored = true;
-    } else if (!samples.length) samples.push(make());
+    } else if (!samples.length) {
+      missing = asked;
+      samples.push(make());
+    }
     loaded = true;
   }
 
@@ -106,6 +110,7 @@
     // An untouched new project isn't saved, so opening the page doesn't litter the database.
     if (!stored && !snap.some((s) => s.text.trim())) return;
     stored = true;
+    missing = false;
     pending = { key, name: projectName, updated: Date.now(), selId, samples: snap };
     clearTimeout(timer);
     timer = setTimeout(flush, 400);
@@ -212,6 +217,17 @@
     nothing leaves your computer; texts are saved in this browser.
   </p>
 
+  {#if !loaded}
+    <p class="loading" role="status">Loading project…</p>
+  {/if}
+
+  {#if missing}
+    <p class="banner" role="status">
+      No project "{key}" is saved in this browser, so this is a new, empty one under that key.
+      Projects are kept in the browser that made them; a link opened elsewhere starts empty.
+    </p>
+  {/if}
+
   {#if taken}
     <p class="banner" role="status">
       This project is open in another tab, so changes here aren't saved.
@@ -219,7 +235,7 @@
     </p>
   {/if}
 
-  <section class="inputs" aria-label="Writing samples" inert={taken}>
+  <section class="inputs" aria-label="Writing samples" inert={taken} hidden={!loaded}>
     <div class="scroll list">
       <table class="samples">
         <caption>
@@ -597,6 +613,18 @@
 
 
 
+
+  /* Shown only if loading is slow enough to notice. */
+  .loading {
+    color: var(--color-text-muted);
+    animation: appear 0s 300ms both;
+  }
+
+  @keyframes appear {
+    from {
+      visibility: hidden;
+    }
+  }
 
   .banner {
     padding: var(--space-2) var(--space-3);

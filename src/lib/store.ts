@@ -48,15 +48,15 @@ export const getProject = (key: string) => run<Project | undefined>("readonly", 
 export const putProject = (p: Project) => run("readwrite", (s) => s.put(p));
 
 // The project key in the URL, adding a new one (without a history entry) when there is none.
-export function projectKey(): string {
+// `asked` is whether the URL named a key, so a key with no saved project can be reported.
+export function projectKey(): { key: string; asked: boolean } {
   const url = new URL(location.href);
-  let key = url.searchParams.get("p");
-  if (!key) {
-    key = crypto.randomUUID().slice(0, 8);
-    url.searchParams.set("p", key);
-    history.replaceState(null, "", url);
-  }
-  return key;
+  const asked = url.searchParams.get("p");
+  if (asked) return { key: asked, asked: true };
+  const key = crypto.randomUUID().slice(0, 8);
+  url.searchParams.set("p", key);
+  history.replaceState(null, "", url);
+  return { key, asked: false };
 }
 
 // The next free sample id; ids must not collide with restored ones.
