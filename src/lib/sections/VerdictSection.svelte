@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Attribution from "../Attribution.svelte";
+  import StripPlot from "../charts/StripPlot.svelte";
+  import TrackRecord from "../charts/TrackRecord.svelte";
+  import Verdict from "../charts/Verdict.svelte";
   import type { ProjectState } from "../project.svelte";
 
   let { p }: { p: ProjectState } = $props();
@@ -8,20 +10,19 @@
 <section id="verdict" aria-labelledby="verdict-section-title">
   <h2 id="verdict-section-title">Verdict</h2>
   <p class="hint">Who each text with no author sits with, and how far to trust it.</p>
-  {#if p.candidates && p.model && p.loo && p.disputed.length}
-    <Attribution
-      part="verdict"
-      candidates={p.candidates}
+  {#if p.candidates && p.model && p.loo && p.tested.length}
+    <Verdict model={p.model} vocab={p.candidates.vocab} tested={p.tested} loo={p.loo} />
+    <StripPlot
       model={p.model}
+      known={p.candidates.texts}
+      tested={p.tested}
       loo={p.loo}
+      colorOf={p.colorOf}
+    />
+    <TrackRecord
       known={p.enough}
-      texts={p.disputed.map((e) => ({
-        id: e.id,
-        label: e.name,
-        slot: p.slotOf(`s:${e.id}`),
-        text: e.text,
-      }))}
-      authorSlot={(a) => p.slotOf(`a:${a}`)}
+      current={p.candidates.vocab.length}
+      authors={p.model.authors.length}
     />
   {:else if !p.disputed.length}
     <p class="hint">

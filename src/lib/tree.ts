@@ -96,3 +96,19 @@ export function bootstrapTree(
   });
   return consensus(runs, counts.length);
 }
+
+// The leaves in the smallest group that holds `leaf` and at least one leaf `known` accepts: who a
+// text is grouped with. Empty when only the root holds them.
+export function neighbours(tree: Node, leaf: number, known: (leaf: number) => boolean): number[] {
+  const leaves = (n: Node): number[] =>
+    n.leaf !== undefined ? [n.leaf] : n.children.flatMap(leaves);
+  const path: Node[] = [];
+  const find = (n: Node): boolean => n.leaf === leaf || (n.children.some(find) && !!path.push(n));
+  find(tree);
+  // `path` runs from the leaf's parent up to the root.
+  for (const n of path.slice(0, -1)) {
+    const others = leaves(n).filter((l) => l !== leaf && known(l));
+    if (others.length) return others;
+  }
+  return [];
+}

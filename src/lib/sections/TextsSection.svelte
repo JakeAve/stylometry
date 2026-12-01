@@ -89,7 +89,7 @@
           {/if}
           {#each p.isOpen(g) ? g.rows : [] as { e } (e.id)}
             {@const plotted = p.slotOf(`s:${e.id}`) > 0}
-            {@const slot = p.swatch(e)}
+            {@const swatch = p.swatch(e)}
             <tr class:selected={e.id === p.selId} class:off={!e.on} onclick={() => (p.selId = e.id)}>
               <td>
                 <input
@@ -115,7 +115,7 @@
                     p.togglePlot(`s:${e.id}`);
                   }}
                 >
-                  <span class="key" style:--c={slot ? `var(--series-${slot})` : "transparent"}></span>
+                  <span class="key" style:--c={swatch ?? "transparent"}></span>
                 </button>
               </td>
               <th scope="row">
@@ -167,8 +167,7 @@
       }}
     >
       <div class="entry-head">
-        {#if p.swatch(current)}<span class="key" style:--c="var(--series-{p.swatch(current)})"
-          ></span>{/if}
+        {#if p.swatch(current)}<span class="key" style:--c={p.swatch(current)}></span>{/if}
         <input class="entry-name" aria-label="Name" bind:value={current.name} autocomplete="off" />
         <input
           class="entry-name author-input"

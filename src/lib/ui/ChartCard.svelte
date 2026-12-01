@@ -1,0 +1,99 @@
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  import Notice from "./Notice.svelte";
+
+  // Every chart reads the same way: title and controls, a takeaway sentence, the figure, its
+  // legend, then Numbers and How to read this behind disclosures. `missing` replaces everything
+  // under the title with one sentence, so the card and its anchor stay put.
+  type Props = {
+    id: string;
+    title: string;
+    takeaway?: string;
+    missing?: string | null;
+    controls?: Snippet;
+    legend?: Snippet;
+    numbers?: Snippet;
+    howTo?: Snippet;
+    children?: Snippet;
+  };
+  let { id, title, takeaway, missing, controls, legend, numbers, howTo, children }: Props =
+    $props();
+</script>
+
+<section class="card" aria-labelledby={id}>
+  <header>
+    <h3 {id}>{title}</h3>
+    {#if controls && !missing}<div class="controls">{@render controls()}</div>{/if}
+  </header>
+  {#if missing}
+    <Notice>{missing}</Notice>
+  {:else}
+    {#if takeaway}<p class="takeaway">{takeaway}</p>{/if}
+    {#if children}<div class="figure">{@render children()}</div>{/if}
+    {#if legend}<div class="legend">{@render legend()}</div>{/if}
+    {#if numbers}
+      <details>
+        <summary>Numbers</summary>
+        <div class="scroll">{@render numbers()}</div>
+      </details>
+    {/if}
+    {#if howTo}
+      <details>
+        <summary>How to read this</summary>
+        <div class="how">{@render howTo()}</div>
+      </details>
+    {/if}
+  {/if}
+</section>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .takeaway {
+    max-width: var(--measure);
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .how {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

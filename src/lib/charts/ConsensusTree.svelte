@@ -1,0 +1,199 @@
+<script lang="ts">
+  import { tokens, type Tested } from "../attribution";
+  import { background } from "../background";
+  import { neighbours, type Node } from "../tree";
+  import ChartCard from "../ui/ChartCard.svelte";
+  import Swatch from "../ui/Swatch.svelte";
+
+  type Known = { author: string; texts: { label: string; toks: string[] }[] }[];
+  type Props = {
+    known: Known;
+    tested: Tested[];
+    colorOf: (author: string) => string;
+  };
+  let { known, tested, colorOf }: Props = $props();
+
+  // Drawn at the figure's own width, so one unit is one CSS pixel and labels keep their size.
+  let box = $state(600);
+  // Before layout (or while hidden) the box measures 0; keep the geometry positive.
+  const W = $derived(Math.max(box, 360));
+  const LABEL = 200;
+  const ROW = 16;
+
+  // About half a second for 200 texts, so it runs in the worker, which keeps the page responsive.
+  // The tree keeps the texts it was built from, since the props may change while it runs.
+  let built = $state.raw<{ tree: Node; known: Known; tested: Tested[] } | null>(null);
+  let busy = $state(false);
+  let sentTested: Tested[] = [];
+  const runTree = background("tree", (tree, [k]) => {
+    built = { tree, known: k, tested: sentTested };
+    busy = false;
+  });
+  $effect(() => {
+    busy = true;
+    sentTested = tested;
+    runTree(
+      known,
+      tested.map((t) => tokens(t.text)),
+    );
+  });
+  const tree = $derived(built?.tree ?? null);
+  // Leaves in the order `bootstrapTree` numbers them: known texts, then the tested ones.
+  const leaves = $derived(
+    built
+      ? [
+          ...built.known.flatMap((a) =>
+            a.texts.map((t) => ({ label: t.label, author: a.author as string | null })),
+          ),
+          ...built.tested.map((t) => ({ label: t.label, author: null })),
+        ]
+      : [],
+  );
+
+  // Rows top to bottom in tree order; each group sits at its nesting depth, leaves all at the right.
+  const drawn = $derived.by(() => {
+    if (!tree) return null;
+    const rows: { leaf: number; y: number }[] = [];
+    const lines: { x1: number; y1: number; x2: number; y2: number }[] = [];
+    const notes: { x: number; y: number; text: string }[] = [];
+    const depth = (n: Node): number =>
+      n.children.length ? 1 + Math.max(...n.children.map(depth)) : 0;
+    const step = (W - LABEL - 8) / depth(tree);
+    const end = W - LABEL - 4;
+    const place = (n: Node, d: number): number => {
+      if (n.leaf !== undefined) {
+        const y = (rows.length + 0.5) * ROW;
+        rows.push({ leaf: n.leaf, y });
+        return y;
+      }
+      const x = d * step;
+      const ys = n.children.map((c) => {
+        const y = place(c, d + 1);
+        lines.push({ x1: x, y1: y, x2: c.leaf === undefined ? (d + 1) * step : end, y2: y });
+        return y;
+      });
+      lines.push({ x1: x, y1: ys[0], x2: x, y2: ys.at(-1)! });
+      const y = (ys[0] + ys.at(-1)!) / 2;
+      if (n.support < 1) notes.push({ x, y, text: `${Math.round(n.support * 100)}%` });
+      return y;
+    };
+    place(tree, 0);
+    return { rows, lines, notes, h: rows.length * ROW };
+  });
+
+  // Who each text with no author is grouped with first, by author.
+  const takeaway = $derived.by(() => {
+    if (!tree || !built) return "";
+    const nKnown = leaves.length - built.tested.length;
+    return (
+      built.tested
+        .map((t, i) => {
+          const with_ = neighbours(tree, nKnown + i, (l) => l < nKnown);
+          if (!with_.length) return `${t.label} isn't grouped with any known text`;
+          if (with_.length <= 3)
+            return `${t.label} is grouped first with ${with_.map((l) => `${leaves[l].label} (${leaves[l].author})`).join(", ")}`;
+          const counts = new Map<string, number>();
+          for (const l of with_) counts.set(leaves[l].author!, (counts.get(leaves[l].author!) ?? 0) + 1);
+          const parts = [...counts]
+            .sort((a, b) => b[1] - a[1])
+            .map(([a, n]) => `${n} ${a} text${n === 1 ? "" : "s"}`);
+          return `${t.label} is grouped first with ${parts.join(" and ")}`;
+        })
+        .join("; ") + "."
+    );
+  });
+  const authors = $derived(known.map((a) => a.author));
+</script>
+
+<ChartCard id="tree-title" title="Which texts group together" {takeaway}>
+  {#if !drawn}
+    <p class="hint" aria-live="polite">Working it out…</p>
+  {:else}
+    {#if busy}<p class="hint" aria-live="polite">Updating…</p>{/if}
+    <div bind:clientWidth={box}>
+      <svg
+        viewBox="0 0 {W} {drawn.h}"
+        role="img"
+        aria-label="Tree grouping the known texts and texts with no author by word-frequency profile."
+      >
+        {#each drawn.lines as l, i (i)}
+          <line class="branch" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+        {/each}
+        {#each drawn.notes as n, i (i)}
+          <text class="support" x={n.x - 3} y={n.y - 3}>{n.text}</text>
+        {/each}
+        {#each drawn.rows as r (r.leaf)}
+          {@const leaf = leaves[r.leaf]}
+          <circle
+            class="leaf-dot"
+            class:tested={!leaf.author}
+            style:--c={leaf.author ? colorOf(leaf.author) : undefined}
+            cx={W - LABEL + 4}
+            cy={r.y}
+            r="3.5"
+          />
+          <text class="leaf" class:tested={!leaf.author} x={W - LABEL + 12} y={r.y}
+            ><title>{leaf.label}{leaf.author ? `, ${leaf.author}` : ""}</title>{leaf.label}</text
+          >
+        {/each}
+      </svg>
+    </div>
+  {/if}
+  {#snippet legend()}
+    {#if drawn}
+    {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a}</span>{/each}
+    <span><Swatch hollow /> No author</span>
+  {/if}
+  {/snippet}
+  {#snippet howTo()}
+    <p>
+      Eder's bootstrap consensus tree, as in R's stylo. The texts are clustered ten times (Ward's
+      method on Cosine Delta), using the 100, 200, … up to 1,000 most frequent words of the known
+      texts, each scored against the known texts' mean and spread (the baseline). Only groupings
+      that more than half of those runs make are drawn; a percentage marks a grouping that not every
+      run makes. Where the runs disagree, a branch splits into many at once.
+    </p>
+    <p>
+      A group that holds from 100 words to 1,000 doesn't depend on how many words were picked.
+      Branch lengths mean nothing here, only who is grouped with whom.
+    </p>
+  {/snippet}
+</ChartCard>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .branch {
+    stroke: var(--color-text-muted);
+  }
+
+  .support {
+    fill: var(--color-text-muted);
+    font-size: var(--text-xs);
+    text-anchor: end;
+  }
+
+  .leaf {
+    fill: var(--color-text);
+    font-size: var(--text-xs);
+    dominant-baseline: middle;
+  }
+
+  .leaf-dot {
+    fill: var(--c);
+  }
+
+  .leaf-dot.tested {
+    fill: var(--color-surface);
+    stroke: var(--color-text);
+    stroke-width: var(--chart-stroke);
+  }
+
+  .leaf.tested {
+    font-weight: var(--weight-bold);
+  }
+</style>

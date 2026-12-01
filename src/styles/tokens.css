@@ -58,6 +58,8 @@
   --list-max-height: 20rem;
 
   --chart-stroke: 2px;
+  /* Paper-coloured outline behind chart labels, so they read over marks. */
+  --chart-halo: 3px;
   --chart-dash: 0.375rem 0.25rem;
   --chart-fill-opacity: 0.12;
   /* Most fill all radar shapes may add up to, so overlap stays readable as the count grows. */

@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { zs, type Counts, type KnownText, type Model } from "./attribution";
-  import { lda, pca, project, unit } from "./lda";
-  import { nearestOn, placeLabels, type Box } from "./labels";
+  import { zs, type KnownText, type Model, type Tested } from "../attribution";
+  import { nearestOn, placeLabels, type Box } from "../labels";
+  import { lda, pca, project, spread, unit } from "../lda";
+  import ChartCard from "../ui/ChartCard.svelte";
+  import Swatch from "../ui/Swatch.svelte";
 
   type Props = {
     model: Model;
     known: KnownText[];
-    tested: { id: number; label: string; color: string; c: Counts }[];
-    // An author's colour, or undefined to draw them grey.
-    colorOf: (author: string) => string | undefined;
+    tested: Tested[];
+    colorOf: (author: string) => string;
     // "lda" separates the given authors; "pca" ignores them and maps the largest spread.
     kind?: "lda" | "pca";
     // With PCA, the words drawn as loading arrows.
@@ -21,7 +22,7 @@
   const PAD = 28;
 
   // PCA works on unit vectors, so both its fit and its placements go through `unit`.
-  const vec = (c: Counts) => (kind === "pca" ? unit(zs(model, c)) : zs(model, c));
+  const vec = (c: Tested["c"]) => (kind === "pca" ? unit(zs(model, c)) : zs(model, c));
   const map = $derived(
     kind === "pca"
       ? pca(known.map((t) => zs(model, t)))
@@ -36,26 +37,28 @@
 
   // Each author's mean and one-standard-deviation ellipse on the map.
   const groups = $derived(
-    model.authors.map((a) => {
-      const ps = points.filter((p) => p.author === a).map((p) => p.xy);
-      const [mx, my] = [0, 1].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length);
-      const n = Math.max(1, ps.length - 1);
-      const sxx = ps.reduce((s, p) => s + (p[0] - mx) ** 2, 0) / n;
-      const syy = ps.reduce((s, p) => s + (p[1] - my) ** 2, 0) / n;
-      const sxy = ps.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / n;
-      const half = (sxx + syy) / 2;
-      const root = Math.sqrt(((sxx - syy) / 2) ** 2 + sxy ** 2);
-      return {
-        author: a,
-        color: colorOf(a),
-        x: mx,
-        y: my,
-        rx: Math.sqrt(half + root),
-        ry: Math.sqrt(Math.max(0, half - root)),
-        angle: (Math.atan2(2 * sxy, sxx - syy) / 2) * (180 / Math.PI),
-      };
-    }),
+    model.authors.map((a) => ({
+      author: a,
+      color: colorOf(a),
+      ...spread(points.filter((p) => p.author === a).map((p) => p.xy)),
+    })),
   );
+
+  // Each text with no author and the author whose centre it lands nearest on the map.
+  const takeaway = $derived.by(() => {
+    const share = Math.round(((map.share[0] ?? 0) + (map.share[1] ?? 0)) * 100);
+    const near = samples.map((s) => {
+      const g = groups.reduce((a, b) =>
+        Math.hypot(b.x - s.xy[0], b.y - s.xy[1]) < Math.hypot(a.x - s.xy[0], a.y - s.xy[1]) ? b : a,
+      );
+      return `${s.label} lands nearest the ${g.author} texts`;
+    });
+    return `${near.join("; ")}. ${
+      kind === "pca"
+        ? `The two axes hold ${share}% of the spread among the known texts, found without knowing who wrote what.`
+        : `The two axes hold ${share}% of the spread between the authors.`
+    }`;
+  });
 
   // Same scale on both axes: distance on the map means the same thing in every direction.
   const frame = $derived.by(() => {
@@ -98,8 +101,8 @@
     w: text.length * (bold ? 7.5 : 7) + 6,
     h: LABEL_H,
   });
-  // Samples are placed first, then coloured authors, then grey ones; later labels move out of
-  // the way, with a leader line back to their dot or author centre when moved off it.
+  // Samples are placed first, then authors; later labels move out of the way, with a leader line
+  // back to their dot or author centre when moved off it.
   const labels = $derived.by(() => {
     const items = [
       ...samples.map((s) => ({
@@ -111,17 +114,15 @@
         ax: sx(s.xy[0]),
         ay: sy(s.xy[1]),
       })),
-      ...[...groups]
-        .sort((a, b) => +!!b.color - +!!a.color)
-        .map((g) => ({
+      ...groups.map((g) => ({
           key: `a${g.author}`,
           text: g.author,
           cls: "author",
           color: g.color,
-          box: labelBox(sx(g.x), sy(g.y), g.author, !!g.color),
+          box: labelBox(sx(g.x), sy(g.y), g.author, true),
           ax: sx(g.x),
           ay: sy(g.y),
-        })),
+      })),
     ];
     const dots = samples.map((s) => ({ x: sx(s.xy[0]), y: sy(s.xy[1]), w: 14, h: 14 }));
     const at = placeLabels(
@@ -137,19 +138,23 @@
   });
 </script>
 
-<section aria-labelledby="{kind}-map-title">
-  <h3 id="{kind}-map-title">{kind === "pca" ? "Unsupervised map" : "Author map"}</h3>
+<ChartCard
+  id="{kind}-map-title"
+  title={kind === "pca" ? "How the texts cluster" : "How the authors separate"}
+  {takeaway}
+>
   <svg
     viewBox="0 0 {W} {frame.h}"
     role="img"
-    aria-label="Scatter of every known text and sample on the two axes that {kind === 'pca'
+    aria-label="Scatter of every known text and text with no author on the two axes that {kind ===
+    'pca'
       ? 'spread the texts most, ignoring authors'
       : 'best separate the authors'}."
   >
     <line class="zero" x1={sx(0)} x2={sx(0)} y1="0" y2={frame.h} />
     <line class="zero" x1="0" x2={W} y1={sy(0)} y2={sy(0)} />
     {#each groups as g (g.author)}
-      <g style:--c={g.color ?? "var(--color-text-muted)"} class:coloured={!!g.color}>
+      <g style:--c={g.color}>
         <ellipse
           class="spread"
           cx={sx(g.x)}
@@ -167,63 +172,104 @@
     {/each}
     {#each arrows as a (a.word)}
       <line class="loading" x1={sx(0)} y1={sy(0)} x2={sx(a.x)} y2={sy(a.y)} />
-      <text class="word" x={sx(a.x)} y={sy(a.y)} dx={a.x < 0 ? -3 : 3} text-anchor={a.x < 0 ? "end" : "start"}
-        >{a.word}</text
+      <text
+        class="word"
+        x={sx(a.x)}
+        y={sy(a.y)}
+        dx={a.x < 0 ? -3 : 3}
+        text-anchor={a.x < 0 ? "end" : "start"}>{a.word}</text
       >
     {/each}
     {#each samples as s (s.id)}
-      <circle class="tested" style:--c={s.color} cx={sx(s.xy[0])} cy={sy(s.xy[1])} r="6">
+      <circle class="tested" cx={sx(s.xy[0])} cy={sy(s.xy[1])} r="6">
         <title>{s.label}</title>
       </circle>
     {/each}
     {#each labels as l (l.key)}
       {#if l.moved}
-        <line class="leader" style:--c={l.color ?? "var(--color-text-muted)"} x1={l.ax} y1={l.ay} x2={l.end.x} y2={l.end.y} />
+        <line
+          class="leader"
+          style:--c={l.color ?? "var(--color-text-muted)"}
+          x1={l.ax}
+          y1={l.ay}
+          x2={l.end.x}
+          y2={l.end.y}
+        />
       {/if}
     {/each}
     {#each labels as l (l.key)}
-      <text class={l.cls} class:coloured={!!l.color} style:--c={l.color ?? "var(--color-text)"} x={l.x} y={l.y}
-        >{l.text}</text
-      >
+      <text class={l.cls} style:--c={l.color ?? "var(--color-text)"} x={l.x} y={l.y}>{l.text}</text>
     {/each}
     <text class="axis" x={W - 4} y={sy(0) - 6} text-anchor="end">{axis}1 · {pct(map.share[0])}</text>
     <text class="axis" x={sx(0) + 6} y="10">{axis}2 · {pct(map.share[1] ?? 0)}</text>
   </svg>
-  <details>
-    <summary>Details</summary>
-    {#if kind === "pca"}
-    <p class="hint">
-      Principal component analysis on the {model.centroids[0].length} most frequent words, Burrows'
-      classic view. Unlike the author map, it is never told who wrote what: PC1 is the direction in
-      which the known texts differ most, and PC2 the most after that. If authors still form their own
-      clouds here, the separation is real rather than drawn by the method. If PC1 splits texts by
-      genre or period instead, that is what dominates the word rates, and verdicts may be measuring
-      it too. Each text's z-scores are scaled to length 1 first, so distance on the map follows
-      Cosine Delta. The percentages are each axis's part of the total variance. Colours are added
-      after the fit. The arrows are the {LOADINGS} words that weigh most on the two axes: a text
-      lies toward a word's arrow when it uses that word more than the average known text.
-    </p>
-    {:else}
-    <p class="hint">
-      Linear discriminant analysis: of all the ways to weigh the {model.centroids[0].length} words,
-      LD1 is the one that pulls the author means furthest apart compared with how much each
-      author's own texts vary, and LD2 is the best one left after that. The percentages are each
-      axis's part of the spread between authors; whatever the remaining axes hold isn't shown.
-      Small dots are the known texts, with an ellipse of one standard deviation around each author;
-      big dots are the samples with no author. The known texts trained the axes, so their clusters
-      look tighter than a new text by the same author would land.
-    </p>
+  {#snippet legend()}
+    {#each groups as g (g.author)}<span><Swatch color={g.color} /> {g.author}</span>{/each}
+    <span><Swatch hollow /> No author</span>
+  {/snippet}
+  {#snippet numbers()}
+    <table>
+      <caption>Coordinates on the map.</caption>
+      <thead>
+        <tr><th scope="col">Text</th><th scope="col">Author</th><th scope="col">{axis}1</th><th scope="col">{axis}2</th></tr>
+      </thead>
+      <tbody>
+        {#each samples as s (s.id)}
+          <tr><th scope="row">{s.label}</th><td>—</td><td>{s.xy[0].toFixed(3)}</td><td>{(s.xy[1] ?? 0).toFixed(3)}</td></tr>
+        {/each}
+        {#each points as p, i (i)}
+          <tr><th scope="row">{p.label}</th><td>{p.author}</td><td>{p.xy[0].toFixed(3)}</td><td>{(p.xy[1] ?? 0).toFixed(3)}</td></tr>
+        {/each}
+      </tbody>
+    </table>
+    {#if arrows.length}
+      <table>
+        <caption>The {LOADINGS} words that weigh most on the two axes (loadings).</caption>
+        <thead><tr><th scope="col">Word</th><th scope="col">PC1</th><th scope="col">PC2</th></tr></thead>
+        <tbody>
+          {#each arrows as a (a.word)}
+            {@const j = vocab.indexOf(a.word)}
+            <tr><th scope="row">{a.word}</th><td>{map.axes[0][j].toFixed(3)}</td><td>{(map.axes[1]?.[j] ?? 0).toFixed(3)}</td></tr>
+          {/each}
+        </tbody>
+      </table>
     {/if}
-  </details>
-</section>
+  {/snippet}
+  {#snippet howTo()}
+    {#if kind === "pca"}
+      <p>
+        Principal component analysis on the {model.centroids[0].length} most frequent words, Burrows'
+        classic view, with each word scored against your known texts' mean and spread (the
+        baseline). Unlike the author map, it is never told who wrote what: PC1 is the direction in
+        which the known texts differ most, and PC2 the most after that. If authors still form their
+        own clouds here, the separation is real rather than drawn by the method. If PC1 splits texts
+        by genre or period instead, that is what dominates the word rates, and verdicts may be
+        measuring it too.
+      </p>
+      <p>
+        Each text's scores are scaled to length 1 first, so distance on the map follows Cosine Delta.
+        The percentages are each axis's part of the total variance. Colours are added after the fit.
+        The arrows are the {LOADINGS} words that weigh most on the two axes: a text lies toward a
+        word's arrow when it uses that word more than the average known text.
+      </p>
+    {:else}
+      <p>
+        Linear discriminant analysis on the {model.centroids[0].length} most frequent words, each
+        scored against your known texts' mean and spread (the baseline): LD1 is the weighting that
+        pulls the author means furthest apart compared with how much each author's own texts vary,
+        and LD2 the best one left after that. The percentages are each axis's part of the spread
+        between authors; whatever the remaining axes hold isn't shown.
+      </p>
+      <p>
+        Small dots are the known texts, with an ellipse of one standard deviation around each author;
+        rings are the texts with no author. The known texts trained the axes, so their clusters look
+        tighter than a new text by the same author would land.
+      </p>
+    {/if}
+  {/snippet}
+</ChartCard>
 
 <style>
-  section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-
   svg {
     display: block;
     width: 100%;
@@ -249,8 +295,8 @@
     fill: var(--color-text-muted);
     dominant-baseline: middle;
     paint-order: stroke;
-    stroke: var(--color-bg);
-    stroke-width: 3px;
+    stroke: var(--color-surface);
+    stroke-width: var(--chart-halo);
   }
 
   .zero {
@@ -267,17 +313,17 @@
 
   .known {
     fill: var(--c);
-    fill-opacity: 0.6;
-  }
-
-  .coloured .known {
-    fill-opacity: 0.9;
+    fill-opacity: 0.85;
   }
 
   .tested {
-    fill: var(--c);
-    stroke: var(--color-bg);
+    fill: var(--color-surface);
+    stroke: var(--color-text);
     stroke-width: var(--chart-stroke);
+  }
+
+  table + table {
+    margin-top: var(--space-4);
   }
 
   .author,
@@ -286,8 +332,8 @@
     font-size: var(--text-xs);
     fill: var(--color-text);
     paint-order: stroke;
-    stroke: var(--color-bg);
-    stroke-width: 3px;
+    stroke: var(--color-surface);
+    stroke-width: var(--chart-halo);
     stroke-linejoin: round;
   }
 
@@ -297,7 +343,7 @@
     dominant-baseline: middle;
   }
 
-  .author.coloured {
+  .author {
     fill: var(--c);
     font-weight: var(--weight-bold);
   }
@@ -308,11 +354,5 @@
 
   .axis {
     fill: var(--color-text-muted);
-  }
-
-  .hint {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
   }
 </style>
