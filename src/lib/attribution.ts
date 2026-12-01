@@ -5,6 +5,15 @@ import { clean, isWord, rawTokens } from "./text";
 export type Counts = { words: number; counts: number[] };
 export type KnownText = Counts & { label: string; author: string };
 export type Candidates = { vocab: string[]; texts: KnownText[] };
+// A text with no author, counted on the vocabulary, with its distance to each author.
+export type Tested = {
+  id: number;
+  label: string;
+  text: string;
+  c: Counts;
+  d: (number | null)[];
+  best: string;
+};
 export type Model = { authors: string[]; mean: number[]; sd: number[]; centroids: number[][] };
 
 const VOCAB = 100;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { eigSym, lda, pca, project, unit } from "./lda";
+import { eigSym, lda, pca, project, spread, unit } from "./lda";
 
 describe("lda", () => {
   it("decomposes a symmetric matrix", () => {
@@ -52,5 +52,18 @@ describe("lda", () => {
     expect(Math.sign(left)).toBe(-Math.sign(right));
     expect(Math.abs(p.axes[0][0])).toBeGreaterThan(Math.abs(p.axes[0][2]));
     expect(p.share[0]).toBeGreaterThan(0.9);
+  });
+
+  it("fits a spread ellipse along the points' long axis", () => {
+    // Points on the line y = x: all spread along 45°, none across it.
+    const e = spread([
+      [0, 0],
+      [1, 1],
+      [2, 2],
+    ]);
+    expect([e.x, e.y]).toEqual([1, 1]);
+    expect(e.angle).toBeCloseTo(45);
+    expect(e.rx).toBeCloseTo(Math.SQRT2);
+    expect(e.ry).toBeCloseTo(0);
   });
 });

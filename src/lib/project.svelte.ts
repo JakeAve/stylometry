@@ -1,6 +1,7 @@
 import { untrack } from "svelte";
 import {
   candidatesFrom,
+  distances,
   fit,
   leaveOneOut,
   nearest,
@@ -8,6 +9,7 @@ import {
   tokens,
   wordCounts,
   type Candidates,
+  type Counts as WordCounts,
 } from "./attribution";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
@@ -15,6 +17,9 @@ import { zScore } from "./reference";
 import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
 
 export const MIN_WORDS = 100;
+const SERIES = 10;
+const seriesColor = (i: number) =>
+  i >= 0 && i < SERIES ? `var(--series-${i + 1})` : "var(--color-text-muted)";
 export const CONFIDENT_WORDS = 500;
 
 // One kind of writing sample. An author makes it a known text for attribution; without one it is
@@ -251,6 +256,20 @@ export class ProjectState {
   };
 
   authors = $derived([...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))]);
+  // One colour per author for the whole app, in project order, so every chart agrees. Texts
+  // with no author take the series after the authors' where they need a colour (the radar and
+  // flags); dot charts draw them as hollow rings instead. Past ten series, grey.
+  #unauthored = $derived(this.samples.filter((s) => !s.author.trim()).map((s) => s.id));
+  colorOf = (author: string) => seriesColor(this.authors.indexOf(author));
+  colorOfSample = (s: Pick<Sample, "id" | "author">) =>
+    s.author.trim()
+      ? this.colorOf(s.author.trim())
+      : seriesColor(this.authors.length + this.#unauthored.indexOf(s.id));
+  // A radar entry's colour: an author mean's, or its text's.
+  colorOfKey = (key: string) =>
+    key.startsWith("a:")
+      ? this.colorOf(key.slice(2))
+      : this.colorOfSample(this.samples.find((s) => `s:${s.id}` === key) ?? { id: 0, author: "" });
 
   #settled = $state.raw(new Map<number, string>());
   #settleTimers = new Map<number, ReturnType<typeof setTimeout>>();
@@ -339,8 +358,11 @@ export class ProjectState {
     return this.radar.filter((e) => live.includes(e.key));
   });
   slotOf = (key: string) => this.entries.find((e) => e.key === key)?.slot ?? 0;
-  // A sample's colour: its own entry, else its author's mean.
-  swatch = (s: Sample) => this.slotOf(`s:${s.id}`) || this.slotOf(`a:${s.author.trim()}`);
+  // A sample's swatch: its colour when it, or its author's mean, is on the radar.
+  swatch = (s: Sample) =>
+    this.slotOf(`s:${s.id}`) || this.slotOf(`a:${s.author.trim()}`)
+      ? this.colorOfSample(s)
+      : undefined;
   #meanLabel = (author: string) => `${author} (mean of ${this.#texts.get(author)?.length ?? 0})`;
   shown = $derived(
     this.entries.map(({ key, slot }) => {
@@ -357,7 +379,8 @@ export class ProjectState {
         m = e.m;
       }
       const zs = AXES.map((id) => zScore(id, m.values[id]));
-      return { key, label, slot, hidden: this.hidden.includes(key), m, zs };
+      const color = this.colorOfKey(key);
+      return { key, label, slot, color, hidden: this.hidden.includes(key), m, zs };
     }),
   );
   plottable = $derived(this.measured.filter((e) => e.on && e.m.words >= MIN_WORDS));
@@ -423,18 +446,37 @@ export class ProjectState {
   // Fitted once here, so the comparing and verdict sections and the header share them.
   model = $derived(this.candidates && fit(this.candidates.texts));
   loo = $derived(this.candidates && leaveOneOut(this.candidates.texts));
+  // Each text with no author, counted on the comparison vocabulary, with its distance to each
+  // author and the nearest. Counts are kept while the vocabulary is the same array.
+  #countCache = new Map<string, WordCounts>();
+  #countVocab: string[] = [];
+  tested = $derived.by(() => {
+    const { candidates, model } = this;
+    if (!candidates || !model) return [];
+    const fresh = this.#countVocab === candidates.vocab;
+    const next = new Map<string, WordCounts>();
+    const out = this.disputed.map((e) => {
+      const c =
+        (fresh ? this.#countCache.get(e.text) : undefined) ?? wordCounts(e.text, candidates.vocab);
+      next.set(e.text, c);
+      return {
+        id: e.id,
+        label: e.name,
+        text: e.text,
+        c,
+        d: distances(model, c),
+        best: nearest(model, c),
+      };
+    });
+    this.#countCache = next;
+    this.#countVocab = candidates.vocab;
+    return out;
+  });
   // The header's one line: where each text with no author sits, and how often held-out texts go back.
   verdict = $derived.by(() => {
-    const { candidates, model, loo } = this;
-    if (!candidates || !model || !loo || !this.disputed.length) return null;
-    return {
-      texts: this.disputed.map((e) => ({
-        label: e.name,
-        best: nearest(model, wordCounts(e.text, candidates.vocab)),
-      })),
-      correct: loo.correct,
-      total: loo.total,
-    };
+    const { loo, tested } = this;
+    if (!loo || !tested.length) return null;
+    return { texts: tested, correct: loo.correct, total: loo.total };
   });
   // What Comparing texts and Verdict are waiting for, in words; null once they can show.
   missingForComparison = $derived.by(() => {

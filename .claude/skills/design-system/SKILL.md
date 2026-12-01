@@ -167,6 +167,9 @@ its own floors (100 words to plot, 500 for confidence).
   hollow ring in ink. Held-out text that lands with another group: filled in
   its own colour with an ink outline. A group that makes a result
   Provisional: its marks dashed. Never use colour alone for meaning.
+- **Shapes and bars for a text with no author** (radar, flags), where a ring
+  can't stand in: the text takes the next series colour after the authors'
+  (`colorOfSample`), so it never shares a colour with a group.
 - **States**, the same on every chart:
 
 | State          | Look                                                        |

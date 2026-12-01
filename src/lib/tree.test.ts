@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { consensus, ward } from "./tree";
+import { consensus, neighbours, ward, type Node } from "./tree";
 
 describe("tree", () => {
   it("joins the two closest points first", () => {
@@ -27,5 +27,16 @@ describe("tree", () => {
       { leaves: [0, 1], support: 1 },
       { leaves: [2, 3], support: 2 / 3 },
     ]);
+  });
+
+  it("finds the smallest group a leaf shares with a known leaf", () => {
+    const leaf = (l: number): Node => ({ leaf: l, support: 1, children: [] });
+    const group = (...children: Node[]): Node => ({ support: 1, children });
+    // ((0, 1), ((2, 4), 3)): 4 is grouped with 2 first, then 3.
+    const tree = group(group(leaf(0), leaf(1)), group(group(leaf(2), leaf(4)), leaf(3)));
+    expect(neighbours(tree, 4, (l) => l < 4)).toEqual([2]);
+    expect(neighbours(tree, 4, (l) => l !== 2 && l < 4)).toEqual([3]);
+    // Grouped with no known leaf below the root.
+    expect(neighbours(group(leaf(0), leaf(1)), 1, (l) => l === 0)).toEqual([]);
   });
 });

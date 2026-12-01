@@ -116,3 +116,22 @@ export const unit = (x: number[]) => {
   const n = Math.hypot(...x);
   return n ? x.map((v) => v / n) : x;
 };
+
+// The mean of 2-D points and their one-standard-deviation ellipse: radii along its axes and the
+// angle of the first, in degrees.
+export function spread(ps: number[][]) {
+  const [x, y] = [0, 1].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length);
+  const n = Math.max(1, ps.length - 1);
+  const sxx = ps.reduce((s, p) => s + (p[0] - x) ** 2, 0) / n;
+  const syy = ps.reduce((s, p) => s + (p[1] - y) ** 2, 0) / n;
+  const sxy = ps.reduce((s, p) => s + (p[0] - x) * (p[1] - y), 0) / n;
+  const half = (sxx + syy) / 2;
+  const root = Math.sqrt(((sxx - syy) / 2) ** 2 + sxy ** 2);
+  return {
+    x,
+    y,
+    rx: Math.sqrt(half + root),
+    ry: Math.sqrt(Math.max(0, half - root)),
+    angle: (Math.atan2(2 * sxy, sxx - syy) / 2) * (180 / Math.PI),
+  };
+}

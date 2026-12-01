@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { radarPoints } from "./radar";
+  import { radarPoints } from "../radar";
 
-  // `slot` picks the series colour (1–10) and stays with the text, not its position in the list.
-  export type Series = { label: string; slot: number; zs: (number | null)[] };
+  export type Series = { key: string; label: string; color: string; zs: (number | null)[] };
 
   type Props = {
     axes: string[];
@@ -53,8 +52,8 @@
     {#if overlay}
       <polygon class="overlay" points={path(overlay)} />
     {/if}
-    {#each series as s (s.slot)}
-      <polygon class="text" style:--c="var(--series-{s.slot})" points={path(s.zs)}>
+    {#each series as s (s.key)}
+      <polygon class="text" style:--c={s.color} points={path(s.zs)}>
         <title>{s.label}</title>
       </polygon>
     {/each}
