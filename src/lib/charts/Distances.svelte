@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { zs, type KnownText, type Model, type Tested } from "../attribution";
+  import { nearestFew, zs, type KnownText, type Model, type Tested } from "../attribution";
   import { cosineDelta } from "../reference";
   import ChartCard from "../ui/ChartCard.svelte";
   import Swatch from "../ui/Swatch.svelte";
@@ -14,13 +14,17 @@
   };
   let { model, known, tested, colorOf, thin = [] }: Props = $props();
 
-  // ponytail: a full n × n table; past ~80 texts show each text's nearest few instead.
   const texts = $derived([
     ...tested.map((t) => ({ key: `t${t.id}`, label: t.label, author: "", z: zs(model, t.c) })),
     ...known.map((t, i) => ({ key: `k${i}`, label: t.label, author: t.author, z: zs(model, t) })),
   ]);
   const d = $derived(texts.map((a) => texts.map((b) => (a === b ? 0 : (cosineDelta(a.z, b.z) ?? 1)))));
-  const off = $derived(d.flatMap((r, i) => r.filter((_, j) => j !== i)));
+  // Past FULL texts the n × n grid swamps the page (190 texts: 145,000 elements), so each text
+  // lists its NEAR nearest instead.
+  const FULL = 80;
+  const NEAR = 5;
+  const nearby = $derived(texts.length > FULL ? nearestFew(d, NEAR) : null);
+  const off = $derived(nearby ? nearby.flat().map((x) => x.v) : d.flatMap((r, i) => r.filter((_, j) => j !== i)));
   const lo = $derived(Math.min(...off));
   const hi = $derived(Math.max(...off));
   // Shading runs from the furthest pair (none) to the closest (full).
@@ -54,36 +58,69 @@
   missing={texts.length < 2 ? "Needs a second text to measure how far apart they are." : null}
 >
   <div class="scroll">
-    <table class="grid" aria-label="Cosine Delta between every pair of texts; lower is closer.">
-      <thead>
-        <tr>
-          <td></td>
-          {#each texts as t (t.key)}<th scope="col"><span>{t.label}</span></th>{/each}
-        </tr>
-      </thead>
-      <tbody>
-        {#each texts as a, i (a.key)}
+    {#if nearby}
+      <table class="grid nearby" aria-label="Each text's {NEAR} nearest texts by Cosine Delta; lower is closer.">
+        <thead>
+          <tr><th scope="col">Text</th><th scope="col" colspan={NEAR}>Nearest, closest first</th></tr>
+        </thead>
+        <tbody>
+          {#each texts as a, i (a.key)}
+            <tr>
+              <th scope="row">
+                <Swatch
+                  color={a.author ? colorOf(a.author) : undefined}
+                  hollow={!a.author}
+                  dashed={thin.includes(a.author)}
+                />
+                {a.label}
+              </th>
+              {#each nearby[i] as { j, v } (j)}
+                {@const b = texts[j]}
+                <td style:--shade="{shade(v)}%" title="{a.label} to {b.label}: {fmt(v)}">
+                  <Swatch
+                    color={b.author ? colorOf(b.author) : undefined}
+                    hollow={!b.author}
+                    dashed={thin.includes(b.author)}
+                  />
+                  {b.label} <span class="v">{fmt(v)}</span>
+                </td>
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else}
+      <table class="grid" aria-label="Cosine Delta between every pair of texts; lower is closer.">
+        <thead>
           <tr>
-            <th scope="row">
-              <Swatch
-                color={a.author ? colorOf(a.author) : undefined}
-                hollow={!a.author}
-                dashed={thin.includes(a.author)}
-              />
-              {a.label}
-            </th>
-            {#each texts as b, j (b.key)}
-              <td
-                class:self={i === j}
-                style:--shade="{shade(d[i][j])}%"
-                title={i === j ? undefined : `${a.label} to ${b.label}: ${fmt(d[i][j])}`}
-                ><span class="visually-hidden">{i === j ? "—" : fmt(d[i][j])}</span></td
-              >
-            {/each}
+            <td></td>
+            {#each texts as t (t.key)}<th scope="col"><span>{t.label}</span></th>{/each}
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each texts as a, i (a.key)}
+            <tr>
+              <th scope="row">
+                <Swatch
+                  color={a.author ? colorOf(a.author) : undefined}
+                  hollow={!a.author}
+                  dashed={thin.includes(a.author)}
+                />
+                {a.label}
+              </th>
+              {#each texts as b, j (b.key)}
+                <td
+                  class:self={i === j}
+                  style:--shade="{shade(d[i][j])}%"
+                  title={i === j ? undefined : `${a.label} to ${b.label}: ${fmt(d[i][j])}`}
+                  ><span class="visually-hidden">{i === j ? "—" : fmt(d[i][j])}</span></td
+                >
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {/if}
   </div>
   {#snippet legend()}
     {#each authors as a (a)}<span
@@ -93,17 +130,32 @@
     <span class="unit">Stronger shading is closer.</span>
   {/snippet}
   {#snippet numbers()}
-    <table>
-      <caption>Cosine Delta for every pair, closest first; lower is closer.</caption>
-      <thead><tr><th scope="col">Text</th><th scope="col">Text</th><th scope="col">Distance</th></tr></thead>
-      <tbody>
-        {#each [...pairs].sort((a, b) => a.v - b.v) as q (`${q.i}-${q.j}`)}
-          <tr>
-            <th scope="row">{texts[q.i].label}</th><td>{texts[q.j].label}</td><td>{q.v.toFixed(3)}</td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
+    {#if nearby}
+      <table>
+        <caption>Each text's {NEAR} nearest by Cosine Delta, closest first; lower is closer.</caption>
+        <thead><tr><th scope="col">Text</th><th scope="col" colspan={NEAR}>Nearest</th></tr></thead>
+        <tbody>
+          {#each texts as a, i (a.key)}
+            <tr>
+              <th scope="row">{a.label}</th>
+              {#each nearby[i] as { j, v } (j)}<td>{texts[j].label} ({v.toFixed(3)})</td>{/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else}
+      <table>
+        <caption>Cosine Delta for every pair, closest first; lower is closer.</caption>
+        <thead><tr><th scope="col">Text</th><th scope="col">Text</th><th scope="col">Distance</th></tr></thead>
+        <tbody>
+          {#each [...pairs].sort((a, b) => a.v - b.v) as q (`${q.i}-${q.j}`)}
+            <tr>
+              <th scope="row">{texts[q.i].label}</th><td>{texts[q.j].label}</td><td>{q.v.toFixed(3)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {/if}
   {/snippet}
   {#snippet howTo()}
     <p>
@@ -114,6 +166,8 @@
         : "the reference corpus, 135 chunks of five kinds of writing (the baseline)"}, and two texts
       are close when they over- and under-use the same words. 0 is the same profile, 1 unrelated, 2
       opposite. Shading runs from the furthest pair here (none) to the closest (strongest).
+      {#if nearby}With more than {FULL} texts each row lists only that text's {NEAR} nearest,
+        and shading runs over the distances shown.{/if}
     </p>
   {/snippet}
 </ChartCard>
@@ -152,6 +206,34 @@
     min-inline-size: var(--space-5);
     padding: 0;
     background: color-mix(in oklab, var(--color-text) var(--shade), var(--color-surface));
+  }
+
+  .nearby td {
+    inline-size: auto;
+    padding-inline-end: var(--space-3);
+    background: none;
+    text-align: left;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .nearby th {
+    text-align: left;
+  }
+
+  .nearby td::before {
+    content: "";
+    display: inline-block;
+    margin-inline-end: var(--space-1);
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+    vertical-align: middle;
+    background: color-mix(in oklab, var(--color-text) var(--shade), var(--color-surface));
+  }
+
+  .nearby .v {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .grid td.self {
