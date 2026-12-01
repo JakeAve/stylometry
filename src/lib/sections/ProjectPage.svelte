@@ -15,18 +15,18 @@
 </script>
 
 <svelte:head>
-  <title>{p.loaded && !p.missing ? `${p.name.trim() || "Untitled"} · ` : ""}Stylometry</title>
+  <title
+    >{p.missing ? "Not found · " : p.loaded ? `${p.name.trim() || "Untitled"} · ` : ""}Stylometry</title
+  >
 </svelte:head>
 
 {#if !p.loaded}
   <main class="frame"><p class="loading" role="status">Loading project…</p></main>
 {:else if p.missing}
-  <main class="frame">
-    <p class="banner" role="status">
-      No project found.
-      <a class="button" href="?new">Create a new one</a>
-      <a class="button" href={location.pathname}>See all projects</a>
-    </p>
+  <main class="frame not-found">
+    <h1>Project not found</h1>
+    <p>This project doesn't exist in this browser. It may have been deleted, or the link is wrong.</p>
+    <p><a class="button" href={location.pathname}>◂ Back to projects</a></p>
   </main>
 {:else}
   <ProjectHeader {p} />
@@ -59,6 +59,12 @@
     }
   }
 
+  .not-found {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+
   .banner {
     max-width: var(--measure);
     padding: var(--space-2) var(--space-3);
@@ -66,7 +72,6 @@
     border-radius: var(--radius-md);
   }
 
-  .banner a.button,
   .banner button {
     margin-left: var(--space-2);
   }

@@ -57,7 +57,9 @@ caption {
   font-size: var(--text-xs);
 }
 
+/* relative so absolutely positioned children (.visually-hidden) are clipped too */
 .scroll {
+  position: relative;
   overflow-x: auto;
 }
 
