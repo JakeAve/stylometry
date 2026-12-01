@@ -92,6 +92,18 @@ export function nearest(m: Model, c: Counts): string {
   return m.authors[d.indexOf(Math.min(...d.map((x) => x ?? Infinity)))];
 }
 
+// Eder's rolling classification: slide a `window`-word window along the text by `step` words and
+// give each window to its nearest author. Empty when the text is shorter than one window.
+// ponytail: up to `step - 1` trailing words fall outside the last window.
+export function rolling(m: Model, toks: string[], vocab: string[], window = 1000, step = 250) {
+  const out = [];
+  for (let start = 0; start + window <= toks.length; start += step) {
+    const c = countVocab(toks.slice(start, start + window), vocab);
+    out.push({ start, end: start + window, nearest: nearest(m, c), distances: distances(m, c) });
+  }
+  return out;
+}
+
 // Where the text sits between authors a and b (indices into `authors`): +1 points straight at a, −1 at b.
 export function position(m: Model, c: Counts, a = 0, b = 1): number {
   const axis = m.centroids[a].map((x, j) => x - m.centroids[b][j]);

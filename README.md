@@ -265,6 +265,10 @@ in the page:
   without their labels, with the 8 heaviest-loading words as arrows. On the
   Book of Mormon speakers PC1 is narrative (_came, had_) against sermon and
   revelation (_ye, behold, the_): genre, not author.
+- **Rolling classification** (Eder 2016): texts of 1,250 words or more are
+  also cut into 1,000-word windows every 250 words, each given to its nearest
+  author, drawn as a coloured strip along the text to show where the hand
+  may change.
 - **Track record:** leave-one-out over the known texts, shown with every
   verdict, so a weak setup reads as weak.
 
