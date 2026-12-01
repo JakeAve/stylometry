@@ -283,6 +283,30 @@
     measureCache = next;
     return out;
   });
+  type SortKey = "radar" | "name" | "author" | "words";
+  // View-only: the samples keep their stored order. Third click on a column restores it.
+  let sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
+  const sortBy = (key: SortKey) =>
+    (sort = sort?.key !== key ? { key, dir: 1 } : sort.dir === 1 ? { key, dir: -1 } : null);
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+  const sortValue: Record<SortKey, (e: (typeof measured)[number]) => string | number> = {
+    radar: (e) => swatch(e) || CAP + 1, // radar colour order, unplotted last
+    name: (e) => e.name,
+    author: (e) => e.author.trim() || "\uffff",
+    words: (e) => e.m.words,
+  };
+  const sampleRows = $derived.by(() => {
+    const out = measured.map((e, i) => ({ e, s: samples[i] }));
+    if (!sort) return out;
+    const { key, dir } = sort;
+    const v = sortValue[key];
+    return out.sort((a, b) => {
+      const x = v(a.e),
+        y = v(b.e);
+      return dir * (typeof x === "number" ? x - (y as number) : collator.compare(x, y as string));
+    });
+  });
+
   const cands = $derived(
     measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),
   );
@@ -465,15 +489,22 @@
                 }}
               />
             </th>
-            <th scope="col">Radar</th>
-            <th scope="col">Name</th>
-            <th scope="col">Author</th>
-            <th scope="col">Words</th>
+            {#each [["radar", "Radar"], ["name", "Name"], ["author", "Author"], ["words", "Words"]] as const as [key, label] (key)}
+              <th
+                scope="col"
+                aria-sort={sort?.key === key ? (sort.dir === 1 ? "ascending" : "descending") : undefined}
+              >
+                <button type="button" class="link sort" onclick={() => sortBy(key)}>
+                  {label}<span class="arrow" aria-hidden="true"
+                    >{sort?.key === key ? (sort.dir === 1 ? "▲" : "▼") : ""}</span
+                  >
+                </button>
+              </th>
+            {/each}
           </tr>
         </thead>
         <tbody>
-          {#each measured as e, i (e.id)}
-            {@const s = samples[i]}
+          {#each sampleRows as { e, s } (e.id)}
             {@const plotted = slotOf(`s:${e.id}`) > 0}
             {@const slot = swatch(e)}
             <tr class:selected={e.id === selId} class:off={!e.on} onclick={() => (selId = e.id)}>
@@ -1135,6 +1166,20 @@
   button.plot[aria-pressed="false"] .key {
     border-top-style: dashed;
     border-top-color: var(--color-border);
+  }
+
+  button.sort {
+    white-space: nowrap;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button.sort .arrow {
+    display: inline-block;
+    width: 1em;
+    margin-left: var(--space-1);
+    font-size: var(--text-xs);
   }
 
   button.link {
