@@ -28,6 +28,8 @@
 >
   {#if p.current}
     {@const current = p.current}
+    <!-- Keyed, so state such as an armed Remove never carries over to another text. -->
+    {#key current.id}
     <div
       class="body"
       role="group"
@@ -76,6 +78,7 @@
         {#each p.authors as a (a)}<option value={a}></option>{/each}
       </datalist>
     </div>
+    {/key}
   {/if}
 </Drawer>
 

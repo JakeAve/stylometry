@@ -12,6 +12,7 @@
   }: { open: boolean; label: string; onclose: () => void; inert?: boolean; children: Snippet } =
     $props();
 
+  // Whatever focus last came from outside the drawer: the latest Edit button, not the first.
   let opener: HTMLElement | null = null;
   $effect(() => {
     if (!open) return;
@@ -26,12 +27,22 @@
 
 <svelte:window
   onkeydown={(ev) => {
-    if (open && ev.key === "Escape" && !ev.defaultPrevented) onclose();
+    if (!open || ev.key !== "Escape" || ev.defaultPrevented) return;
+    // Esc there closes a suggestion list or a select's menu first.
+    if ((ev.target as Element).closest?.("select, input[list]")) return;
+    onclose();
   }}
 />
 
 {#if open}
-  <aside aria-label={label} {inert}>
+  <aside
+    aria-label={label}
+    {inert}
+    onfocusin={(ev) => {
+      const from = ev.relatedTarget as HTMLElement | null;
+      if (from && !ev.currentTarget.contains(from)) opener = from;
+    }}
+  >
     <button type="button" class="quiet close" aria-label="Close" onclick={onclose}>×</button>
     {@render children()}
   </aside>

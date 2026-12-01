@@ -13,6 +13,7 @@
 
   let armed = $state(false);
   let button = $state<HTMLButtonElement>();
+  let group = $state<HTMLElement>();
 
   const disarm = async (refocus = false) => {
     armed = false;
@@ -28,9 +29,18 @@
   };
 </script>
 
+<!-- Safari and Firefox on macOS don't focus a clicked button, so focusout alone can miss a click
+     elsewhere. -->
+<svelte:window
+  onpointerdown={(ev) => {
+    if (armed && !group?.contains(ev.target as Node)) void disarm();
+  }}
+/>
+
 <span
   class="confirm"
   role="group"
+  bind:this={group}
   onfocusout={(ev) => {
     if (!ev.currentTarget.contains(ev.relatedTarget as Node | null)) void disarm();
   }}
@@ -40,11 +50,19 @@
     class={armed ? "danger" : "quiet"}
     bind:this={button}
     aria-label={armed ? `${confirm}: ${name}` : `${label} ${name}`}
-    onclick={() => (armed ? onconfirm() : (armed = true))}
+    onclick={(ev) => {
+      ev.stopPropagation(); // a table row would select itself
+      if (armed) onconfirm();
+      else armed = true;
+    }}
     {onkeydown}>{armed ? confirm : label}</button
   >
   {#if armed}
-    <button type="button" class="quiet" onclick={() => disarm(true)} {onkeydown}>Cancel</button>
+    <button type="button" class="quiet" onclick={(ev) => {
+        ev.stopPropagation();
+        void disarm(true);
+      }}
+      {onkeydown}>Cancel</button>
   {/if}
 </span>
 
