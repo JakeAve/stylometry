@@ -1,38 +1,50 @@
 // Eigen-decomposition of a symmetric matrix by cyclic Jacobi rotations.
 // `vectors[i]` is the unit eigenvector for `values[i]`, largest value first.
 export function eigSym(a: number[][]): { values: number[]; vectors: number[][] } {
+  // Flat typed arrays: nested arrays made a 300-word map take over a second per solve.
+  // `vt` holds the eigenvectors as rows, so each rotation touches two contiguous rows of it.
   const n = a.length;
-  const m = a.map((r) => [...r]);
-  const v = m.map((_, i) => m.map((_, j) => +(i === j)));
-  const total = m.reduce((s, r) => s + r.reduce((t, x) => t + x * x, 0), 0);
+  const m = Float64Array.from(a.flat());
+  const vt = new Float64Array(n * n);
+  for (let i = 0; i < n; i++) vt[i * n + i] = 1;
+  let total = 0;
+  for (let i = 0; i < n * n; i++) total += m[i] * m[i];
   for (let sweep = 0; sweep < 100; sweep++) {
     let off = 0;
-    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += m[p][q] ** 2;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += m[p * n + q] ** 2;
     if (off <= 1e-24 * total) break;
     for (let p = 0; p < n; p++)
       for (let q = p + 1; q < n; q++) {
-        if (!m[p][q]) continue;
-        const theta = (m[q][q] - m[p][p]) / (2 * m[p][q]);
+        const apq = m[p * n + q];
+        if (!apq) continue;
+        const theta = (m[q * n + q] - m[p * n + p]) / (2 * apq);
         const t = (theta < 0 ? -1 : 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
         const c = 1 / Math.sqrt(t * t + 1);
         const s = t * c;
-        for (const r of [m, v])
-          for (let k = 0; k < n; k++) {
-            const kp = r[k][p];
-            const kq = r[k][q];
-            r[k][p] = c * kp - s * kq;
-            r[k][q] = s * kp + c * kq;
-          }
+        const P = p * n,
+          Q = q * n;
+        // Symmetric update (Numerical Recipes' jacobi): rows p and q, mirrored into the columns.
         for (let k = 0; k < n; k++) {
-          const pk = m[p][k];
-          const qk = m[q][k];
-          m[p][k] = c * pk - s * qk;
-          m[q][k] = s * pk + c * qk;
+          if (k !== p && k !== q) {
+            const kp = m[P + k];
+            const kq = m[Q + k];
+            m[P + k] = m[k * n + p] = c * kp - s * kq;
+            m[Q + k] = m[k * n + q] = s * kp + c * kq;
+          }
+          const vp = vt[P + k];
+          const vq = vt[Q + k];
+          vt[P + k] = c * vp - s * vq;
+          vt[Q + k] = s * vp + c * vq;
         }
+        m[P + p] -= t * apq;
+        m[Q + q] += t * apq;
+        m[P + q] = m[Q + p] = 0;
       }
   }
-  return m
-    .map((_, i) => ({ value: m[i][i], vector: v.map((r) => r[i]) }))
+  return Array.from({ length: n }, (_, i) => ({
+    value: m[i * n + i],
+    vector: Array.from(vt.subarray(i * n, i * n + n)),
+  }))
     .sort((x, y) => y.value - x.value)
     .reduce((o, e) => (o.values.push(e.value), o.vectors.push(e.vector), o), {
       values: [] as number[],

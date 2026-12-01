@@ -97,12 +97,16 @@ export class ProjectState {
     // Analysis reads each sample's settled text, which catches up once typing pauses for a delay
     // that grows with the text, so a keystroke in a long text doesn't re-run the analysis. A
     // sample seen for the first time (load, new, split) settles at once.
+    // Writes #settled once per run: each write walks every derived downstream of it, so a write
+    // per sample froze a 190-sample project's load for half a minute.
     $effect(() => {
       const ids = new Set<number>();
+      const settled = untrack(() => this.#settled);
+      let next: Map<number, string> | undefined;
       for (const { id, text } of this.samples) {
         ids.add(id);
         clearTimeout(this.#settleTimers.get(id));
-        const was = untrack(() => this.#settled.get(id));
+        const was = settled.get(id);
         if (was === text) continue;
         const wait = was === undefined ? 0 : settleDelay(text.length);
         if (wait)
@@ -110,12 +114,11 @@ export class ProjectState {
             id,
             setTimeout(() => this.#settleAfterPaint(id, text), wait),
           );
-        else untrack(() => this.#settle(id, text));
+        else (next ??= new Map(settled)).set(id, text);
       }
-      untrack(() => {
-        if ([...this.#settled.keys()].some((id) => !ids.has(id)))
-          this.#settled = new Map([...this.#settled].filter(([id]) => ids.has(id)));
-      });
+      if ([...settled.keys()].some((id) => !ids.has(id)))
+        next = new Map([...(next ?? settled)].filter(([id]) => ids.has(id)));
+      if (next) untrack(() => (this.#settled = next));
     });
   }
 
@@ -131,7 +134,9 @@ export class ProjectState {
     if (p) {
       this.name = p.name;
       this.#nextId = nextIdAfter(p.samples);
-      this.#settled = new Map(); // restored texts are analysed at once
+      // Restored texts count as settled, so the settle effect has nothing to write on load: a write
+      // after the first render would recompute every analysis a second time.
+      this.#settled = new Map(p.samples.map((s) => [s.id, s.text]));
       // Older projects kept `slot` and `hidden` on each sample; they restart on the default.
       this.samples = p.samples.map(({ id, name, author, text, on }) => ({
         id,
@@ -313,16 +318,14 @@ export class ProjectState {
 
   #settled = $state.raw(new Map<number, string>());
   #settleTimers = new Map<number, ReturnType<typeof setTimeout>>();
-  #settle(id: number, text: string) {
-    this.#settled = new Map(this.#settled).set(id, text);
-  }
   // The analysis blocks the page, so the message is painted first and cleared in the same update
   // that shows the results. A text edited again meanwhile is left to its newer timer.
   #settleAfterPaint(id: number, text: string) {
     this.analysing = true;
     requestAnimationFrame(() =>
       setTimeout(() => {
-        if (this.samples.find((s) => s.id === id)?.text === text) this.#settle(id, text);
+        if (this.samples.find((s) => s.id === id)?.text === text)
+          this.#settled = new Map(this.#settled).set(id, text);
         this.analysing = false;
       }),
     );
