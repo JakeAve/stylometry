@@ -183,8 +183,15 @@
     if (selId === id) selId = samples[Math.min(i, samples.length - 1)]?.id ?? 0;
   }
 
-  function toggleOn(s: Sample) {
-    s.on = !s.on;
+  // Shift-click ticks or unticks every visible row between the last click and this one.
+  let anchor = 0;
+  function tick(id: number, on: boolean, shift: boolean) {
+    const ids = groups.flatMap((g) => (isOpen(g) ? g.rows.map((r) => r.e.id) : []));
+    const a = ids.indexOf(anchor),
+      b = ids.indexOf(id);
+    const range = shift && a >= 0 ? ids.slice(Math.min(a, b), Math.max(a, b) + 1) : [id];
+    for (const s of samples) if (range.includes(s.id)) s.on = on;
+    anchor = id;
   }
 
   // The first add or remove saves the default entries, so later changes keep their colours.
@@ -306,6 +313,17 @@
       return dir * (typeof x === "number" ? x - (y as number) : collator.compare(x, y as string));
     });
   });
+  // Rows grouped by author, groups in the order their first row sorts. One group draws no header.
+  const groups = $derived.by(() => {
+    const by = new Map<string, typeof sampleRows>();
+    for (const r of sampleRows) {
+      const a = r.e.author.trim();
+      by.set(a, [...(by.get(a) ?? []), r]);
+    }
+    return [...by].map(([author, rows]) => ({ author, rows }));
+  });
+  let collapsed = $state<string[]>([]);
+  const isOpen = (g: { author: string }) => groups.length < 2 || !collapsed.includes(g.author);
 
   const cands = $derived(
     measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),
@@ -485,7 +503,7 @@
                 indeterminate={samples.some((s) => s.on) && !samples.every((s) => s.on)}
                 onchange={(ev) => {
                   const on = ev.currentTarget.checked;
-                  for (const s of samples) if (s.on !== on) toggleOn(s);
+                  for (const s of samples) s.on = on;
                 }}
               />
             </th>
@@ -503,8 +521,45 @@
             {/each}
           </tr>
         </thead>
-        <tbody>
-          {#each sampleRows as { e, s } (e.id)}
+        {#each groups as g (g.author)}
+          {@const n = g.rows.filter((r) => r.e.on).length}
+          {@const label = g.author || "unknown"}
+          <tbody>
+          {#if groups.length > 1}
+            <tr class="group">
+              <td>
+                <input
+                  type="checkbox"
+                  aria-label="Analyse all by {label}"
+                  checked={n === g.rows.length}
+                  indeterminate={n > 0 && n < g.rows.length}
+                  onchange={(ev) => {
+                    const on = ev.currentTarget.checked;
+                    for (const r of g.rows) r.s.on = on;
+                  }}
+                />
+              </td>
+              <th scope="rowgroup" colspan="4">
+                <button
+                  type="button"
+                  class="link"
+                  aria-expanded={isOpen(g)}
+                  onclick={() =>
+                    (collapsed = isOpen(g)
+                      ? [...collapsed, g.author]
+                      : collapsed.filter((a) => a !== g.author))}
+                >
+                  <span class="arrow" aria-hidden="true">{isOpen(g) ? "▾" : "▸"}</span>{label}
+                </button>
+                <span class="unit">
+                  {n} of {g.rows.length} analysed · {g.rows
+                    .reduce((t, r) => t + r.e.m.words, 0)
+                    .toLocaleString()} words
+                </span>
+              </th>
+            </tr>
+          {/if}
+          {#each isOpen(g) ? g.rows : [] as { e } (e.id)}
             {@const plotted = slotOf(`s:${e.id}`) > 0}
             {@const slot = swatch(e)}
             <tr class:selected={e.id === selId} class:off={!e.on} onclick={() => (selId = e.id)}>
@@ -513,8 +568,10 @@
                   type="checkbox"
                   aria-label="Analyse {e.name}"
                   checked={e.on}
-                  onclick={(ev) => ev.stopPropagation()}
-                  onchange={() => toggleOn(s)}
+                  onclick={(ev) => {
+                    ev.stopPropagation();
+                    tick(e.id, ev.currentTarget.checked, ev.shiftKey);
+                  }}
                 />
               </td>
               <td>
@@ -545,7 +602,8 @@
               </td>
             </tr>
           {/each}
-        </tbody>
+          </tbody>
+        {/each}
       </table>
     </div>
     <div class="actions">
@@ -1113,6 +1171,33 @@
 
   .samples tbody tr {
     cursor: pointer;
+  }
+
+  .samples tr.group {
+    cursor: default;
+    background: var(--color-surface);
+  }
+
+  .samples tr.group th {
+    text-align: left;
+  }
+
+  .samples tr.group button {
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+  }
+
+  .samples tr.group .arrow {
+    display: inline-block;
+    width: 1.25em;
+  }
+
+  .samples tr.group .unit {
+    margin-left: var(--space-3);
+  }
+
+  .samples tbody {
+    user-select: none; /* shift-click would select the text between the two rows */
   }
 
   .samples tr.selected {
