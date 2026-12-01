@@ -104,14 +104,7 @@
 
   // Who each text with no author is grouped with first, by author; with no known texts, by name.
   const takeaway = $derived.by(() => {
-    // Pending, a sentence of the same shape with stand-ins holds the takeaway's space.
-    if (!tree || !built) {
-      const a = known.map((k) => k.author).reduce((x, y) => (y.length > x.length ? y : x), "");
-      const n = rows - tested.length;
-      return tested.length
-        ? tested.map((t) => `${t.label} is grouped first with 00 ${a} texts and 00 ${a} texts`).join("; ") + "."
-        : `${n} of ${n} known texts are grouped first only with texts by their own author.`;
-    }
+    if (!tree || !built) return "";
     const nKnown = leaves.length - built.tested.length;
     if (!built.tested.length) {
       const own = leaves.filter((leaf, l) =>
