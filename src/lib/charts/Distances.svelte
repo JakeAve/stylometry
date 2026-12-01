@@ -19,7 +19,12 @@
     ...known.map((t, i) => ({ key: `k${i}`, label: t.label, author: t.author, z: zs(model, t) })),
   ]);
   const d = $derived(texts.map((a) => texts.map((b) => (a === b ? 0 : (cosineDelta(a.z, b.z) ?? 1)))));
-  const off = $derived(d.flatMap((r, i) => r.filter((_, j) => j !== i)));
+  // Past FULL texts the n × n grid swamps the page (190 texts: 145,000 elements), so each text
+  // lists its NEAR nearest instead.
+  const FULL = 80;
+  const NEAR = 5;
+  const nearby = $derived(texts.length > FULL ? nearestFew(d, NEAR) : null);
+  const off = $derived(nearby ? nearby.flat().map((x) => x.v) : d.flatMap((r, i) => r.filter((_, j) => j !== i)));
   const lo = $derived(Math.min(...off));
   const hi = $derived(Math.max(...off));
   // Shading runs from the furthest pair (none) to the closest (full).
@@ -28,11 +33,6 @@
     texts.flatMap((_, i) => texts.slice(i + 1).map((_, k) => ({ i, j: i + 1 + k, v: d[i][i + 1 + k] }))),
   );
   const fmt = (v: number) => v.toFixed(2);
-  // Past FULL texts the n × n grid swamps the page (190 texts: 145,000 elements), so each text
-  // lists its NEAR nearest instead.
-  const FULL = 80;
-  const NEAR = 5;
-  const nearby = $derived(texts.length > FULL ? nearestFew(d, NEAR) : null);
 
   const takeaway = $derived.by(() => {
     const near = (i: number) => {
@@ -166,7 +166,8 @@
         : "the reference corpus, 135 chunks of five kinds of writing (the baseline)"}, and two texts
       are close when they over- and under-use the same words. 0 is the same profile, 1 unrelated, 2
       opposite. Shading runs from the furthest pair here (none) to the closest (strongest).
-      {#if nearby}With more than {FULL} texts each row lists only that text's {NEAR} nearest.{/if}
+      {#if nearby}With more than {FULL} texts each row lists only that text's {NEAR} nearest,
+        and shading runs over the distances shown.{/if}
     </p>
   {/snippet}
 </ChartCard>
