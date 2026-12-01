@@ -39,7 +39,7 @@
     {#if p.enough.length >= 2}
       <TrackRecord
         known={p.enough}
-        current={p.baseline === "batch" ? p.candidates.vocab.length : 0}
+        current={p.baseline === "batch" ? p.candidates.vocab.length : null}
         authors={p.enough.length}
       />
     {:else}

@@ -201,7 +201,7 @@
           ry={oneAxis ? LANE_PX / 4 : g.ry * frame.k}
           transform="rotate({-g.angle} {sx(g.x)} {sy(g.y)})"
         />
-        {#each points.filter((p) => p.author === g.author) as p (p.label)}
+        {#each points.filter((p) => p.author === g.author) as p, i (i)}
           <circle class="known" cx={sx(p.xy[0])} cy={sy(p.xy[1])} r="3.5">
             <title>{p.label}, {p.author}</title>
           </circle>

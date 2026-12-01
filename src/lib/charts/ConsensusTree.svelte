@@ -90,7 +90,10 @@
     const nKnown = leaves.length - built.tested.length;
     if (!built.tested.length) {
       const own = leaves.filter((leaf, l) =>
-        neighbours(tree, l, () => true).every((o) => leaves[o].author === leaf.author),
+        {
+          const with_ = neighbours(tree, l, () => true);
+          return with_.length > 0 && with_.every((o) => leaves[o].author === leaf.author);
+        },
       ).length;
       return `${own} of ${nKnown} known texts are grouped first only with texts by their own author.`;
     }

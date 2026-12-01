@@ -143,6 +143,8 @@ describe("chunks", () => {
       "Ten eleven twelve.",
     ]);
     expect(chunkText(text, 3).join(" ")).toBe(text);
+    // No sentence ends: still n pieces, cut between words.
+    expect(chunkText("a b c d e f g h i j k l", 3)).toHaveLength(3);
   });
 });
 

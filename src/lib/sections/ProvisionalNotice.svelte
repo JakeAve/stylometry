@@ -9,7 +9,7 @@
   const n = (v: number) => v.toLocaleString();
   const thin = $derived(
     p.thin.map((author) => {
-      const s = p.measured.find((e) => e.on && e.author.trim() === author)!;
+      const s = p.measured.find((e) => e.on && e.text.trim() && e.author.trim() === author)!;
       return { author, s, words: s.m.words, pieces: Math.floor(s.m.words / TEXT_WORDS) };
     }),
   );

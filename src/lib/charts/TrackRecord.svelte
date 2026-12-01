@@ -7,7 +7,8 @@
     // The known texts' tokens by author, to rebuild the vocabulary at other sizes.
     known: Parameters<typeof mfwCurve>[0];
     // The vocabulary size the verdicts use.
-    current: number;
+    // The vocabulary size the verdicts use; null when they use the reference instead.
+    current: number | null;
     authors: number;
   };
   let { known, current, authors }: Props = $props();
@@ -96,7 +97,9 @@
     <p>
       The verdict's leave-one-out track record, with the vocabulary cut to each size (words along
       the bottom, share of held-out known texts that go back to their author, averaged per author,
-      up the side). The big dot is the {current} words the verdicts use, and the dashed line is guessing.
+      up the side).{current === null
+        ? ""
+        : ` The big dot is the ${current} words the verdicts use.`} The dashed line is guessing.
       The baseline is your known texts.
     </p>
     <p>

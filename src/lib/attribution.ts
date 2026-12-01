@@ -66,7 +66,10 @@ export function chunkText(text: string, n: number): string[] {
     const end = /[.!?]["'”’)\]]*\s+/g;
     end.lastIndex = target;
     const m = end.exec(text);
-    const cut = m ? m.index + m[0].length : text.indexOf(" ", target) + 1 || text.length;
+    // A sentence end past the next piece's share would leave that piece empty; cut between words.
+    const next = Math.round((text.length * (k + 1)) / n);
+    const cut =
+      m && m.index < next ? m.index + m[0].length : text.indexOf(" ", target) + 1 || text.length;
     out.push(text.slice(from, cut));
     from = cut;
   }

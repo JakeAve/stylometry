@@ -77,7 +77,8 @@
                 class:self={i === j}
                 style:--shade="{shade(d[i][j])}%"
                 title={i === j ? undefined : `${a.label} to ${b.label}: ${fmt(d[i][j])}`}
-              ></td>
+                ><span class="visually-hidden">{i === j ? "—" : fmt(d[i][j])}</span></td
+              >
             {/each}
           </tr>
         {/each}

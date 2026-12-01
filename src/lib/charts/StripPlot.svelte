@@ -137,7 +137,7 @@
             rx="4"
           />
           <line class="mean" x1={sx(band.mean)} x2={sx(band.mean)} y1={y - 11} y2={y + 11} />
-          {#each known.filter((p) => p.author === a) as p, i (p.label)}
+          {#each known.filter((p) => p.author === a) as p, i (i)}
             {@const cy = y + ((i % 5) - 2) * 3}
             <circle class="known" class:miss={showMisses && p.miss} cx={sx(p.x)} {cy} r="3.5">
               <title>{p.label}, {a}{p.miss ? ` (held out, it goes to ${p.miss})` : ""}</title>
