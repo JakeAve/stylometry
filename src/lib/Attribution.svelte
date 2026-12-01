@@ -268,6 +268,8 @@
   <LdaMap {model} known={candidates.texts} {tested} colorOf={rowColor} />
 {/if}
 
+<LdaMap kind="pca" vocab={candidates.vocab} {model} known={candidates.texts} {tested} colorOf={rowColor} />
+
 <section aria-labelledby="markers-title">
   <h3 id="markers-title">The words that separate them</h3>
   <div class="scroll">

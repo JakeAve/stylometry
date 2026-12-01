@@ -1,6 +1,6 @@
 <script lang="ts">
   import { zs, type Counts, type KnownText, type Model } from "./attribution";
-  import { lda, project } from "./lda";
+  import { lda, pca, project, unit } from "./lda";
   import { nearestOn, placeLabels, type Box } from "./labels";
 
   type Props = {
@@ -9,21 +9,30 @@
     tested: { id: number; label: string; color: string; c: Counts }[];
     // An author's colour, or undefined to draw them grey.
     colorOf: (author: string) => string | undefined;
+    // "lda" separates the given authors; "pca" ignores them and maps the largest spread.
+    kind?: "lda" | "pca";
+    // With PCA, the words drawn as loading arrows.
+    vocab?: string[];
   };
-  let { model, known, tested, colorOf }: Props = $props();
+  let { model, known, tested, colorOf, kind = "lda", vocab = [] }: Props = $props();
 
   const W = 600;
   const MAX_H = 560;
   const PAD = 28;
 
+  // PCA works on unit vectors, so both its fit and its placements go through `unit`.
+  const vec = (c: Counts) => (kind === "pca" ? unit(zs(model, c)) : zs(model, c));
   const map = $derived(
-    lda(
-      known.map((t) => zs(model, t)),
-      known.map((t) => t.author),
-    ),
+    kind === "pca"
+      ? pca(known.map((t) => zs(model, t)))
+      : lda(
+          known.map((t) => zs(model, t)),
+          known.map((t) => t.author),
+        ),
   );
-  const points = $derived(known.map((t) => ({ ...t, xy: project(map, zs(model, t)) })));
-  const samples = $derived(tested.map((t) => ({ ...t, xy: project(map, zs(model, t.c)) })));
+  const axis = $derived(kind === "pca" ? "PC" : "LD");
+  const points = $derived(known.map((t) => ({ ...t, xy: project(map, vec(t)) })));
+  const samples = $derived(tested.map((t) => ({ ...t, xy: project(map, vec(t.c)) })));
 
   // Each author's mean and one-standard-deviation ellipse on the map.
   const groups = $derived(
@@ -58,10 +67,26 @@
       Math.max(...all.map((p) => p[1])),
     ];
     const k = Math.min((W - 2 * PAD) / (x1 - x0 || 1), (MAX_H - 2 * PAD) / (y1 - y0 || 1));
-    return { x0, y1, k, h: (y1 - y0) * k + 2 * PAD };
+    return { x0, x1, y0, y1, k, h: (y1 - y0) * k + 2 * PAD };
+  });
+  // Biplot: the words that pull hardest on the two axes, as arrows from the centre, scaled so the
+  // longest reaches 80% of the nearest frame edge. Only direction and relative length mean anything.
+  const LOADINGS = 8;
+  const arrows = $derived.by(() => {
+    if (kind !== "pca" || !vocab.length) return [];
+    const ws = vocab
+      .map((word, j) => ({ word, x: map.axes[0][j], y: map.axes[1]?.[j] ?? 0 }))
+      .map((w) => ({ ...w, len: Math.hypot(w.x, w.y) }))
+      .sort((a, b) => b.len - a.len)
+      .slice(0, LOADINGS);
+    const room = Math.min(
+      ...[frame.x0, frame.x1, frame.y0, frame.y1].map((v) => Math.abs(v) || Infinity),
+    );
+    const k = (0.8 * room) / (ws[0]?.len || 1);
+    return ws.map((w) => ({ ...w, x: w.x * k, y: w.y * k }));
   });
   const sx = (x: number) => PAD + (x - frame.x0) * frame.k;
-  // SVG y grows downward; LD2 grows upward.
+  // SVG y grows downward; the second axis grows upward.
   const sy = (y: number) => PAD + (frame.y1 - y) * frame.k;
   const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -112,12 +137,14 @@
   });
 </script>
 
-<section aria-labelledby="map-title">
-  <h3 id="map-title">Author map</h3>
+<section aria-labelledby="{kind}-map-title">
+  <h3 id="{kind}-map-title">{kind === "pca" ? "Unsupervised map" : "Author map"}</h3>
   <svg
     viewBox="0 0 {W} {frame.h}"
     role="img"
-    aria-label="Scatter of every known text and sample on the two axes that best separate the authors."
+    aria-label="Scatter of every known text and sample on the two axes that {kind === 'pca'
+      ? 'spread the texts most, ignoring authors'
+      : 'best separate the authors'}."
   >
     <line class="zero" x1={sx(0)} x2={sx(0)} y1="0" y2={frame.h} />
     <line class="zero" x1="0" x2={W} y1={sy(0)} y2={sy(0)} />
@@ -138,6 +165,12 @@
         {/each}
       </g>
     {/each}
+    {#each arrows as a (a.word)}
+      <line class="loading" x1={sx(0)} y1={sy(0)} x2={sx(a.x)} y2={sy(a.y)} />
+      <text class="word" x={sx(a.x)} y={sy(a.y)} dx={a.x < 0 ? -3 : 3} text-anchor={a.x < 0 ? "end" : "start"}
+        >{a.word}</text
+      >
+    {/each}
     {#each samples as s (s.id)}
       <circle class="tested" style:--c={s.color} cx={sx(s.xy[0])} cy={sy(s.xy[1])} r="6">
         <title>{s.label}</title>
@@ -153,11 +186,24 @@
         >{l.text}</text
       >
     {/each}
-    <text class="axis" x={W - 4} y={sy(0) - 6} text-anchor="end">LD1 · {pct(map.share[0])}</text>
-    <text class="axis" x={sx(0) + 6} y="10">LD2 · {pct(map.share[1] ?? 0)}</text>
+    <text class="axis" x={W - 4} y={sy(0) - 6} text-anchor="end">{axis}1 · {pct(map.share[0])}</text>
+    <text class="axis" x={sx(0) + 6} y="10">{axis}2 · {pct(map.share[1] ?? 0)}</text>
   </svg>
   <details>
     <summary>Details</summary>
+    {#if kind === "pca"}
+    <p class="hint">
+      Principal component analysis on the {model.centroids[0].length} most frequent words, Burrows'
+      classic view. Unlike the author map, it is never told who wrote what: PC1 is the direction in
+      which the known texts differ most, and PC2 the most after that. If authors still form their own
+      clouds here, the separation is real rather than drawn by the method. If PC1 splits texts by
+      genre or period instead, that is what dominates the word rates, and verdicts may be measuring
+      it too. Each text's z-scores are scaled to length 1 first, so distance on the map follows
+      Cosine Delta. The percentages are each axis's part of the total variance. Colours are added
+      after the fit. The arrows are the {LOADINGS} words that weigh most on the two axes: a text
+      lies toward a word's arrow when it uses that word more than the average known text.
+    </p>
+    {:else}
     <p class="hint">
       Linear discriminant analysis: of all the ways to weigh the {model.centroids[0].length} words,
       LD1 is the one that pulls the author means furthest apart compared with how much each
@@ -167,6 +213,7 @@
       big dots are the samples with no author. The known texts trained the axes, so their clusters
       look tighter than a new text by the same author would land.
     </p>
+    {/if}
   </details>
 </section>
 
@@ -193,6 +240,22 @@
     stroke: var(--c);
     stroke-width: 1;
     stroke-opacity: 0.6;
+  }
+
+  .loading {
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    stroke-opacity: 0.7;
+  }
+
+  .word {
+    font-size: var(--text-xs);
+    font-style: italic;
+    fill: var(--color-text-muted);
+    dominant-baseline: middle;
+    paint-order: stroke;
+    stroke: var(--color-bg);
+    stroke-width: 3px;
   }
 
   .zero {

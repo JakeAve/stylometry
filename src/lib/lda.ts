@@ -92,3 +92,27 @@ export function lda(xs: number[][], labels: string[], dims = 2, shrink = 0.5): L
 
 export const project = (l: Lda, x: number[]) =>
   l.axes.map((a) => a.reduce((s, w, j) => s + w * (x[j] - l.centre[j]), 0));
+
+// Principal components: the directions of greatest spread across all texts, labels unseen.
+// Rows are scaled to length 1 first (see `unit`), so map distance follows Cosine Delta.
+// `share` is each axis's part of the total variance.
+export function pca(xs: number[][], dims = 2): Lda {
+  const us = xs.map(unit);
+  const centre = mean(us);
+  const ds = us.map((u) => u.map((v, j) => v - centre[j]));
+  const cov = centre.map((_, j) =>
+    centre.map((_, k) => ds.reduce((s, d) => s + d[j] * d[k], 0) / Math.max(1, ds.length - 1)),
+  );
+  const e = eigSym(cov);
+  const total = e.values.reduce((s, x) => s + Math.max(0, x), 0) || 1;
+  return {
+    axes: e.vectors.slice(0, dims),
+    share: e.values.slice(0, dims).map((x) => Math.max(0, x) / total),
+    centre,
+  };
+}
+
+export const unit = (x: number[]) => {
+  const n = Math.hypot(...x);
+  return n ? x.map((v) => v / n) : x;
+};
