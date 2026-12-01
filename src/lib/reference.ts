@@ -6,10 +6,17 @@ export type SourceType = "historical" | "books" | "news" | "blogs" | "ai";
 export type Reference = {
   version: string;
   features: Record<FeatureId, { mean: number; std: number }>;
+  // The most frequent words of the chunks, most frequent first, with each one's rate per 1,000 words.
+  words: { vocab: string[]; mean: number[]; sd: number[] };
   chunks: { type: SourceType; text: string; values: Features }[];
 };
 
 export const reference = data as Reference;
+
+// How many words build-reference.ts freezes, and what the reference baseline uses by default.
+// Measured on the Federalist and D&C demos: 100, 300 and 500 words track record 60/62, 61/62, 61/62
+// (Federalist) and 70/74, 72/74, 73/74 (D&C), so 300 is enough and 500 adds rare words.
+export const WORD_COUNT = 300;
 
 export function zScore(id: FeatureId, value: number | null, ref = reference): number | null {
   const { mean, std } = ref.features[id];
@@ -59,4 +66,19 @@ export function cosineDelta(a: (number | null)[], b: (number | null)[]): number 
     nb += y * y;
   });
   return na && nb ? 1 - dot / Math.sqrt(na * nb) : null;
+}
+
+// Spread of a word's rate never goes below this share of its mean rate, so a word the chunks
+// barely varied on can't turn a small difference into a huge z-score. 0 to 0.5 changed no demo
+// result by more than one text; 0.25 is the middle.
+export const SD_FLOOR = 0.25;
+
+// The first `size` frozen words with their mean rate and floored sd, per 1,000 words.
+export function referenceWords(size: number, ref = reference) {
+  const { vocab, mean, sd } = ref.words;
+  return {
+    vocab: vocab.slice(0, size),
+    mean: mean.slice(0, size),
+    sd: sd.slice(0, size).map((s, j) => Math.max(s, SD_FLOOR * mean[j])),
+  };
 }
