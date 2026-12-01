@@ -7,10 +7,12 @@
     model: Model;
     known: KnownText[];
     tested: Tested[];
-    loo: ReturnType<typeof leaveOneOut>;
+    // The track record, when an author has two texts to hold out.
+    loo: ReturnType<typeof leaveOneOut> | null;
     colorOf: (author: string) => string;
+    thin?: string[];
   };
-  let { model, known: knownTexts, tested: testedTexts, loo, colorOf }: Props = $props();
+  let { model, known: knownTexts, tested: testedTexts, loo, colorOf, thin = [] }: Props = $props();
 
   // Drawn at the figure's own width, so one unit is one CSS pixel and labels keep their size.
   let box = $state(600);
@@ -34,7 +36,7 @@
   const at = (c: Parameters<typeof position>[1]) =>
     position(model, c, authors.indexOf(right), authors.indexOf(left));
 
-  const missTo = $derived(new Map(loo.misses.map((m) => [m.index, m.to])));
+  const missTo = $derived(new Map((loo?.misses ?? []).map((m) => [m.index, m.to])));
   const known = $derived(knownTexts.map((p, i) => ({ ...p, x: at(p), miss: missTo.get(i) })));
   const tested = $derived(testedTexts.map((t) => ({ ...t, x: at(t.c) })));
   // Each author's spread on the line: mean ± one standard deviation of their known texts.
@@ -85,7 +87,7 @@
   const height = $derived(testedY + ROW + 24);
 </script>
 
-<ChartCard id="line-title" title="Where each text sits" {takeaway}>
+<ChartCard id="line-title" title="Where each text sits" {takeaway} provisional={thin.length > 0}>
   {#snippet controls()}
     {#if authors.length > 2}
       <label
@@ -99,10 +101,12 @@
         </select></label
       >
     {/if}
-    <label
-      ><input type="checkbox" bind:checked={showMisses} /> Ring known texts that go elsewhere ({loo
-        .misses.length})</label
-    >
+    {#if loo}
+      <label
+        ><input type="checkbox" bind:checked={showMisses} /> Ring known texts that go elsewhere ({loo
+          .misses.length})</label
+      >
+    {/if}
   {/snippet}
   <div bind:clientWidth={box}>
     <svg
@@ -117,7 +121,12 @@
       {#each authors as a, r (a)}
         {@const y = (r + 0.5) * ROW}
         {@const band = bands.get(a)!}
-        <g class="row" class:end={a === left || a === right} style:--c={colorOf(a)}>
+        <g
+          class="row"
+          class:end={a === left || a === right}
+          class:thin={thin.includes(a)}
+          style:--c={colorOf(a)}
+        >
           <text class="row-label" x="0" {y}>{a}</text>
           <rect
             class="band"
@@ -158,7 +167,9 @@
     </svg>
   </div>
   {#snippet legend()}
-    {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a}</span>{/each}
+    {#each authors as a (a)}<span
+        ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a}</span
+      >{/each}
     <span><Swatch hollow /> No author</span>
   {/snippet}
   {#snippet numbers()}
@@ -188,7 +199,9 @@
     </p>
     <p>
       Position is the cosine between a text's word-rate profile and the line from {left} to {right},
-      with words scored against your known texts' own mean and spread (the baseline).
+      with words scored against {model.baseline === "batch"
+        ? "your known texts' own mean and spread (the baseline)"
+        : "the reference corpus, 135 chunks of five kinds of writing (the baseline), since an author with one text has no spread of its own"}.
     </p>
   {/snippet}
 </ChartCard>
@@ -208,6 +221,12 @@
 
   .row.end .known {
     fill-opacity: 0.9;
+  }
+
+  .thin .known {
+    fill-opacity: 0.35;
+    stroke: var(--c);
+    stroke-dasharray: 2 1.5;
   }
 
   .known.miss {

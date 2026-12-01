@@ -63,7 +63,8 @@ ProjectPage
                        its several shapes.
   ComparingSection     how the texts and groups differ: Distances between
                        texts (2 texts) → How the texts cluster (PCA, 3 texts)
-                       | Author map (LDA, 2 groups × 2) → Words that separate
+                       | Author map (LDA, 2 groups × 2; one axis with a lane
+                       per author until a third group) → Words that separate
                        the groups → Along each text → Consensus tree (3 texts)
   VerdictSection       only when a text has no author: Who it sits with →
                        Where each text sits → Track record by vocabulary size
@@ -116,8 +117,9 @@ Every chart is wrapped in `ChartCard`, so they all read the same way:
   the view.
 - Insufficient data replaces the figure with a `Notice` sentence; the card
   and title stay so the nav and page don't jump.
-- A Provisional result keeps its figure: a `Notice` above it names the cause
-  and the fix, and "Provisional" leads the takeaway.
+- A Provisional result keeps its figure and "Provisional" leads its
+  takeaway. The `Notice` naming the cause and the fix sits once at the top of
+  each section it affects (Comparing texts, Verdict), not on every card.
 - "How to read this" always names the baseline the chart was measured
   against.
 - Axis labels say direction in words ("← closer to Mormon").
@@ -139,7 +141,8 @@ Two exist, and the result is only as good as the one used:
 When a comparison falls back to the reference it is **Provisional**, never
 silently:
 
-- The `Notice` names the thin group and why it matters: "Provisional: Madison
+- The `Notice` (once per affected section) names the thin group and why it
+  matters: "Provisional: Madison
   has only one text, so words are weighed against the reference corpus and
   there's no track record for Madison yet. Madison has 1,923 words; aim for
   about 5,000."
@@ -242,7 +245,11 @@ hundreds of texts:
   hairline border, no heavy shadows. Generous vertical rhythm between
   sections (`--space-7`), tight inside cards.
 - **Colour:** data series only for data; the accent for focus, links and the
-  active nav item; danger only for destructive actions. Both light and dark
+  active nav item; danger only for destructive actions; warning
+  (`--color-warning`, `--color-warning-bg`) only for a result to read with
+  caution, such as Provisional: a gently tinted `Notice warning` with a "!"
+  mark, and the word "Provisional" in the warning colour wherever it leads.
+  Never for errors, never on chart marks. Both light and dark
   must be checked.
 - **Motion:** state changes (hover, focus dimming, zoom reset) ease over
   `--duration-base`; nothing animates on load; respect

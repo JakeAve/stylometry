@@ -6,9 +6,10 @@
     model: Model;
     vocab: string[];
     tested: Tested[];
-    loo: ReturnType<typeof leaveOneOut>;
+    loo: ReturnType<typeof leaveOneOut> | null;
+    thin?: string[];
   };
-  let { model, vocab, tested, loo }: Props = $props();
+  let { model, vocab, tested, loo, thin = [] }: Props = $props();
 
   const authors = $derived(model.authors);
   const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -25,16 +26,18 @@
         : [],
     );
   const takeaway = $derived(
-    `${tested.map((t) => `${t.label} sits closer to ${t.best}`).join("; ")}. Holding out one known text at a time, ${loo.correct} of ${loo.total} go back to the right author (${pct(balancedAccuracy(loo.byAuthor))} per author, where guessing gets ${pct(1 / authors.length)}).`,
+    `${tested.map((t) => `${t.label} sits closer to ${t.best}`).join("; ")}. ` +
+      (loo
+        ? `Holding out one known text at a time, ${loo.correct} of ${loo.total} go back to the right author (${pct(balancedAccuracy(loo.byAuthor))} per author, where guessing gets ${pct(1 / authors.length)}).`
+        : "With one text per author there is no track record yet."),
   );
 </script>
 
-<ChartCard id="verdict-title" title="Who each text sits with" {takeaway}>
+<ChartCard id="verdict-title" title="Who each text sits with" {takeaway} provisional={thin.length > 0}>
   {#snippet numbers()}
     <table>
       <caption>
-        Cosine Delta to each author's known texts over their {vocab.length} most frequent words; lower
-        is closer.
+        Cosine Delta to each author's known texts over {vocab.length} common words; lower is closer.
       </caption>
       <thead>
         <tr>
@@ -56,7 +59,7 @@
         {/each}
       </tbody>
     </table>
-    <table>
+    {#if loo}<table>
       <caption>Track record by author: known texts that go back to their author when held out.</caption>
       <thead>
         <tr><th scope="col">Author</th><th scope="col">Back to author</th></tr>
@@ -66,18 +69,20 @@
           <tr><th scope="row">{a.author}</th><td>{a.correct} of {a.total}</td></tr>
         {/each}
       </tbody>
-    </table>
+    </table>{/if}
   {/snippet}
   {#snippet howTo()}
     <p>
       Each author is the average of their known texts. A text goes to the author it is closest to
-      by Cosine Delta (Burrows' Delta measured as an angle): the {vocab.length} most frequent words of
-      the known texts, each word's rate per 1,000 words scored against the known texts' own mean and
-      spread. The baseline is your known texts.
+      by Cosine Delta (Burrows' Delta measured as an angle) over {vocab.length} common words, each
+      word's rate per 1,000 words scored against {model.baseline === "batch"
+        ? "your known texts' own mean and spread (the baseline)"
+        : "the reference corpus, 135 chunks of five kinds of writing (the baseline), since an author with one text has no spread of its own"}.
     </p>
     <p>
       The track record refits without each known text in turn and checks whether it goes back to
-      its author. "Per author" averages each author's own hit rate, so a big author can't hide a
+      its author; an author with one text can't be held out, so only authors with two or more are
+      tested. "Per author" averages each author's own hit rate, so a big author can't hide a
       small one that always fails.
     </p>
   {/snippet}

@@ -27,11 +27,17 @@
     <span class="status" role="status">{STATUS[p.saveStatus]}</span>
   </div>
   {#if p.verdict}
+    {@const v = p.verdict}
     <p class="verdict">
-      {#each p.verdict.texts as t, i (i)}{i ? "; " : ""}{t.label} sits with
+      {#if v.provisional}<span class="provisional">Provisional ·</span>{/if}
+      {#each v.texts as t, i (i)}{i ? "; " : ""}{t.label} sits with
         <strong>{t.best}</strong>{/each}
       <span class="unit">
-        {p.verdict.correct} of {p.verdict.total} held-out known texts go back to the right author
+        {#if v.loo}
+          {v.loo.correct} of {v.loo.total} held-out known texts go back to the right author
+        {:else}
+          no track record yet: each author has one text
+        {/if}
       </span>
     </p>
   {/if}
@@ -87,6 +93,11 @@
     font-family: var(--font-serif);
     font-size: var(--text-lg);
     max-width: var(--measure);
+  }
+
+  .provisional {
+    font-weight: var(--weight-bold);
+    color: var(--color-warning);
   }
 
   .verdict .unit {

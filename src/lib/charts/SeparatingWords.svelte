@@ -9,8 +9,9 @@
     known: KnownText[];
     tested: Tested[];
     colorOf: (author: string) => string;
+    thin?: string[];
   };
-  let { model, vocab, known, tested, colorOf }: Props = $props();
+  let { model, vocab, known, tested, colorOf, thin = [] }: Props = $props();
 
   const MARKERS = 15;
   const authors = $derived(model.authors);
@@ -35,15 +36,20 @@
   });
 </script>
 
-{#snippet dot(r: number, max: number, color: string | null)}
+{#snippet dot(r: number, max: number, color: string | null, dashed = false)}
   <svg viewBox="-12 -12 24 24" role="img" aria-label="{fmt(r)} per 1,000 words">
-    <circle class:hollow={!color} style:--c={color} r={radius(r, max)}
+    <circle class:hollow={!color} class:dashed style:--c={color} r={radius(r, max)}
       ><title>{fmt(r)} per 1,000 words</title></circle
     >
   </svg>
 {/snippet}
 
-<ChartCard id="markers-title" title="Words that separate the authors" {takeaway}>
+<ChartCard
+  id="markers-title"
+  title="Words that separate the authors"
+  {takeaway}
+  provisional={thin.length > 0}
+>
   <div class="scroll">
     <table class="dots">
       <thead>
@@ -58,7 +64,7 @@
           {@const max = Math.max(...authorRates.map((r) => r[j]), ...own.map((r) => r[j]))}
           <tr>
             <th scope="row">{vocab[j]}</th>
-            {#each authorRates as r, k (k)}<td>{@render dot(r[j], max, colorOf(authors[k]))}</td>{/each}
+            {#each authorRates as r, k (k)}<td>{@render dot(r[j], max, colorOf(authors[k]), thin.includes(authors[k]))}</td>{/each}
             {#each own as r, k (k)}<td>{@render dot(r[j], max, null)}</td>{/each}
           </tr>
         {/each}
@@ -66,7 +72,9 @@
     </table>
   </div>
   {#snippet legend()}
-    {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a} mean</span>{/each}
+    {#each authors as a (a)}<span
+        ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a} mean</span
+      >{/each}
     <span><Swatch hollow /> No author</span>
   {/snippet}
   {#snippet numbers()}
@@ -93,7 +101,9 @@
   {#snippet howTo()}
     <p>
       The {MARKERS} words whose rates differ most between the authors' known texts, measured in
-      standard deviations of your known texts (the baseline). Circle area is the rate per 1,000
+      standard deviations from {model.baseline === "batch"
+        ? "your known texts' own mean and spread (the baseline)"
+        : "the reference corpus, 135 chunks of five kinds of writing (the baseline), since an author with one text has no spread of its own"}. Circle area is the rate per 1,000
       words, scaled within each row; hover for the number.
     </p>
   {/snippet}
@@ -119,6 +129,13 @@
   circle {
     fill: var(--c);
     fill-opacity: 0.85;
+  }
+
+  circle.dashed {
+    fill-opacity: 0.35;
+    stroke: var(--c);
+    stroke-dasharray: 2 1.5;
+    vector-effect: non-scaling-stroke;
   }
 
   circle.hollow {

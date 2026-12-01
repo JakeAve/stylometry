@@ -1,9 +1,14 @@
 <script lang="ts">
-  // A colour key for one series: filled in `color`, or a hollow ring in ink for a text under test.
-  let { color, hollow = false }: { color?: string; hollow?: boolean } = $props();
+  // A colour key for one series: filled in `color`, a hollow ring in ink for a text under test, or
+  // a dashed ring for a series whose result is provisional.
+  let {
+    color,
+    hollow = false,
+    dashed = false,
+  }: { color?: string; hollow?: boolean; dashed?: boolean } = $props();
 </script>
 
-<span class="swatch" class:hollow style:--c={color ?? "var(--color-text-muted)"} aria-hidden="true"
+<span class="swatch" class:hollow class:dashed style:--c={color ?? "var(--color-text-muted)"} aria-hidden="true"
 ></span>
 
 <style>
@@ -15,6 +20,11 @@
     border-radius: 50%;
     vertical-align: middle;
     background: var(--c);
+  }
+
+  .dashed {
+    background: color-mix(in oklab, var(--c) 35%, transparent);
+    border: var(--border-width) dashed var(--c);
   }
 
   .hollow {

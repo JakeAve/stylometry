@@ -1,19 +1,23 @@
 import { untrack } from "svelte";
 import {
   candidatesFrom,
+  chunkText,
   distances,
   fit,
   leaveOneOut,
   nearest,
+  pickBaseline,
   splitTexts,
   tokens,
   wordCounts,
+  type Baseline,
   type Candidates,
   type Counts as WordCounts,
+  type Model,
 } from "./attribution";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
-import { zScore } from "./reference";
+import { referenceWords, WORD_COUNT, zScore } from "./reference";
 import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
 
 export const MIN_WORDS = 100;
@@ -21,6 +25,10 @@ const SERIES = 10;
 const seriesColor = (i: number) =>
   i >= 0 && i < SERIES ? `var(--series-${i + 1})` : "var(--color-text-muted)";
 export const CONFIDENT_WORDS = 500;
+// Attribution ballpark (Eder; measured in the layout plan): about 2,000 words per text and
+// 5,000 per author is usually workable. A ballpark, not a pass mark.
+export const TEXT_WORDS = 2000;
+export const AUTHOR_WORDS = 5000;
 
 // One kind of writing sample. An author makes it a known text for attribution; without one it is
 // a text to attribute.
@@ -260,19 +268,31 @@ export class ProjectState {
   // A block with "--- Title" lines splits into one sample per text, keeping the author.
   parts = $derived(this.current ? splitTexts(this.current.text) : []);
   split = () => {
-    const current = this.current;
-    if (!current) return;
-    const { author, id } = current;
-    const i = this.samples.indexOf(current);
-    const pieces = this.parts;
+    if (this.current) this.#replace(this.current, this.parts);
+  };
+  // Cuts one long text into `n` samples of about equal length, named after it.
+  chunk = (id: number, n: number) => {
+    const s = this.samples.find((s) => s.id === id);
+    if (s)
+      this.#replace(
+        s,
+        chunkText(s.text, n).map((text, k) => ({ label: `${s.name} ${k + 1}`, text })),
+      );
+  };
+  #replace(s: Sample, pieces: { label: string; text: string }[]) {
+    const { author, id } = s;
+    const i = this.samples.indexOf(s);
     const open = this.drawerOpen;
+    const wasSel = this.selId === id;
     this.remove(id);
     const added = pieces.map((p) => this.#make(p.label, p.text, author));
     this.samples.splice(i, 0, ...added);
     this.#joinRadar(added);
-    this.selId = this.samples[i].id;
-    this.drawerOpen = open; // stays on the first piece
-  };
+    if (wasSel) {
+      this.selId = this.samples[i].id;
+      this.drawerOpen = open; // stays on the first piece
+    }
+  }
 
   authors = $derived([...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))]);
   // One colour per author for the whole app, in project order, so every chart agrees. Texts
@@ -439,21 +459,33 @@ export class ProjectState {
     return [...byAuthor].map(([author, texts]) => ({ author, texts }));
   });
   enough = $derived(this.ready.filter((a) => a.texts.length >= 2));
+  // Authors with one ticked text: while there are any, words are weighed against the reference
+  // corpus and every comparison is Provisional.
+  thin = $derived(this.ready.filter((a) => a.texts.length === 1).map((a) => a.author));
+  baseline = $derived<Baseline>(
+    this.ready.length ? pickBaseline(this.ready.flatMap((a) => a.texts.map(() => a))) : "reference",
+  );
   // Reuses the vocabulary and counts while the same token arrays go to the same authors, so a
   // rename only relabels.
-  #lastKnown: { authors: string[]; toks: string[][]; result: Candidates } | undefined;
-  candidates = $derived.by((): Candidates | null => {
-    if (this.enough.length < 2) return null;
-    const texts = this.enough.flatMap((a) => a.texts.map((t) => ({ ...t, author: a.author })));
+  #lastKnown:
+    | { authors: string[]; toks: string[][]; baseline: Baseline; result: Candidates }
+    | undefined;
+  candidates = $derived.by((): Candidates => {
+    const baseline = this.baseline;
+    const texts = this.ready.flatMap((a) => a.texts.map((t) => ({ ...t, author: a.author })));
     const last = this.#lastKnown;
     const same =
-      last?.toks.length === texts.length &&
+      last?.baseline === baseline &&
+      last.toks.length === texts.length &&
       texts.every((t, i) => t.toks === last.toks[i] && t.author === last.authors[i]);
     if (!same) {
-      const result = candidatesFrom(this.enough);
+      const result = texts.length
+        ? candidatesFrom(this.ready, undefined, baseline)
+        : { vocab: referenceWords(WORD_COUNT).vocab, texts: [] };
       this.#lastKnown = {
         authors: texts.map((t) => t.author),
         toks: texts.map((t) => t.toks),
+        baseline,
         result,
       };
     }
@@ -463,16 +495,25 @@ export class ProjectState {
   disputed = $derived(
     this.measured.filter((e) => e.on && !e.author.trim() && e.m.words >= MIN_WORDS),
   );
-  // Fitted once here, so the comparing and verdict sections and the header share them.
-  model = $derived(this.candidates && fit(this.candidates.texts));
-  loo = $derived(this.candidates && leaveOneOut(this.candidates.texts));
+  // Fitted once here, so the comparing and verdict sections and the header share them. With no
+  // known texts there are no authors, only the reference's mean and spread to score words by.
+  model = $derived.by((): Model => {
+    const { texts } = this.candidates;
+    if (texts.length) return fit(texts, this.baseline);
+    const { mean, sd } = referenceWords(WORD_COUNT);
+    return { authors: [], mean, sd, centroids: [], baseline: "reference" };
+  });
+  // The track record: null until two authors exist and one of them has two texts to hold out.
+  loo = $derived.by(() => {
+    if (this.model.authors.length < 2 || !this.enough.length) return null;
+    return leaveOneOut(this.candidates.texts, this.baseline);
+  });
   // Each text with no author, counted on the comparison vocabulary, with its distance to each
-  // author and the nearest. Counts are kept while the vocabulary is the same array.
+  // author and the nearest ("" with no authors). Counts are kept while the vocabulary is the same array.
   #countCache = new Map<string, WordCounts>();
   #countVocab: string[] = [];
   tested = $derived.by(() => {
     const { candidates, model } = this;
-    if (!candidates || !model) return [];
     const fresh = this.#countVocab === candidates.vocab;
     const next = new Map<string, WordCounts>();
     const out = this.disputed.map((e) => {
@@ -485,25 +526,19 @@ export class ProjectState {
         text: e.text,
         c,
         d: distances(model, c),
-        best: nearest(model, c),
+        best: model.authors.length ? nearest(model, c) : "",
       };
     });
     this.#countCache = next;
     this.#countVocab = candidates.vocab;
     return out;
   });
+  // Every text the comparisons place: known texts, then those with no author.
+  textCount = $derived(this.candidates.texts.length + this.tested.length);
   // The header's one line: where each text with no author sits, and how often held-out texts go back.
   verdict = $derived.by(() => {
     const { loo, tested } = this;
-    if (!loo || !tested.length) return null;
-    return { texts: tested, correct: loo.correct, total: loo.total };
-  });
-  // What Comparing texts and Verdict are waiting for, in words; null once they can show.
-  missingForComparison = $derived.by(() => {
-    if (this.candidates) return null;
-    const short = 2 - this.enough.length;
-    return short === 2
-      ? "Needs two authors with two or more ticked texts each to compare them."
-      : "Needs one more author with two or more ticked texts to compare them.";
+    if (this.model.authors.length < 2 || !tested.length) return null;
+    return { texts: tested, loo, provisional: this.thin.length > 0 };
   });
 }
