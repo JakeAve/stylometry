@@ -1,6 +1,6 @@
 ---
 name: dev-env
-description: Use when you need to run the stylometry app locally to see or test a change (start a dev server, preview a worktree, check something in the browser), or when shutting one down. Default: leave it running after a change so Jake can review. Covers worktree setup, the launch.json entry and port, seeding saved projects from fixtures, and teardown.
+description: Use when you need to run the stylometry app locally to see or test a change (start a dev server, preview a worktree, check something in the browser), or when shutting one down. Default: leave it running after a change so the developer can review. Covers worktree setup, the launch.json entry and port, seeding saved projects from fixtures, and teardown.
 ---
 
 # Local dev environment
@@ -23,7 +23,7 @@ files, untracked) and let the dev server seed them on start and remove them on s
 
 ## Keep it up
 
-After a code change, leave the dev server running and tell Jake the URL so he can
+After a code change, leave the dev server running and tell the developer the URL so he can
 review. Never stop it at the end of a turn, after verifying, or on your own idea of
 "done". Stop it only when the PR is finished (merged, or he says to tear down), or
 when he asks.
