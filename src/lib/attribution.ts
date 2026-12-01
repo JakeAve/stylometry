@@ -56,6 +56,27 @@ export function splitTexts(raw: string): { label: string; text: string }[] {
     .map((p, i) => ({ label: p.label || `Text ${i + 1}`, text: p.text }));
 }
 
+// Cuts a text into `n` pieces of about equal length, each ending at a sentence end where one
+// follows its share. ponytail: equal by characters, not words; close enough at ~2,000 words.
+export function chunkText(text: string, n: number): string[] {
+  const out: string[] = [];
+  let from = 0;
+  for (let k = 1; k < n; k++) {
+    const target = Math.max(from, Math.round((text.length * k) / n));
+    const end = /[.!?]["'”’)\]]*\s+/g;
+    end.lastIndex = target;
+    const m = end.exec(text);
+    // A sentence end past the next piece's share would leave that piece empty; cut between words.
+    const next = Math.round((text.length * (k + 1)) / n);
+    const cut =
+      m && m.index < next ? m.index + m[0].length : text.indexOf(" ", target) + 1 || text.length;
+    out.push(text.slice(from, cut));
+    from = cut;
+  }
+  out.push(text.slice(from));
+  return out.map((t) => t.trim()).filter(Boolean);
+}
+
 // The batch is enough when every author has two texts to measure spread from; with fewer, only the
 // reference corpus can say what a word's rate normally does.
 export const pickBaseline = (texts: { author: string }[]): Baseline => {
@@ -157,7 +178,8 @@ export function position(m: Model, c: Counts, a = 0, b = 1): number {
 
 // Refit without each known text in turn and check it is given back to its author;
 // `misses` are the ones that are not, with the author they went to. `byAuthor` scores each author
-// on its own, so a big author can't hide a small one that always fails.
+// on its own, so a big author can't hide a small one that always fails. An author with one text
+// has nothing left to go back to once it is held out, so only authors with two or more are tested.
 export function leaveOneOut(
   texts: KnownText[],
   baseline: Baseline = "batch",
@@ -167,24 +189,28 @@ export function leaveOneOut(
   misses: { index: number; to: string }[];
   byAuthor: { author: string; correct: number; total: number }[];
 } {
-  const misses = texts
-    .map((p, index) => ({
+  const per = new Map<string, number>();
+  for (const p of texts) per.set(p.author, (per.get(p.author) ?? 0) + 1);
+  const held = texts.flatMap((p, index) => (per.get(p.author)! >= 2 ? [index] : []));
+  const misses = held
+    .map((index) => ({
       index,
       to: nearest(
         fit(
-          texts.filter((o) => o !== p),
+          texts.filter((_, i) => i !== index),
           baseline,
         ),
-        p,
+        texts[index],
       ),
     }))
     .filter((m) => m.to !== texts[m.index].author);
-  const byAuthor = [...new Set(texts.map((p) => p.author))].map((author) => {
-    const total = texts.filter((p) => p.author === author).length;
-    const missed = misses.filter((m) => texts[m.index].author === author).length;
-    return { author, correct: total - missed, total };
-  });
-  return { correct: texts.length - misses.length, total: texts.length, misses, byAuthor };
+  const byAuthor = [...per]
+    .filter(([, n]) => n >= 2)
+    .map(([author, total]) => {
+      const missed = misses.filter((m) => texts[m.index].author === author).length;
+      return { author, correct: total - missed, total };
+    });
+  return { correct: held.length - misses.length, total: held.length, misses, byAuthor };
 }
 
 // Mean of the per-author hit rates; guessing scores 1 / number of authors.

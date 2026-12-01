@@ -1,4 +1,5 @@
-import { candidatesFrom, countVocab, fit, zs, type Counts } from "./attribution";
+import { candidatesFrom, countVocab, fit, zs, type Baseline, type Counts } from "./attribution";
+import { referenceWords } from "./reference";
 import { unit } from "./lda";
 
 // Ward clustering (R's ward.D, as stylo uses) on a distance matrix, by Lance–Williams updates.
@@ -75,18 +76,21 @@ const dot = (a: number[], b: number[]) => {
 const SIZES = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 
 // Leaves are the known texts in order, then the tested ones. Each run takes the top `size` words
-// of the known texts, z-scores them as `fit` does and clusters on Cosine Delta.
+// of the known texts (or of the reference corpus), z-scores them as `fit` does and clusters on
+// Cosine Delta. The reference baseline needs no known texts at all.
 // A text with no variation at all (zero vector) sits at distance 1 from everything.
 export function bootstrapTree(
   known: { author: string; texts: { label: string; toks: string[] }[] }[],
   tested: string[][],
+  baseline: Baseline = "batch",
 ): Node {
-  const all = candidatesFrom(known, SIZES.at(-1));
+  const all = candidatesFrom(known, baseline === "batch" ? SIZES.at(-1) : undefined, baseline);
   const counts: Counts[] = [...all.texts, ...tested.map((t) => countVocab(t, all.vocab))];
   const sizes = SIZES.filter((s) => s <= all.vocab.length);
   const runs = (sizes.length ? sizes : [all.vocab.length]).map((s) => {
     const cut = <C extends Counts>(c: C): C => ({ ...c, counts: c.counts.slice(0, s) });
-    const model = fit(all.texts.map(cut));
+    const model =
+      baseline === "batch" ? fit(all.texts.map(cut)) : { ...referenceWords(s), baseline };
     // Cosine Delta, with each vector's length worked out once rather than per pair.
     const z = counts.map((c) => unit(zs(model, cut(c))));
     const d = z.map(() => z.map(() => 0));

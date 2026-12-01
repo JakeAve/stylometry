@@ -37,6 +37,9 @@
   --color-border: #e2dfd9;
   --color-accent: #3b5bdb;
   --color-danger: #c92a2a;
+  /* Caution, not error: results that lean on a fallback (Provisional). */
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fbf3e1;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
@@ -88,6 +91,8 @@
     --color-border: #34322f;
     --color-accent: #7d9bff;
     --color-danger: #ff6b6b;
+    --color-warning: #e3b35a;
+    --color-warning-bg: #2b2416;
     --series-1: #3987e5;
     --series-2: #d95926;
     --series-3: #199e70;

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CAP } from "../entries";
   import ConfirmButton from "../ui/ConfirmButton.svelte";
-  import { CONFIDENT_WORDS, MIN_WORDS, type ProjectState } from "../project.svelte";
+  import { AUTHOR_WORDS, CONFIDENT_WORDS, MIN_WORDS, type ProjectState } from "../project.svelte";
 
   let { p }: { p: ProjectState } = $props();
 
@@ -59,6 +59,7 @@
       {#each p.groups as g (g.author)}
         {@const n = g.rows.filter((r) => r.e.on).length}
         {@const label = g.author || "unknown"}
+        {@const words = g.rows.reduce((t, r) => t + (r.e.on ? r.e.m.words : 0), 0)}
         <tbody>
           {#if p.groups.length > 1}
             <tr class="group">
@@ -84,9 +85,9 @@
                   <span class="arrow" aria-hidden="true">{p.isOpen(g) ? "▾" : "▸"}</span>{label}
                 </button>
                 <span class="unit">
-                  {n} of {g.rows.length} analysed · {g.rows
-                    .reduce((t, r) => t + r.e.m.words, 0)
-                    .toLocaleString()} words
+                  {n} of {g.rows.length} analysed · {g.author
+                    ? `${words.toLocaleString()} of ~${AUTHOR_WORDS.toLocaleString()}`
+                    : words.toLocaleString()} words
                 </span>
               </th>
             </tr>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from "svelte";
-  import type { ProjectState } from "../project.svelte";
+  import { TEXT_WORDS, type ProjectState } from "../project.svelte";
   import ConfirmButton from "../ui/ConfirmButton.svelte";
   import Drawer from "../ui/Drawer.svelte";
   import Swatch from "../ui/Swatch.svelte";
@@ -28,6 +28,7 @@
 >
   {#if p.current}
     {@const current = p.current}
+    {@const words = p.measured.find((e) => e.id === current.id)?.m.words ?? 0}
     <!-- Keyed, so state such as an armed Remove never carries over to another text. -->
     {#key current.id}
     <div
@@ -59,7 +60,12 @@
         autocomplete="off"
         placeholder="Paste a text of 100 words or more, or drop .txt files here."
       ></textarea>
-      <p class="hint status" role="status">{p.analysing ? "Running analytics…" : ""}</p>
+      <p class="hint status">
+        <span class="count">
+          {words.toLocaleString()} of ~{TEXT_WORDS.toLocaleString()} words
+        </span>
+        <span role="status">{p.analysing ? "Running analytics…" : ""}</span>
+      </p>
       {#if p.parts.length > 1}
         <p class="hint">
           This holds {p.parts.length} texts marked with "---" lines.
@@ -111,7 +117,14 @@
 
   /* Holds its line while empty, so the message appearing doesn't shift the drawer. */
   .status {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
     min-block-size: 1lh;
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
   }
 
   .remove {

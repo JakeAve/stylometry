@@ -1,10 +1,12 @@
 <script lang="ts">
+  import Distances from "../charts/Distances.svelte";
   import ConsensusTree from "../charts/ConsensusTree.svelte";
   import RollingStrips from "../charts/RollingStrips.svelte";
   import ScatterMap from "../charts/ScatterMap.svelte";
   import SeparatingWords from "../charts/SeparatingWords.svelte";
   import type { ProjectState } from "../project.svelte";
   import ChartCard from "../ui/ChartCard.svelte";
+  import ProvisionalNotice from "./ProvisionalNotice.svelte";
 
   let { p }: { p: ProjectState } = $props();
 </script>
@@ -12,49 +14,84 @@
 <section id="comparing" aria-labelledby="comparing-title">
   <h2 id="comparing-title">Comparing texts</h2>
   <p class="hint">How the texts and their groups differ from each other.</p>
-  {#if p.candidates && p.model && p.tested.length}
+  {#if p.textCount < 2}
+    <p class="hint">Needs a second ticked text to compare them.</p>
+  {:else}
+    {@const known = p.candidates.texts}
+    {@const twoAuthors = p.model.authors.length >= 2}
+    <ProvisionalNotice {p} />
+    <Distances model={p.model} {known} tested={p.tested} colorOf={p.colorOf} thin={p.thin} />
     <div class="pair">
-      <ScatterMap
-        kind="pca"
-        vocab={p.candidates.vocab}
-        model={p.model}
-        known={p.candidates.texts}
-        tested={p.tested}
-        colorOf={p.colorOf}
-      />
-      {#if p.model.authors.length > 2}
+      {#if p.textCount >= 3}
         <ScatterMap
+          kind="pca"
+          vocab={p.candidates.vocab}
           model={p.model}
-          known={p.candidates.texts}
+          {known}
           tested={p.tested}
           colorOf={p.colorOf}
+          thin={p.thin}
         />
+      {:else}
+        <ChartCard
+          id="pca-map-title"
+          title="How the texts cluster"
+          missing="Needs a third text to show how they cluster."
+        />
+      {/if}
+      {#if p.enough.length >= 2}
+        <ScatterMap model={p.model} {known} tested={p.tested} colorOf={p.colorOf} thin={p.thin} />
       {:else}
         <ChartCard
           id="lda-map-title"
           title="How the authors separate"
-          missing="Needs a third author with two or more ticked texts to draw the author map."
+          missing="Needs two authors with two or more ticked texts each to draw the author map."
         />
       {/if}
     </div>
-    <SeparatingWords
-      model={p.model}
-      vocab={p.candidates.vocab}
-      known={p.candidates.texts}
-      tested={p.tested}
-      colorOf={p.colorOf}
-    />
-    <RollingStrips
-      model={p.model}
-      vocab={p.candidates.vocab}
-      tested={p.tested}
-      colorOf={p.colorOf}
-    />
-    <ConsensusTree known={p.enough} tested={p.tested} colorOf={p.colorOf} />
-  {:else if p.missingForComparison}
-    <p class="hint">{p.missingForComparison}</p>
-  {:else}
-    <p class="hint">Needs a ticked text with no author, of 100 words or more, to place among them.</p>
+    {#if twoAuthors}
+      <SeparatingWords
+        model={p.model}
+        vocab={p.candidates.vocab}
+        {known}
+        tested={p.tested}
+        colorOf={p.colorOf}
+        thin={p.thin}
+      />
+      <RollingStrips
+        model={p.model}
+        vocab={p.candidates.vocab}
+        tested={p.tested}
+        colorOf={p.colorOf}
+        thin={p.thin}
+      />
+    {:else}
+      <ChartCard
+        id="markers-title"
+        title="Words that separate the authors"
+        missing="Needs texts by two authors to find the words that separate them."
+      />
+      <ChartCard
+        id="rolling-title"
+        title="Along each text"
+        missing="Needs texts by two authors to follow a text with no author along them."
+      />
+    {/if}
+    {#if p.textCount >= 3}
+      <ConsensusTree
+        known={p.ready}
+        tested={p.tested}
+        colorOf={p.colorOf}
+        baseline={p.baseline}
+        thin={p.thin}
+      />
+    {:else}
+      <ChartCard
+        id="tree-title"
+        title="Which texts group together"
+        missing="Needs a third text to group them."
+      />
+    {/if}
   {/if}
 </section>
 

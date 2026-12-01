@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tokens, type Tested } from "../attribution";
+  import { tokens, type Baseline, type Tested } from "../attribution";
   import { background } from "../background";
   import { neighbours, type Node } from "../tree";
   import ChartCard from "../ui/ChartCard.svelte";
@@ -10,8 +10,10 @@
     known: Known;
     tested: Tested[];
     colorOf: (author: string) => string;
+    baseline: Baseline;
+    thin?: string[];
   };
-  let { known, tested, colorOf }: Props = $props();
+  let { known, tested, colorOf, baseline, thin = [] }: Props = $props();
 
   // Drawn at the figure's own width, so one unit is one CSS pixel and labels keep their size.
   let box = $state(600);
@@ -35,6 +37,7 @@
     runTree(
       known,
       tested.map((t) => tokens(t.text)),
+      baseline,
     );
   });
   const tree = $derived(built?.tree ?? null);
@@ -81,15 +84,26 @@
     return { rows, lines, notes, h: rows.length * ROW };
   });
 
-  // Who each text with no author is grouped with first, by author.
+  // Who each text with no author is grouped with first, by author; with no known texts, by name.
   const takeaway = $derived.by(() => {
     if (!tree || !built) return "";
     const nKnown = leaves.length - built.tested.length;
+    if (!built.tested.length) {
+      const own = leaves.filter((leaf, l) =>
+        {
+          const with_ = neighbours(tree, l, () => true);
+          return with_.length > 0 && with_.every((o) => leaves[o].author === leaf.author);
+        },
+      ).length;
+      return `${own} of ${nKnown} known texts are grouped first only with texts by their own author.`;
+    }
     return (
       built.tested
         .map((t, i) => {
-          const with_ = neighbours(tree, nKnown + i, (l) => l < nKnown);
-          if (!with_.length) return `${t.label} isn't grouped with any known text`;
+          const with_ = neighbours(tree, nKnown + i, (l) => (nKnown ? l < nKnown : true));
+          if (!with_.length) return `${t.label} isn't grouped with any ${nKnown ? "known " : ""}text`;
+          if (!nKnown)
+            return `${t.label} is grouped first with ${with_.map((l) => leaves[l].label).join(", ")}`;
           if (with_.length <= 3)
             return `${t.label} is grouped first with ${with_.map((l) => `${leaves[l].label} (${leaves[l].author})`).join(", ")}`;
           const counts = new Map<string, number>();
@@ -105,7 +119,12 @@
   const authors = $derived(known.map((a) => a.author));
 </script>
 
-<ChartCard id="tree-title" title="Which texts group together" {takeaway}>
+<ChartCard
+  id="tree-title"
+  title="Which texts group together"
+  {takeaway}
+  provisional={thin.length > 0}
+>
   {#if !drawn}
     <p class="hint" aria-live="polite">Working it out…</p>
   {:else}
@@ -127,6 +146,7 @@
           <circle
             class="leaf-dot"
             class:tested={!leaf.author}
+            class:thin={!!leaf.author && thin.includes(leaf.author)}
             style:--c={leaf.author ? colorOf(leaf.author) : undefined}
             cx={W - LABEL + 4}
             cy={r.y}
@@ -141,15 +161,18 @@
   {/if}
   {#snippet legend()}
     {#if drawn}
-    {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a}</span>{/each}
-    <span><Swatch hollow /> No author</span>
+    {#each authors as a (a)}<span
+        ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a}</span
+      >{/each}
+    {#if tested.length}<span><Swatch hollow /> No author</span>{/if}
   {/if}
   {/snippet}
   {#snippet howTo()}
     <p>
       Eder's bootstrap consensus tree, as in R's stylo. The texts are clustered ten times (Ward's
-      method on Cosine Delta), using the 100, 200, … up to 1,000 most frequent words of the known
-      texts, each scored against the known texts' mean and spread (the baseline). Only groupings
+      method on Cosine Delta), {baseline === "batch"
+        ? "using the 100, 200, … up to 1,000 most frequent words of the known texts, each scored against the known texts' mean and spread (the baseline)"
+        : "using the 100, 200 and 300 most common words of the reference corpus, each scored against its mean and spread (the baseline)"}. Only groupings
       that more than half of those runs make are drawn; a percentage marks a grouping that not every
       run makes. Where the runs disagree, a branch splits into many at once.
     </p>
@@ -185,6 +208,12 @@
 
   .leaf-dot {
     fill: var(--c);
+  }
+
+  .leaf-dot.thin {
+    fill-opacity: 0.35;
+    stroke: var(--c);
+    stroke-dasharray: 2 1.5;
   }
 
   .leaf-dot.tested {

@@ -8,8 +8,9 @@
     vocab: string[];
     tested: Tested[];
     colorOf: (author: string) => string;
+    thin?: string[];
   };
-  let { model, vocab, tested, colorOf }: Props = $props();
+  let { model, vocab, tested, colorOf, thin = [] }: Props = $props();
 
   // Window and step in words; a strip needs at least two windows.
   const WINDOW = 1000;
@@ -60,6 +61,7 @@
   id="rolling-title"
   title="Along each text"
   {takeaway}
+  provisional={thin.length > 0}
   missing={rolls.length
     ? null
     : `Needs a text with no author of ${MIN_WORDS.toLocaleString()} words or more to follow along it.`}
@@ -80,6 +82,7 @@
           {@const x0 = wx(r.words, w.start + (WINDOW - STEP) / 2)}
           <rect
             class="cell"
+            class:thin={thin.includes(w.nearest)}
             style:--c={colorOf(w.nearest)}
             x={x0}
             {y}
@@ -96,7 +99,9 @@
     </svg>
   </div>
   {#snippet legend()}
-    {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a}</span>{/each}
+    {#each authors as a (a)}<span
+        ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a}</span
+      >{/each}
   {/snippet}
   {#snippet numbers()}
     <table>
@@ -123,7 +128,9 @@
     <p>
       Rolling classification (Eder 2016): a {WINDOW.toLocaleString()}-word window slides along each
       text {STEP} words at a time, and each window goes to the author whose known texts are closest by
-      Cosine Delta, as in the verdict, with your known texts as the baseline. Each cell covers the
+      Cosine Delta, as in the verdict, with words scored against {model.baseline === "batch"
+        ? "your known texts' own mean and spread (the baseline)"
+        : "the reference corpus, 135 chunks of five kinds of writing (the baseline), since an author with one text has no spread of its own"}. Each cell covers the
       middle {STEP} words of its window, so the first and last {(WINDOW - STEP) / 2} words of a text have
       no cell. A strip spans its whole text, whatever its length; hover a cell for its word range and
       distance. Only texts of {MIN_WORDS.toLocaleString()} words or more get a strip.
@@ -155,5 +162,11 @@
 
   .cell {
     fill: var(--c);
+  }
+
+  .cell.thin {
+    fill-opacity: 0.45;
+    stroke: var(--c);
+    stroke-dasharray: 3 2;
   }
 </style>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   candidatesFrom,
+  chunkText,
   balancedAccuracy,
   fit,
   leaveOneOut,
@@ -74,6 +75,12 @@ describe("attribution", () => {
     expect(balancedAccuracy(loo.byAuthor)).toBe((3 / 4 + 1) / 2);
   });
 
+  it("holds out only authors with two or more texts", () => {
+    const loo = leaveOneOut([...samples, sample("J", "Whilst upon the road the rest.")]);
+    expect(loo.total).toBe(6);
+    expect(loo.byAuthor.map((a) => a.author)).toEqual(["H", "M"]);
+  });
+
   it("centres on the author means, so piling up one author's texts doesn't move the centre", () => {
     const h = samples.slice(0, 3);
     const piled = fit([...h, ...h, ...h, ...samples.slice(3)]);
@@ -125,6 +132,19 @@ describe("known texts", () => {
     const curve = mfwCurve(known, [2, 4, 1000]);
     expect(curve.map((p) => p.size)).toEqual([2, 4]);
     expect(curve[1]).toMatchObject({ correct: 6, total: 6, balanced: 1 });
+  });
+});
+
+describe("chunks", () => {
+  it("cuts at sentence ends into about equal pieces, losing no words", () => {
+    const text = "One two three. Four five six. Seven eight nine. Ten eleven twelve.";
+    expect(chunkText(text, 2)).toEqual([
+      "One two three. Four five six. Seven eight nine.",
+      "Ten eleven twelve.",
+    ]);
+    expect(chunkText(text, 3).join(" ")).toBe(text);
+    // No sentence ends: still n pieces, cut between words.
+    expect(chunkText("a b c d e f g h i j k l", 3)).toHaveLength(3);
   });
 });
 

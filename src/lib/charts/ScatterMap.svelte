@@ -14,26 +14,40 @@
     kind?: "lda" | "pca";
     // With PCA, the words drawn as loading arrows.
     vocab?: string[];
+    // Authors with one text: their marks are dashed and the result is provisional.
+    thin?: string[];
   };
-  let { model, known, tested, colorOf, kind = "lda", vocab = [] }: Props = $props();
+  let { model, known, tested, colorOf, kind = "lda", vocab = [], thin = [] }: Props = $props();
 
   const W = 600;
   const MAX_H = 560;
   const PAD = 28;
 
-  // PCA works on unit vectors, so both its fit and its placements go through `unit`.
+  // PCA works on unit vectors, so both its fit and its placements go through `unit`. It is fitted
+  // on every text, since it never looks at authors; LDA only on the known texts.
   const vec = (c: Tested["c"]) => (kind === "pca" ? unit(zs(model, c)) : zs(model, c));
   const map = $derived(
     kind === "pca"
-      ? pca(known.map((t) => zs(model, t)))
+      ? pca([...known, ...tested.map((t) => t.c)].map((c) => zs(model, c)))
       : lda(
           known.map((t) => zs(model, t)),
           known.map((t) => t.author),
+          Math.min(2, model.authors.length - 1),
         ),
   );
   const axis = $derived(kind === "pca" ? "PC" : "LD");
-  const points = $derived(known.map((t) => ({ ...t, xy: project(map, vec(t)) })));
-  const samples = $derived(tested.map((t) => ({ ...t, xy: project(map, vec(t.c)) })));
+  // Two authors give the author map one axis; each author then gets a lane of its own, with the
+  // texts with no author in the middle one.
+  const oneAxis = $derived(map.axes.length < 2);
+  const LANE = 0.6;
+  const lane = (author: string) =>
+    author ? ((model.authors.length - 1) / 2 - model.authors.indexOf(author)) * LANE : 0;
+  const place = (c: Tested["c"], author: string) => {
+    const xy = project(map, vec(c));
+    return oneAxis ? [xy[0], lane(author)] : xy;
+  };
+  const points = $derived(known.map((t) => ({ ...t, xy: place(t, t.author) })));
+  const samples = $derived(tested.map((t) => ({ ...t, xy: place(t.c, "") })));
 
   // Each author's mean and one-standard-deviation ellipse on the map.
   const groups = $derived(
@@ -47,16 +61,28 @@
   // Each text with no author and the author whose centre it lands nearest on the map.
   const takeaway = $derived.by(() => {
     const share = Math.round(((map.share[0] ?? 0) + (map.share[1] ?? 0)) * 100);
+    if (!groups.length) {
+      const all = samples.flatMap((a, i) => samples.slice(i + 1).map((b) => [a, b] as const));
+      const [a, b] = all.reduce((p, q) =>
+        Math.hypot(q[0].xy[0] - q[1].xy[0], q[0].xy[1] - q[1].xy[1]) <
+        Math.hypot(p[0].xy[0] - p[1].xy[0], p[0].xy[1] - p[1].xy[1])
+          ? q
+          : p,
+      );
+      return `${a.label} and ${b.label} land closest together. The two axes hold ${share}% of the spread among the texts.`;
+    }
     const near = samples.map((s) => {
       const g = groups.reduce((a, b) =>
         Math.hypot(b.x - s.xy[0], b.y - s.xy[1]) < Math.hypot(a.x - s.xy[0], a.y - s.xy[1]) ? b : a,
       );
       return `${s.label} lands nearest the ${g.author} texts`;
     });
-    return `${near.join("; ")}. ${
+    return `${near.length ? `${near.join("; ")}. ` : ""}${
       kind === "pca"
-        ? `The two axes hold ${share}% of the spread among the known texts, found without knowing who wrote what.`
-        : `The two axes hold ${share}% of the spread between the authors.`
+        ? `The two axes hold ${share}% of the spread among the texts, found without knowing who wrote what.`
+        : oneAxis
+          ? "With two authors the map has one axis, the line that best separates them."
+          : `The two axes hold ${share}% of the spread between the authors.`
     }`;
   });
 
@@ -69,7 +95,10 @@
       Math.min(...all.map((p) => p[1])),
       Math.max(...all.map((p) => p[1])),
     ];
-    const k = Math.min((W - 2 * PAD) / (x1 - x0 || 1), (MAX_H - 2 * PAD) / (y1 - y0 || 1));
+    // One axis: x alone sets the scale; the lanes take a fixed height.
+    const k = oneAxis
+      ? (W - 2 * PAD) / (x1 - x0 || 1)
+      : Math.min((W - 2 * PAD) / (x1 - x0 || 1), (MAX_H - 2 * PAD) / (y1 - y0 || 1));
     return { x0, x1, y0, y1, k, h: (y1 - y0) * k + 2 * PAD };
   });
   // Biplot: the words that pull hardest on the two axes, as arrows from the centre, scaled so the
@@ -90,8 +119,16 @@
   });
   const sx = (x: number) => PAD + (x - frame.x0) * frame.k;
   // SVG y grows downward; the second axis grows upward.
-  const sy = (y: number) => PAD + (frame.y1 - y) * frame.k;
+  const LANE_PX = 48;
+  const sy = (y: number) =>
+    oneAxis ? PAD + ((frame.y1 - y) / LANE) * LANE_PX : PAD + (frame.y1 - y) * frame.k;
+  const height = $derived(oneAxis ? 2 * PAD + ((frame.y1 - frame.y0) / LANE) * LANE_PX : frame.h);
   const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const base = $derived(
+    model.baseline === "batch"
+      ? "your known texts' mean and spread (the baseline)"
+      : "the reference corpus, 135 chunks of five kinds of writing (the baseline)",
+  );
 
   // Label boxes are guessed from character count at the 12-unit label size.
   const LABEL_H = 14;
@@ -142,28 +179,29 @@
   id="{kind}-map-title"
   title={kind === "pca" ? "How the texts cluster" : "How the authors separate"}
   {takeaway}
+  provisional={thin.length > 0}
 >
   <svg
-    viewBox="0 0 {W} {frame.h}"
+    viewBox="0 0 {W} {height}"
     role="img"
     aria-label="Scatter of every known text and text with no author on the two axes that {kind ===
     'pca'
       ? 'spread the texts most, ignoring authors'
       : 'best separate the authors'}."
   >
-    <line class="zero" x1={sx(0)} x2={sx(0)} y1="0" y2={frame.h} />
-    <line class="zero" x1="0" x2={W} y1={sy(0)} y2={sy(0)} />
+    <line class="zero" x1={sx(0)} x2={sx(0)} y1="0" y2={height} />
+    {#if !oneAxis}<line class="zero" x1="0" x2={W} y1={sy(0)} y2={sy(0)} />{/if}
     {#each groups as g (g.author)}
-      <g style:--c={g.color}>
+      <g style:--c={g.color} class:thin={thin.includes(g.author)}>
         <ellipse
           class="spread"
           cx={sx(g.x)}
           cy={sy(g.y)}
           rx={g.rx * frame.k}
-          ry={g.ry * frame.k}
+          ry={oneAxis ? LANE_PX / 4 : g.ry * frame.k}
           transform="rotate({-g.angle} {sx(g.x)} {sy(g.y)})"
         />
-        {#each points.filter((p) => p.author === g.author) as p (p.label)}
+        {#each points.filter((p) => p.author === g.author) as p, i (i)}
           <circle class="known" cx={sx(p.xy[0])} cy={sy(p.xy[1])} r="3.5">
             <title>{p.label}, {p.author}</title>
           </circle>
@@ -201,11 +239,13 @@
       <text class={l.cls} style:--c={l.color ?? "var(--color-text)"} x={l.x} y={l.y}>{l.text}</text>
     {/each}
     <text class="axis" x={W - 4} y={sy(0) - 6} text-anchor="end">{axis}1 · {pct(map.share[0])}</text>
-    <text class="axis" x={sx(0) + 6} y="10">{axis}2 · {pct(map.share[1] ?? 0)}</text>
+    {#if !oneAxis}<text class="axis" x={sx(0) + 6} y="10">{axis}2 · {pct(map.share[1] ?? 0)}</text>{/if}
   </svg>
   {#snippet legend()}
-    {#each groups as g (g.author)}<span><Swatch color={g.color} /> {g.author}</span>{/each}
-    <span><Swatch hollow /> No author</span>
+    {#each groups as g (g.author)}<span
+        ><Swatch color={g.color} dashed={thin.includes(g.author)} /> {g.author}</span
+      >{/each}
+    {#if samples.length}<span><Swatch hollow /> No author</span>{/if}
   {/snippet}
   {#snippet numbers()}
     <table>
@@ -238,10 +278,9 @@
   {#snippet howTo()}
     {#if kind === "pca"}
       <p>
-        Principal component analysis on the {model.centroids[0].length} most frequent words, Burrows'
-        classic view, with each word scored against your known texts' mean and spread (the
-        baseline). Unlike the author map, it is never told who wrote what: PC1 is the direction in
-        which the known texts differ most, and PC2 the most after that. If authors still form their
+        Principal component analysis on {model.mean.length} common words, Burrows' classic view,
+        with each word scored against {base}. Unlike the author map, it is never told who wrote
+        what: PC1 is the direction in which the texts differ most, and PC2 the most after that. If authors still form their
         own clouds here, the separation is real rather than drawn by the method. If PC1 splits texts
         by genre or period instead, that is what dominates the word rates, and verdicts may be
         measuring it too.
@@ -254,11 +293,12 @@
       </p>
     {:else}
       <p>
-        Linear discriminant analysis on the {model.centroids[0].length} most frequent words, each
-        scored against your known texts' mean and spread (the baseline): LD1 is the weighting that
+        Linear discriminant analysis on {model.mean.length} common words, each scored against
+        {base}: LD1 is the weighting that
         pulls the author means furthest apart compared with how much each author's own texts vary,
         and LD2 the best one left after that. The percentages are each axis's part of the spread
-        between authors; whatever the remaining axes hold isn't shown.
+        between authors; whatever the remaining axes hold isn't shown. With two authors there is
+        only LD1, and each author gets a lane of its own.
       </p>
       <p>
         Small dots are the known texts, with an ellipse of one standard deviation around each author;
@@ -314,6 +354,16 @@
   .known {
     fill: var(--c);
     fill-opacity: 0.85;
+  }
+
+  .thin .known {
+    fill-opacity: 0.35;
+    stroke: var(--c);
+    stroke-dasharray: 2 1.5;
+  }
+
+  .thin .spread {
+    stroke-dasharray: var(--chart-dash);
   }
 
   .tested {

@@ -10,13 +10,15 @@
     title: string;
     takeaway?: string;
     missing?: string | null;
+    // The result leans on a fallback: "Provisional" leads the takeaway.
+    provisional?: boolean;
     controls?: Snippet;
     legend?: Snippet;
     numbers?: Snippet;
     howTo?: Snippet;
     children?: Snippet;
   };
-  let { id, title, takeaway, missing, controls, legend, numbers, howTo, children }: Props =
+  let { id, title, takeaway, missing, provisional, controls, legend, numbers, howTo, children }: Props =
     $props();
 </script>
 
@@ -28,7 +30,10 @@
   {#if missing}
     <Notice>{missing}</Notice>
   {:else}
-    {#if takeaway}<p class="takeaway">{takeaway}</p>{/if}
+    {#if takeaway}<p class="takeaway">
+        {#if provisional}<strong class="provisional">Provisional:</strong>{/if}
+        {takeaway}
+      </p>{/if}
     {#if children}<div class="figure">{@render children()}</div>{/if}
     {#if legend}<div class="legend">{@render legend()}</div>{/if}
     {#if numbers}
@@ -79,6 +84,10 @@
     max-width: var(--measure);
     font-family: var(--font-serif);
     font-size: var(--text-lg);
+  }
+
+  .provisional {
+    color: var(--color-warning);
   }
 
   .legend {

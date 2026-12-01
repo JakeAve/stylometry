@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { consensus, neighbours, ward, type Node } from "./tree";
+import { reference } from "./reference";
+import { bootstrapTree, consensus, neighbours, ward, type Node } from "./tree";
 
 describe("tree", () => {
   it("joins the two closest points first", () => {
@@ -38,5 +39,13 @@ describe("tree", () => {
     expect(neighbours(tree, 4, (l) => l !== 2 && l < 4)).toEqual([3]);
     // Grouped with no known leaf below the root.
     expect(neighbours(group(leaf(0), leaf(1)), 1, (l) => l === 0)).toEqual([]);
+  });
+
+  it("groups texts with no author at all on the reference baseline", () => {
+    const rv = reference.words.vocab;
+    const text = (marker: string) =>
+      [...Array(200)].map((_, i) => rv[i % 10]).concat(Array(20).fill(marker));
+    const tree = bootstrapTree([], [text(rv[40]), text(rv[40]), text(rv[41])], "reference");
+    expect(neighbours(tree, 0, () => true)).toEqual([1]);
   });
 });
