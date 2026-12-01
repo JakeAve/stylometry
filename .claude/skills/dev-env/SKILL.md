@@ -23,10 +23,10 @@ files, untracked) and let the dev server seed them on start and remove them on s
 
 ## Keep it up
 
-After a code change, leave the dev server running and tell the developer the URL so he can
+After a code change, leave the dev server running and tell the developer the URL so they can
 review. Never stop it at the end of a turn, after verifying, or on your own idea of
-"done". Stop it only when the PR is finished (merged, or he says to tear down), or
-when he asks.
+"done". Stop it only when the PR is finished (merged, or they say to tear down), or
+when they ask.
 
 ## Stop
 
