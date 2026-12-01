@@ -1,0 +1,77 @@
+<script lang="ts">
+  import { ProjectState } from "../project.svelte";
+  import ComparingSection from "./ComparingSection.svelte";
+  import EachTextSection from "./EachTextSection.svelte";
+  import ProjectHeader from "./ProjectHeader.svelte";
+  import SectionNav from "./SectionNav.svelte";
+  import TextsSection from "./TextsSection.svelte";
+  import VerdictSection from "./VerdictSection.svelte";
+
+  let { key, asked }: { key: string; asked: boolean } = $props();
+  // The page mounts once per URL, so the key never changes under it.
+  // svelte-ignore state_referenced_locally
+  const p = new ProjectState(key, asked);
+</script>
+
+<svelte:head>
+  <title>{p.loaded && !p.missing ? `${p.name.trim() || "Untitled"} · ` : ""}Stylometry</title>
+</svelte:head>
+
+{#if !p.loaded}
+  <main class="frame"><p class="loading" role="status">Loading project…</p></main>
+{:else if p.missing}
+  <main class="frame">
+    <p class="banner" role="status">
+      No project found.
+      <a class="button" href="?new">Create a new one</a>
+      <a class="button" href={location.pathname}>See all projects</a>
+    </p>
+  </main>
+{:else}
+  <ProjectHeader {p} />
+  <SectionNav />
+  <main class="frame">
+    {#if p.taken}
+      <p class="banner" role="status">
+        This project is open in another tab, so changes here aren't saved.
+        <button type="button" onclick={p.takeOver}>Edit here</button>
+      </p>
+    {/if}
+    <TextsSection {p} />
+    <EachTextSection {p} />
+    <ComparingSection {p} />
+    <VerdictSection {p} />
+  </main>
+{/if}
+
+<style>
+  /* Shown only if loading is slow enough to notice. */
+  .loading {
+    color: var(--color-text-muted);
+    animation: appear 0s 300ms both;
+  }
+
+  @keyframes appear {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  .banner {
+    max-width: var(--measure);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--radius-md);
+  }
+
+  .banner a.button,
+  .banner button {
+    margin-left: var(--space-2);
+  }
+
+  /* Sticky nav and generous rhythm: each section's heading clears the nav when jumped to. */
+  main :global(section[id]),
+  main :global(h3[id]) {
+    scroll-margin-top: var(--space-8);
+  }
+</style>

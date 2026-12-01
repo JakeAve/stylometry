@@ -22,9 +22,9 @@
 </script>
 
 <section aria-labelledby="flags-title">
-  <h2 id="flags-title">Flags</h2>
+  <h3 id="flags-title">Flags</h3>
   {#each bars as f (f.id)}
-    <h3>{FEATURE_LABELS[f.id]}</h3>
+    <h4>{FEATURE_LABELS[f.id]}</h4>
     <div class="bars">
       {#each f.rows as r (r.key)}
         <span class:own={r.slot !== null}>{r.label}</span>
@@ -70,13 +70,11 @@
 </section>
 
 <style>
-  h2 {
-    font-size: var(--text-xl);
-    line-height: var(--leading-tight);
+  h3 {
     margin: 0 0 var(--space-2);
   }
 
-  h3 {
+  h4 {
     font-size: var(--text-sm);
     margin: var(--space-3) 0 var(--space-1);
   }

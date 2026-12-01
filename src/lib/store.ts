@@ -61,20 +61,6 @@ export const listProjects = async (): Promise<ProjectSummary[]> =>
     .map(({ key, name, updated, samples }) => ({ key, name, updated, count: samples.length }))
     .sort((a, b) => b.updated - a.updated);
 
-// The project to open: the `?p=` key, a fresh key for `?new`, else the newest saved project. The
-// URL is rewritten to `?p=<key>` without a history entry. `asked` is whether the URL named the key,
-// so a key with no saved project can be reported.
-export async function projectKey(): Promise<{ key: string; asked: boolean }> {
-  const url = new URL(location.href);
-  const asked = url.searchParams.get("p");
-  if (asked) return { key: asked, asked: true };
-  const fresh = url.searchParams.has("new");
-  const key = (!fresh && (await listProjects())[0]?.key) || crypto.randomUUID().slice(0, 8);
-  url.search = new URLSearchParams({ p: key }).toString();
-  history.replaceState(null, "", url);
-  return { key, asked: false };
-}
-
 // The next free sample id; ids must not collide with restored ones.
 export const nextIdAfter = (samples: { id: number }[]) =>
   samples.reduce((max, s) => Math.max(max, s.id), 0) + 1;

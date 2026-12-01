@@ -1,0 +1,447 @@
+import { untrack } from "svelte";
+import {
+  candidatesFrom,
+  fit,
+  leaveOneOut,
+  nearest,
+  splitTexts,
+  tokens,
+  wordCounts,
+  type Candidates,
+} from "./attribution";
+import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
+import { AXES, count, pool, values, type Counts, type Measured } from "./features";
+import { zScore } from "./reference";
+import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
+
+export const MIN_WORDS = 100;
+export const CONFIDENT_WORDS = 500;
+
+// One kind of writing sample. An author makes it a known text for attribution; without one it is
+// a text to attribute.
+export type Sample = StoredSample;
+export type SortKey = "radar" | "name" | "author" | "words";
+export type SaveStatus = "new" | "saving" | "saved" | "read-only";
+
+// ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
+const settleDelay = (chars: number) => (chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600));
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+// One open project: its samples, autosave, the tab lock, and every analysis the sections read.
+// Create it while a component initialises, since it sets up effects.
+export class ProjectState {
+  key: string;
+  // Whether the URL named the key, so a key with no saved project can be reported.
+  asked: boolean;
+
+  name = $state("Untitled");
+  samples = $state<Sample[]>([]);
+  // null follows defaultKeys until the first add or remove; `hidden` keys stay on but aren't drawn.
+  radar = $state<Entry[] | null>(null);
+  hidden = $state<string[]>([]);
+  selId = $state(1);
+  loaded = $state(false);
+  locked = $state(false);
+  taken = $state(false);
+  missing = $state(false);
+  saveStatus = $state<SaveStatus>("new");
+  analysing = $state(false);
+  // View-only: the samples keep their stored order. Third click on a column restores it.
+  sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
+  collapsed = $state<string[]>([]);
+
+  #nextId = 1;
+  #stored = false;
+  #pending: Parameters<typeof putProject>[0] | undefined;
+  #timer: ReturnType<typeof setTimeout> | undefined;
+  #anchor = 0;
+
+  constructor(key: string, asked: boolean) {
+    this.key = key;
+    this.asked = asked;
+    void this.#restore().then(() => this.#hold());
+    addEventListener("pagehide", this.flush);
+
+    // ponytail: writes the whole project each time; per-sample records if large projects lag.
+    $effect(() => {
+      const snap = $state.snapshot(this.samples);
+      const saved = { radar: $state.snapshot(this.radar), hidden: $state.snapshot(this.hidden) };
+      const name = this.name.trim() || "Untitled";
+      const selId = this.selId;
+      if (!this.loaded || !this.locked) return;
+      // An untouched new project isn't saved, so opening the page doesn't litter the database.
+      if (!this.#stored && name === "Untitled" && !snap.some((s) => s.text.trim())) return;
+      this.#stored = true;
+      this.#pending = { key: this.key, name, updated: Date.now(), selId, samples: snap, ...saved };
+      untrack(() => (this.saveStatus = "saving"));
+      clearTimeout(this.#timer);
+      this.#timer = setTimeout(this.flush, 400);
+    });
+
+    // Analysis reads each sample's settled text, which catches up once typing pauses for a delay
+    // that grows with the text, so a keystroke in a long text doesn't re-run the analysis. A
+    // sample seen for the first time (load, new, split) settles at once.
+    $effect(() => {
+      const ids = new Set<number>();
+      for (const { id, text } of this.samples) {
+        ids.add(id);
+        clearTimeout(this.#settleTimers.get(id));
+        const was = untrack(() => this.#settled.get(id));
+        if (was === text) continue;
+        const wait = was === undefined ? 0 : settleDelay(text.length);
+        if (wait)
+          this.#settleTimers.set(
+            id,
+            setTimeout(() => this.#settleAfterPaint(id, text), wait),
+          );
+        else untrack(() => this.#settle(id, text));
+      }
+      untrack(() => {
+        if ([...this.#settled.keys()].some((id) => !ids.has(id)))
+          this.#settled = new Map([...this.#settled].filter(([id]) => ids.has(id)));
+      });
+    });
+  }
+
+  #make(name = "", text = "", author = ""): Sample {
+    const id = this.#nextId++;
+    return { id, name: name || `Text ${id}`, author, text, on: true };
+  }
+
+  // The project lives in IndexedDB under the `?p=` key; this tab saves only while it holds the
+  // project's lock, so two tabs on one project can't overwrite each other.
+  async #restore() {
+    const p = await getProject(this.key);
+    if (p) {
+      this.name = p.name;
+      this.#nextId = nextIdAfter(p.samples);
+      this.#settled = new Map(); // restored texts are analysed at once
+      // Older projects kept `slot` and `hidden` on each sample; they restart on the default.
+      this.samples = p.samples.map(({ id, name, author, text, on }) => ({
+        id,
+        name,
+        author,
+        text,
+        on,
+      }));
+      this.radar = p.radar ?? null;
+      this.hidden = p.hidden ?? [];
+      this.selId = p.selId;
+      this.#stored = true;
+      this.saveStatus = "saved";
+    } else if (!this.samples.length) {
+      this.missing = this.asked;
+      this.samples.push(this.#make());
+    }
+    this.loaded = true;
+  }
+
+  #hold(steal = false) {
+    navigator.locks
+      .request(`project:${this.key}`, steal ? { steal: true } : { ifAvailable: true }, (lock) => {
+        this.locked = !!lock;
+        this.taken = !lock;
+        if (!lock) this.saveStatus = "read-only";
+        // Held until the page closes or another tab takes it over.
+        return lock ? new Promise<never>(() => {}) : undefined;
+      })
+      .catch(() => {
+        this.locked = false;
+        this.taken = true;
+        this.saveStatus = "read-only";
+      });
+  }
+
+  takeOver = async () => {
+    await this.#restore();
+    this.#hold(true);
+  };
+
+  flush = () => {
+    clearTimeout(this.#timer);
+    const p = this.#pending;
+    this.#pending = undefined;
+    if (p)
+      void putProject(p).then(() => !this.#pending && this.locked && (this.saveStatus = "saved"));
+  };
+
+  current = $derived(this.samples.find((s) => s.id === this.selId));
+
+  add = (name = "", text = "", author = "") => {
+    const s = this.#make(name, text, author);
+    this.samples.push(s);
+    this.selId = s.id;
+    this.#joinRadar([s]);
+  };
+
+  // A saved selection takes new texts that no author mean covers, while the radar has room.
+  #joinRadar(added: Sample[]) {
+    if (!this.radar) return;
+    const keys = this.radar.map((e) => e.key);
+    for (const s of added) {
+      const a = s.author.trim();
+      const covered = a && this.samples.some((o) => o.id !== s.id && o.on && o.author.trim() === a);
+      if (!covered && this.entries.length + keys.length - this.radar.length < CAP)
+        keys.push(`s:${s.id}`);
+    }
+    this.radar = assignSlots(keys, this.radar);
+  }
+
+  remove = (id: number) => {
+    const i = this.samples.findIndex((s) => s.id === id);
+    this.samples.splice(i, 1);
+    // Ids are reused after a reload, so a stale key would attach to a new sample.
+    if (this.radar) this.radar = this.radar.filter((e) => e.key !== `s:${id}`);
+    this.hidden = this.hidden.filter((k) => k !== `s:${id}`);
+    if (this.selId === id) this.selId = this.samples[Math.min(i, this.samples.length - 1)]?.id ?? 0;
+  };
+
+  // Shift-click ticks or unticks every visible row between the last click and this one.
+  tick = (id: number, on: boolean, shift: boolean) => {
+    const ids = this.groups.flatMap((g) => (this.isOpen(g) ? g.rows.map((r) => r.e.id) : []));
+    const a = ids.indexOf(this.#anchor),
+      b = ids.indexOf(id);
+    const range = shift && a >= 0 ? ids.slice(Math.min(a, b), Math.max(a, b) + 1) : [id];
+    for (const s of this.samples) if (range.includes(s.id)) s.on = on;
+    this.#anchor = id;
+  };
+
+  // The first add or remove saves the default entries, so later changes keep their colours.
+  togglePlot = (key: string) => {
+    const keys = this.entries.map((e) => e.key);
+    this.radar = assignSlots(
+      keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key],
+      this.entries,
+    );
+    this.hidden = this.hidden.filter((k) => k !== key);
+  };
+  toggleHidden = (key: string) =>
+    (this.hidden = this.hidden.includes(key)
+      ? this.hidden.filter((k) => k !== key)
+      : [...this.hidden, key]);
+
+  // Every file becomes its own sample; the selected sample takes the first if it is still empty.
+  load = async (files: FileList | null | undefined) => {
+    if (!files?.length) return;
+    const current = this.current;
+    const author = current?.author ?? "";
+    for (const f of files) {
+      const name = f.name.replace(/\.txt$/i, "");
+      const text = await f.text();
+      if (current && !current.text.trim()) {
+        current.text = text;
+        if (/^Text \d+$/.test(current.name)) current.name = name;
+      } else this.add(name, text, author);
+    }
+  };
+
+  // A block with "--- Title" lines splits into one sample per text, keeping the author.
+  parts = $derived(this.current ? splitTexts(this.current.text) : []);
+  split = () => {
+    const current = this.current;
+    if (!current) return;
+    const { author, id } = current;
+    const i = this.samples.indexOf(current);
+    const pieces = this.parts;
+    this.remove(id);
+    const added = pieces.map((p) => this.#make(p.label, p.text, author));
+    this.samples.splice(i, 0, ...added);
+    this.#joinRadar(added);
+    this.selId = this.samples[i].id;
+  };
+
+  authors = $derived([...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))]);
+
+  #settled = $state.raw(new Map<number, string>());
+  #settleTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  #settle(id: number, text: string) {
+    this.#settled = new Map(this.#settled).set(id, text);
+  }
+  // The analysis blocks the page, so the message is painted first and cleared in the same update
+  // that shows the results. A text edited again meanwhile is left to its newer timer.
+  #settleAfterPaint(id: number, text: string) {
+    this.analysing = true;
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (this.samples.find((s) => s.id === id)?.text === text) this.#settle(id, text);
+        this.analysing = false;
+      }),
+    );
+  }
+  #analysed = (s: Sample) => this.#settled.get(s.id) ?? s.text;
+
+  // Keyed by text, so an edit re-measures only the sample whose text changed.
+  // Counts are kept so an author mean pools them instead of re-measuring the joined texts.
+  #measureCache = new Map<string, { c: Counts; m: Measured }>();
+  measured = $derived.by(() => {
+    const next = new Map<string, { c: Counts; m: Measured }>();
+    const out = this.samples.map((s) => {
+      const text = this.#analysed(s);
+      let r = this.#measureCache.get(text);
+      if (!r) {
+        const c = count(text);
+        r = { c, m: values(c) };
+      }
+      next.set(text, r);
+      return { ...s, text, ...r };
+    });
+    this.#measureCache = next;
+    return out;
+  });
+
+  sortBy = (key: SortKey) =>
+    (this.sort =
+      this.sort?.key !== key ? { key, dir: 1 } : this.sort.dir === 1 ? { key, dir: -1 } : null);
+  #sortValue: Record<SortKey, (e: (typeof this.measured)[number]) => string | number> = {
+    radar: (e) => this.swatch(e) || CAP + 1, // radar colour order, unplotted last
+    name: (e) => e.name,
+    author: (e) => e.author.trim() || "￿",
+    words: (e) => e.m.words,
+  };
+  sampleRows = $derived.by(() => {
+    const out = this.measured.map((e, i) => ({ e, s: this.samples[i] }));
+    if (!this.sort) return out;
+    const { key, dir } = this.sort;
+    const v = this.#sortValue[key];
+    return out.sort((a, b) => {
+      const x = v(a.e),
+        y = v(b.e);
+      return dir * (typeof x === "number" ? x - (y as number) : collator.compare(x, y as string));
+    });
+  });
+  // Rows grouped by author, groups in the order their first row sorts. One group draws no header.
+  groups = $derived.by(() => {
+    const by = new Map<string, typeof this.sampleRows>();
+    for (const r of this.sampleRows) {
+      const a = r.e.author.trim();
+      by.set(a, [...(by.get(a) ?? []), r]);
+    }
+    return [...by].map(([author, rows]) => ({ author, rows }));
+  });
+  isOpen = (g: { author: string }) => this.groups.length < 2 || !this.collapsed.includes(g.author);
+  toggleGroup = (author: string) =>
+    (this.collapsed = this.collapsed.includes(author)
+      ? this.collapsed.filter((a) => a !== author)
+      : [...this.collapsed, author]);
+
+  #cands = $derived(
+    this.measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),
+  );
+  #texts = $derived(authorTexts(this.#cands));
+  #byId = $derived(new Map(this.measured.map((e) => [e.id, e])));
+  entries = $derived.by((): Entry[] => {
+    if (!this.radar) return assignSlots(defaultKeys(this.#cands, MIN_WORDS), []);
+    const live = liveKeys(
+      this.radar.map((e) => e.key),
+      this.#cands,
+      MIN_WORDS,
+    );
+    return this.radar.filter((e) => live.includes(e.key));
+  });
+  slotOf = (key: string) => this.entries.find((e) => e.key === key)?.slot ?? 0;
+  // A sample's colour: its own entry, else its author's mean.
+  swatch = (s: Sample) => this.slotOf(`s:${s.id}`) || this.slotOf(`a:${s.author.trim()}`);
+  #meanLabel = (author: string) => `${author} (mean of ${this.#texts.get(author)?.length ?? 0})`;
+  shown = $derived(
+    this.entries.map(({ key, slot }) => {
+      let label: string, m: Measured;
+      if (key.startsWith("a:")) {
+        const author = key.slice(2);
+        label = this.#meanLabel(author);
+        m = values(pool(this.#texts.get(author)!.map((id) => this.#byId.get(id)!.c)));
+      } else {
+        const e = this.#byId.get(+key.slice(2))!;
+        const author = e.author.trim();
+        // A one-text author's only text stands for the author.
+        label = this.#texts.get(author)?.length === 1 ? `${author} · ${e.name}` : e.name;
+        m = e.m;
+      }
+      const zs = AXES.map((id) => zScore(id, m.values[id]));
+      return { key, label, slot, hidden: this.hidden.includes(key), m, zs };
+    }),
+  );
+  plottable = $derived(this.measured.filter((e) => e.on && e.m.words >= MIN_WORDS));
+  // Author means first, then single samples, leaving out what's already on.
+  addable = $derived.by(() => {
+    const on = new Set(this.entries.map((e) => e.key));
+    const authorKeys = [...this.#texts].filter(([, ids]) => ids.length >= 2).map(([a]) => `a:${a}`);
+    return liveKeys(
+      [...authorKeys, ...this.plottable.map((e) => `s:${e.id}`)],
+      this.#cands,
+      MIN_WORDS,
+    )
+      .filter((k) => !on.has(k))
+      .map((key) => {
+        if (key.startsWith("a:")) return { key, label: this.#meanLabel(key.slice(2)) };
+        const e = this.#byId.get(+key.slice(2))!;
+        return { key, label: e.name + (e.author.trim() ? ` · ${e.author}` : "") };
+      });
+  });
+
+  // Reads only each sample's text, so renaming doesn't redo it; the cache keeps an edit from
+  // re-tokenizing every other known text.
+  #tokenCache = new Map<string, string[]>();
+  ready = $derived.by(() => {
+    const next = new Map<string, string[]>();
+    const byAuthor = new Map<string, { label: string; toks: string[] }[]>();
+    for (const s of this.samples) {
+      const a = s.author.trim();
+      const text = this.#analysed(s);
+      if (!s.on || !a || !text.trim()) continue;
+      const toks = this.#tokenCache.get(text) ?? tokens(text);
+      next.set(text, toks);
+      byAuthor.set(a, [...(byAuthor.get(a) ?? []), { label: s.name, toks }]);
+    }
+    this.#tokenCache = next;
+    return [...byAuthor].map(([author, texts]) => ({ author, texts }));
+  });
+  enough = $derived(this.ready.filter((a) => a.texts.length >= 2));
+  // Reuses the vocabulary and counts while the same token arrays go to the same authors, so a
+  // rename only relabels.
+  #lastKnown: { authors: string[]; toks: string[][]; result: Candidates } | undefined;
+  candidates = $derived.by((): Candidates | null => {
+    if (this.enough.length < 2) return null;
+    const texts = this.enough.flatMap((a) => a.texts.map((t) => ({ ...t, author: a.author })));
+    const last = this.#lastKnown;
+    const same =
+      last?.toks.length === texts.length &&
+      texts.every((t, i) => t.toks === last.toks[i] && t.author === last.authors[i]);
+    if (!same) {
+      const result = candidatesFrom(this.enough);
+      this.#lastKnown = {
+        authors: texts.map((t) => t.author),
+        toks: texts.map((t) => t.toks),
+        result,
+      };
+    }
+    const { vocab, texts: counted } = this.#lastKnown!.result;
+    return { vocab, texts: counted.map((t, i) => ({ ...t, label: texts[i].label })) };
+  });
+  disputed = $derived(
+    this.measured.filter((e) => e.on && !e.author.trim() && e.m.words >= MIN_WORDS),
+  );
+  // Fitted once here, so the comparing and verdict sections and the header share them.
+  model = $derived(this.candidates && fit(this.candidates.texts));
+  loo = $derived(this.candidates && leaveOneOut(this.candidates.texts));
+  // The header's one line: where each text with no author sits, and how often held-out texts go back.
+  verdict = $derived.by(() => {
+    const { candidates, model, loo } = this;
+    if (!candidates || !model || !loo || !this.disputed.length) return null;
+    return {
+      texts: this.disputed.map((e) => ({
+        label: e.name,
+        best: nearest(model, wordCounts(e.text, candidates.vocab)),
+      })),
+      correct: loo.correct,
+      total: loo.total,
+    };
+  });
+  // What Comparing texts and Verdict are waiting for, in words; null once they can show.
+  missingForComparison = $derived.by(() => {
+    if (this.candidates) return null;
+    const short = 2 - this.enough.length;
+    return short === 2
+      ? "Needs two authors with two or more ticked texts each to compare them."
+      : "Needs one more author with two or more ticked texts to compare them.";
+  });
+}

@@ -128,11 +128,6 @@
     gap: var(--space-2);
   }
 
-  h3 {
-    font-size: var(--text-lg);
-    margin: 0;
-  }
-
   summary {
     font-size: var(--text-sm);
   }

@@ -1,7 +1,6 @@
 <script lang="ts">
   import {
     distances,
-    fit,
     balancedAccuracy,
     leaveOneOut,
     markers,
@@ -13,6 +12,7 @@
     tokens,
     wordCounts,
     type Candidates,
+    type Model,
   } from "./attribution";
   import { background } from "./background";
   import ConsensusTree from "./ConsensusTree.svelte";
@@ -25,8 +25,21 @@
     texts: { id: number; label: string; slot: number; text: string }[];
     // The author's mean on the radar, 0 when it isn't plotted.
     authorSlot?: (author: string) => number;
+    // Fitted once by the project and shared by both parts.
+    model: Model;
+    loo: ReturnType<typeof leaveOneOut>;
+    // Which views to draw: the comparison views, or the verdict and its evidence.
+    part: "comparing" | "verdict";
   };
-  let { candidates, known: knownTokens, texts, authorSlot = () => 0 }: Props = $props();
+  let {
+    candidates,
+    known: knownTokens,
+    texts,
+    authorSlot = () => 0,
+    model,
+    loo,
+    part,
+  }: Props = $props();
 
   const MARKERS = 15;
   // Strip plot geometry, in SVG units.
@@ -34,8 +47,6 @@
   const LEFT = 110;
   const ROW = 36;
 
-  const model = $derived(fit(candidates.texts));
-  const loo = $derived(leaveOneOut(candidates.texts));
   const authors = $derived(model.authors);
 
   // The strip plot's two ends; with more than two authors the reader picks them.
@@ -176,6 +187,7 @@
   const radius = (v: number, max: number) => (max ? Math.sqrt(v / max) * 11 : 0);
 </script>
 
+{#if part === "verdict"}
 <section aria-labelledby="verdict-title">
   <h3 id="verdict-title">Verdict</h3>
   <ul class="verdict">
@@ -314,62 +326,6 @@
   </details>
 </section>
 
-{#if rolls.length}
-  <section aria-labelledby="rolling-title">
-    <h3 id="rolling-title">Along each text</h3>
-    <ul class="legend">
-      {#each rollAuthors as a (a)}
-        <li><span class="swatch" style:--c={rowColor(a) ?? "var(--color-text-muted)"}></span>{a}</li>
-      {/each}
-    </ul>
-    <svg
-      viewBox="0 0 {W} {rolls.length * STRIP}"
-      role="img"
-      aria-label="Each text in {WINDOW}-word windows, coloured by the nearest author. {rolls
-        .map((r) => `${r.label}: ${[...new Set(r.windows.map((w) => w.nearest))].join(', ')}`)
-        .join('. ')}."
-    >
-      {#each rolls as r, i (r.id)}
-        {@const y = i * STRIP + 4}
-        <text class="row-label" x="0" y={y + (STRIP - 8) / 2}>{r.label}</text>
-        <rect class="track" x={LEFT} {y} width={W - LEFT - 10} height={STRIP - 8} />
-        {#each r.windows as w (w.start)}
-          {@const x0 = wx(r.words, w.start + (WINDOW - STEP) / 2)}
-          <rect
-            class="cell"
-            style:--c={rowColor(w.nearest) ?? "var(--color-text-muted)"}
-            x={x0}
-            {y}
-            width={wx(r.words, w.start + (WINDOW + STEP) / 2) - x0}
-            height={STRIP - 8}
-            ><title
-              >Words {w.start + 1}–{w.end}: closer to {w.nearest} ({fmt(w.distances[authors.indexOf(w.nearest)])})</title
-            ></rect
-          >
-        {/each}
-      {/each}
-    </svg>
-    <p class="hint">Only texts of {MIN_WORDS.toLocaleString()} words or more get a strip.</p>
-    <details>
-      <summary>Details</summary>
-      <p class="hint">
-        Rolling classification (Eder 2016): a {WINDOW.toLocaleString()}-word window slides along each
-        text {STEP} words at a time, and each window goes to the author whose known texts are closest by
-        Cosine Delta, as in the verdict. Each cell covers the middle {STEP} words of its window, so the
-        first and last {(WINDOW - STEP) / 2} words of a text have no cell. A strip spans its whole text,
-        whatever its length; hover a cell for its word range and distance. A colour change suggests a
-        change of hand, but {WINDOW.toLocaleString()} words is short for Delta, so isolated cells are
-        noise more often than not.
-      </p>
-    </details>
-  </section>
-{/if}
-
-{#if authors.length > 2}
-  <LdaMap {model} known={candidates.texts} {tested} colorOf={rowColor} />
-{/if}
-
-<LdaMap kind="pca" vocab={candidates.vocab} {model} known={candidates.texts} {tested} colorOf={rowColor} />
 <section aria-labelledby="curve-title">
   <h3 id="curve-title">Track record by vocabulary size</h3>
   <details bind:open={curveOpen}>
@@ -426,8 +382,19 @@
     {/if}
   </details>
 </section>
-<ConsensusTree known={knownTokens} {tested} colorOf={rowColor} />
+{:else}
+<div class="pair">
 
+<LdaMap kind="pca" vocab={candidates.vocab} {model} known={candidates.texts} {tested} colorOf={rowColor} />
+{#if authors.length > 2}
+  <LdaMap {model} known={candidates.texts} {tested} colorOf={rowColor} />
+{:else}
+  <section aria-labelledby="lda-map-title">
+    <h3 id="lda-map-title">Author map</h3>
+    <p class="hint">Needs a third author with two or more ticked texts to draw the author map.</p>
+  </section>
+{/if}
+</div>
 <section aria-labelledby="markers-title">
   <h3 id="markers-title">The words that separate them</h3>
   <div class="scroll">
@@ -474,7 +441,60 @@
     </p>
   </details>
 </section>
+{#if rolls.length}
+  <section aria-labelledby="rolling-title">
+    <h3 id="rolling-title">Along each text</h3>
+    <ul class="legend">
+      {#each rollAuthors as a (a)}
+        <li><span class="swatch" style:--c={rowColor(a) ?? "var(--color-text-muted)"}></span>{a}</li>
+      {/each}
+    </ul>
+    <svg
+      viewBox="0 0 {W} {rolls.length * STRIP}"
+      role="img"
+      aria-label="Each text in {WINDOW}-word windows, coloured by the nearest author. {rolls
+        .map((r) => `${r.label}: ${[...new Set(r.windows.map((w) => w.nearest))].join(', ')}`)
+        .join('. ')}."
+    >
+      {#each rolls as r, i (r.id)}
+        {@const y = i * STRIP + 4}
+        <text class="row-label" x="0" y={y + (STRIP - 8) / 2}>{r.label}</text>
+        <rect class="track" x={LEFT} {y} width={W - LEFT - 10} height={STRIP - 8} />
+        {#each r.windows as w (w.start)}
+          {@const x0 = wx(r.words, w.start + (WINDOW - STEP) / 2)}
+          <rect
+            class="cell"
+            style:--c={rowColor(w.nearest) ?? "var(--color-text-muted)"}
+            x={x0}
+            {y}
+            width={wx(r.words, w.start + (WINDOW + STEP) / 2) - x0}
+            height={STRIP - 8}
+            ><title
+              >Words {w.start + 1}–{w.end}: closer to {w.nearest} ({fmt(w.distances[authors.indexOf(w.nearest)])})</title
+            ></rect
+          >
+        {/each}
+      {/each}
+    </svg>
+    <p class="hint">Only texts of {MIN_WORDS.toLocaleString()} words or more get a strip.</p>
+    <details>
+      <summary>Details</summary>
+      <p class="hint">
+        Rolling classification (Eder 2016): a {WINDOW.toLocaleString()}-word window slides along each
+        text {STEP} words at a time, and each window goes to the author whose known texts are closest by
+        Cosine Delta, as in the verdict. Each cell covers the middle {STEP} words of its window, so the
+        first and last {(WINDOW - STEP) / 2} words of a text have no cell. A strip spans its whole text,
+        whatever its length; hover a cell for its word range and distance. A colour change suggests a
+        change of hand, but {WINDOW.toLocaleString()} words is short for Delta, so isolated cells are
+        noise more often than not.
+      </p>
+    </details>
+  </section>
+{/if}
 
+<ConsensusTree known={knownTokens} {tested} colorOf={rowColor} />
+
+{/if}
 
 <style>
   section {
@@ -483,9 +503,16 @@
     gap: var(--space-2);
   }
 
-  h3 {
-    font-size: var(--text-lg);
-    margin: 0;
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 64rem) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .hint,
