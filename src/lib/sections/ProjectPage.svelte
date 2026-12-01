@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ProjectState } from "../project.svelte";
+  import SampleDrawer from "../texts/SampleDrawer.svelte";
   import ComparingSection from "./ComparingSection.svelte";
   import EachTextSection from "./EachTextSection.svelte";
   import ProjectHeader from "./ProjectHeader.svelte";
@@ -42,6 +43,7 @@
     <ComparingSection {p} />
     <VerdictSection {p} />
   </main>
+  <SampleDrawer {p} />
 {/if}
 
 <style>

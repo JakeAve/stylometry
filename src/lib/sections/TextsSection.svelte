@@ -1,5 +1,6 @@
 <script lang="ts">
   import { CAP } from "../entries";
+  import ConfirmButton from "../ui/ConfirmButton.svelte";
   import { CONFIDENT_WORDS, MIN_WORDS, type ProjectState } from "../project.svelte";
 
   let { p }: { p: ProjectState } = $props();
@@ -18,12 +19,13 @@
     <table class="samples">
       <caption>
         Tick the texts to analyse; up to {CAP} go on the radar. Give a text an author to use it as a known
-        text for comparison and attribution.
+        text for comparison and attribution. Edit a text to change its name, author or words.
       </caption>
       <thead>
         <tr>
           <th scope="col">
-            <input
+            <label class="analyse">
+              <input
               type="checkbox"
               aria-label="Analyse all"
               checked={p.samples.length > 0 && p.samples.every((s) => s.on)}
@@ -32,7 +34,8 @@
                 const on = ev.currentTarget.checked;
                 for (const s of p.samples) s.on = on;
               }}
-            />
+            />Analyse
+            </label>
           </th>
           {#each COLUMNS as [key, label] (key)}
             <th
@@ -50,6 +53,7 @@
               </button>
             </th>
           {/each}
+          <th scope="col" aria-label="Actions"></th>
         </tr>
       </thead>
       {#each p.groups as g (g.author)}
@@ -70,7 +74,7 @@
                   }}
                 />
               </td>
-              <th scope="rowgroup" colspan="4">
+              <th scope="rowgroup" colspan="5">
                 <button
                   type="button"
                   class="link"
@@ -90,7 +94,11 @@
           {#each p.isOpen(g) ? g.rows : [] as { e } (e.id)}
             {@const plotted = p.slotOf(`s:${e.id}`) > 0}
             {@const swatch = p.swatch(e)}
-            <tr class:selected={e.id === p.selId} class:off={!e.on} onclick={() => (p.selId = e.id)}>
+            <tr class:selected={e.id === p.selId} class:off={!e.on} onclick={() => (p.selId = e.id)}
+              ondblclick={(ev) => {
+                if (!(ev.target as Element).closest("input, button:not(.link)")) p.openDrawer(e.id);
+              }}
+            >
               <td>
                 <input
                   type="checkbox"
@@ -119,13 +127,39 @@
                 </button>
               </td>
               <th scope="row">
-                <button type="button" class="link" aria-pressed={e.id === p.selId}>{e.name}</button>
+                <button
+                  type="button"
+                  class="link"
+                  aria-pressed={e.id === p.selId}
+                  onkeydown={(ev) => {
+                    if (ev.key !== "Enter") return;
+                    ev.preventDefault();
+                    p.openDrawer(e.id);
+                  }}>{e.name}</button
+                >
               </th>
               <td class="author">{e.author.trim() || "unknown"}</td>
               <td class="words" class:warn={e.m.words < MIN_WORDS && !e.author.trim()}>
                 {e.m.words.toLocaleString()}{#if !e.author.trim() && e.m.words < MIN_WORDS}
                   <span class="unit">needs {MIN_WORDS}</span>{:else if e.m.words < CONFIDENT_WORDS && e.m.words}
                   <span class="unit">low confidence</span>{/if}
+              </td>
+              <td class="row-actions">
+                <button
+                  type="button"
+                  class="quiet"
+                  aria-label="Edit {e.name}"
+                  onclick={(ev) => {
+                    ev.stopPropagation();
+                    p.openDrawer(e.id);
+                  }}>Edit</button
+                >
+                <ConfirmButton
+                  label="Remove"
+                  confirm="Remove for good"
+                  name={e.name}
+                  onconfirm={() => p.remove(e.id)}
+                />
               </td>
             </tr>
           {/each}
@@ -134,7 +168,7 @@
     </table>
   </div>
   <div class="actions">
-    <button type="button" class="add" onclick={() => p.add()}>+ Sample</button>
+    <button type="button" class="add" onclick={() => p.openDrawer(null)}>+ Sample</button>
     <label class="file">
       Add files
       <input
@@ -154,51 +188,6 @@
     </span>
   </div>
 
-  {#if p.current}
-    {@const current = p.current}
-    <div
-      class="editor"
-      role="group"
-      aria-label="Edit {current.name}"
-      ondragover={(ev) => ev.preventDefault()}
-      ondrop={(ev) => {
-        ev.preventDefault();
-        void p.load(ev.dataTransfer?.files);
-      }}
-    >
-      <div class="entry-head">
-        {#if p.swatch(current)}<span class="key" style:--c={p.swatch(current)}></span>{/if}
-        <input class="entry-name" aria-label="Name" bind:value={current.name} autocomplete="off" />
-        <input
-          class="entry-name author-input"
-          aria-label="Author"
-          placeholder="Author (optional)"
-          list="authors"
-          bind:value={current.author}
-          autocomplete="off"
-        />
-        <button type="button" class="quiet" onclick={() => p.remove(current.id)}>Remove</button>
-      </div>
-      <textarea
-        aria-label="{current.name} text"
-        bind:value={current.text}
-        rows="8"
-        spellcheck="false"
-        autocomplete="off"
-        placeholder="Paste a text of 100 words or more, or drop .txt files here."
-      ></textarea>
-      <p class="count status" role="status">{p.analysing ? "Running analytics…" : ""}</p>
-      {#if p.parts.length > 1}
-        <p class="count">
-          This holds {p.parts.length} texts marked with "---" lines.
-          <button type="button" class="quiet" onclick={p.split}>Split into {p.parts.length} samples</button>
-        </p>
-      {/if}
-    </div>
-  {/if}
-  <datalist id="authors">
-    {#each p.authors as a (a)}<option value={a}></option>{/each}
-  </datalist>
 </section>
 
 <style>
@@ -211,21 +200,6 @@
   .count {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-  }
-
-  /* Holds its line while empty, so the message appearing doesn't shift the page. */
-  .status {
-    min-block-size: 1lh;
-  }
-
-  .entry-name {
-    flex: 1;
-    min-width: 0;
-    font-weight: var(--weight-bold);
-  }
-
-  .author-input {
-    font-weight: var(--weight-normal);
   }
 
   .file {
@@ -246,21 +220,6 @@
     opacity: 0;
     width: var(--border-width);
     height: var(--border-width);
-  }
-
-  .editor {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-  }
-
-  .entry-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
   }
 
   .list {
@@ -332,6 +291,25 @@
   .samples .author {
     text-align: left;
     font-family: inherit;
+  }
+
+  .analyse {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+
+  .samples .row-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+    font-family: inherit;
+  }
+
+  .row-actions :global(button) {
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-2);
   }
 
   .samples th:nth-child(3),
