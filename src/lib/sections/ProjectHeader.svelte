@@ -33,7 +33,9 @@
       {#each v.texts as t, i (i)}{i ? "; " : ""}{t.label} sits with
         <strong>{t.best}</strong>{/each}
       <span class="unit">
-        {#if v.loo}
+        {#if v.loo === "pending"}
+          working out the track record…
+        {:else if v.loo}
           {v.loo.correct} of {v.loo.total} held-out known texts go back to the right author
         {:else}
           no track record yet: each author has one text

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tokens, type Baseline, type Tested } from "../attribution";
   import { background } from "../background";
-  import { neighbours, type Node } from "../tree";
+  import { bootstrapTree, neighbours, type Node } from "../tree";
   import ChartCard from "../ui/ChartCard.svelte";
   import Swatch from "../ui/Swatch.svelte";
 
@@ -12,8 +12,10 @@
     colorOf: (author: string) => string;
     baseline: Baseline;
     thin?: string[];
+    // Small projects build the tree here, at once, so it never shows pending.
+    inline?: boolean;
   };
-  let { known, tested, colorOf, baseline, thin = [] }: Props = $props();
+  let { known, tested, colorOf, baseline, thin = [], inline = false }: Props = $props();
 
   // Drawn at the figure's own width, so one unit is one CSS pixel and labels keep their size.
   let box = $state(600);
@@ -24,14 +26,16 @@
 
   // About half a second for 200 texts, so it runs in the worker, which keeps the page responsive.
   // The tree keeps the texts it was built from, since the props may change while it runs.
-  let built = $state.raw<{ tree: Node; known: Known; tested: Tested[] } | null>(null);
+  type Built = { tree: Node; known: Known; tested: Tested[] };
+  let fromWorker = $state.raw<Built | null>(null);
   let busy = $state(false);
   let sentTested: Tested[] = [];
   const runTree = background("tree", (tree, [k]) => {
-    built = { tree, known: k, tested: sentTested };
+    if (!inline) fromWorker = { tree, known: k, tested: sentTested };
     busy = false;
   });
   $effect(() => {
+    if (inline) return;
     busy = true;
     sentTested = tested;
     runTree(
@@ -40,7 +44,21 @@
       baseline,
     );
   });
+  const built = $derived<Built | null>(
+    inline
+      ? {
+          tree: bootstrapTree(
+            known,
+            tested.map((t) => tokens(t.text)),
+            baseline,
+          ),
+          known,
+          tested,
+        }
+      : fromWorker,
+  );
   const tree = $derived(built?.tree ?? null);
+  const rows = $derived(known.reduce((n, a) => n + a.texts.length, 0) + tested.length);
   // Leaves in the order `bootstrapTree` numbers them: known texts, then the tested ones.
   const leaves = $derived(
     built
@@ -124,11 +142,11 @@
   title="Which texts group together"
   {takeaway}
   provisional={thin.length > 0}
+  pending={!drawn}
+  updating={busy}
+  figureHeight={rows * ROW}
 >
-  {#if !drawn}
-    <p class="hint" aria-live="polite">Working it out…</p>
-  {:else}
-    {#if busy}<p class="hint" aria-live="polite">Updating…</p>{/if}
+  {#if drawn}
     <div bind:clientWidth={box}>
       <svg
         viewBox="0 0 {W} {drawn.h}"
@@ -160,12 +178,10 @@
     </div>
   {/if}
   {#snippet legend()}
-    {#if drawn}
     {#each authors as a (a)}<span
         ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a}</span
       >{/each}
     {#if tested.length}<span><Swatch hollow /> No author</span>{/if}
-  {/if}
   {/snippet}
   {#snippet howTo()}
     <p>

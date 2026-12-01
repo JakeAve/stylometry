@@ -31,6 +31,7 @@
           tested={p.tested}
           colorOf={p.colorOf}
           thin={p.thin}
+          inline={!p.big}
         />
       {:else}
         <ChartCard
@@ -40,7 +41,14 @@
         />
       {/if}
       {#if p.enough.length >= 2}
-        <ScatterMap model={p.model} {known} tested={p.tested} colorOf={p.colorOf} thin={p.thin} />
+        <ScatterMap
+          model={p.model}
+          {known}
+          tested={p.tested}
+          colorOf={p.colorOf}
+          thin={p.thin}
+          inline={!p.big}
+        />
       {:else}
         <ChartCard
           id="lda-map-title"
@@ -84,6 +92,7 @@
         colorOf={p.colorOf}
         baseline={p.baseline}
         thin={p.thin}
+        inline={!p.big}
       />
     {:else}
       <ChartCard

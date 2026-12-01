@@ -1,4 +1,5 @@
 import { cosineDelta, referenceWords, WORD_COUNT } from "./reference";
+import { lda, pca } from "./lda";
 import { clean, isWord, rawTokens } from "./text";
 
 // Word counts over a fixed vocabulary, plus the text's total word count.
@@ -212,6 +213,19 @@ export function leaveOneOut(
     });
   return { correct: held.length - misses.length, total: held.length, misses, byAuthor };
 }
+
+// The author map (LDA, fitted on the known texts only) and the cluster map (PCA, fitted on every
+// text, authors unseen), on each text's z-scores. The same arguments, so a chart can call either.
+export const ldaMap = (m: Model, known: KnownText[], _tested: Counts[]) =>
+  lda(
+    known.map((t) => zs(m, t)),
+    known.map((t) => t.author),
+    Math.min(2, m.authors.length - 1),
+  );
+export const pcaMap = (m: Model, known: KnownText[], tested: Counts[]) =>
+  pca([...known, ...tested].map((c) => zs(m, c)));
+
+export type Loo = ReturnType<typeof leaveOneOut>;
 
 // Mean of the per-author hit rates; guessing scores 1 / number of authors.
 export const balancedAccuracy = (byAuthor: { correct: number; total: number }[]) =>

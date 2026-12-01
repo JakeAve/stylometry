@@ -32,7 +32,7 @@
       model={p.model}
       known={p.candidates.texts}
       tested={p.tested}
-      loo={p.loo}
+      loo={p.loo === "pending" ? null : p.loo}
       colorOf={p.colorOf}
       thin={p.thin}
     />

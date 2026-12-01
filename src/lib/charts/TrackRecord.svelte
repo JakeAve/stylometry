@@ -15,7 +15,7 @@
 
   // One leave-one-out per size is O(texts² × words): about 3.4 s for 210 texts of 2,000 words,
   // so the curve runs in the worker, which keeps the page responsive while it works.
-  let curve = $state.raw<ReturnType<typeof mfwCurve>>([]);
+  let curve = $state.raw<ReturnType<typeof mfwCurve> | null>(null);
   let busy = $state(false);
   const run = background("curve", (result) => {
     curve = result;
@@ -32,12 +32,12 @@
   const LEFT = 48;
   const CH = 160;
   const chance = $derived(1 / authors);
-  const cx = (i: number) => LEFT + (i / Math.max(1, curve.length - 1)) * (W - LEFT - 16);
+  const cx = (i: number) => LEFT + (i / Math.max(1, (curve?.length ?? 0) - 1)) * (W - LEFT - 16);
   const cy = (v: number) => 10 + (1 - v) * CH;
   const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const takeaway = $derived.by(() => {
-    if (!curve.length) return "";
+    if (!curve?.length) return "";
     const best = curve.reduce((a, b) => (b.balanced > a.balanced ? b : a));
     const now = curve.find((p) => p.size === current);
     const used = now ? `; the ${current} the verdicts use get ${pct(now.balanced)}` : "";
@@ -47,11 +47,15 @@
   });
 </script>
 
-<ChartCard id="curve-title" title="Track record by vocabulary size" {takeaway}>
-  {#if !curve.length}
-    <p class="hint" aria-live="polite">Working it out…</p>
-  {:else}
-    {#if busy}<p class="hint" aria-live="polite">Updating…</p>{/if}
+<ChartCard
+  id="curve-title"
+  title="Track record by vocabulary size"
+  {takeaway}
+  pending={!curve}
+  updating={busy}
+  figureHeight={CH + 40}
+>
+  {#if curve}
     <div bind:clientWidth={box}>
       <svg
         viewBox="0 0 {W} {CH + 40}"
@@ -78,7 +82,7 @@
     </div>
   {/if}
   {#snippet numbers()}
-    {#if curve.length}
+    {#if curve}
     <table>
       <thead>
         <tr><th scope="col">Words</th><th scope="col">Back to author</th><th scope="col">Per author</th></tr>
