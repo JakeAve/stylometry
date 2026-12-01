@@ -5,9 +5,9 @@
   // Every chart reads the same way: title and controls, a takeaway sentence, the figure, its
   // legend, then Numbers and How to read this behind disclosures. `missing` replaces everything
   // under the title with one sentence, so the card and its anchor stay put. `pending` (no result
-  // yet) shows "Working it out…" over the takeaway, which is then a draft of the same shape held
-  // unseen for its height, and a still block sized by `figureHeight` (px) or `figureRatio`
-  // (width / height), so nothing below moves when the result arrives; Numbers waits too.
+  // yet) shows "Working it out…" in two lines' room where the takeaway goes and a still block
+  // sized by `figureHeight` (px) or `figureRatio` (width / height), so little below moves when the
+  // result arrives; Numbers waits too.
   // `updating` keeps the last result with a note in the title row.
   type Props = {
     id: string;
@@ -54,12 +54,7 @@
     <Notice>{missing}</Notice>
   {:else}
     {#if pending}
-      <p class="takeaway working" role="status">
-        <span>Working it out…</span>
-        <span class="draft" aria-hidden="true"
-          >{#if provisional}<strong>Provisional:</strong>{/if} {takeaway}</span
-        >
-      </p>
+      <p class="takeaway working" role="status">Working it out…</p>
       <div
         class="skeleton"
         style:height={figureHeight ? `${figureHeight}px` : undefined}
@@ -136,16 +131,8 @@
   }
 
   .working {
-    display: grid;
+    min-height: var(--takeaway-min-height);
     color: var(--color-text-muted);
-  }
-
-  .working > * {
-    grid-area: 1 / 1;
-  }
-
-  .draft {
-    visibility: hidden;
   }
 
   .legend {
