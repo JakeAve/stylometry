@@ -38,6 +38,11 @@ export type SaveStatus = "new" | "saving" | "saved" | "read-only";
 
 // ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
 const settleDelay = (chars: number) => (chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600));
+// A project this many ticked characters or more mounts its charts after a paint, so its texts show
+// first; below it the charts are quick enough to mount at once, with no "Loading charts…" flash.
+const CHARTS_WAIT_CHARS = 100_000;
+export const chartsWait = (samples: Pick<Sample, "on" | "text">[]) =>
+  samples.reduce((n, s) => n + (s.on ? s.text.length : 0), 0) >= CHARTS_WAIT_CHARS;
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 // One open project: its samples, autosave, the tab lock, and every analysis the sections read.
@@ -59,6 +64,9 @@ export class ProjectState {
   missing = $state(false);
   saveStatus = $state<SaveStatus>("new");
   analysing = $state(false);
+  #painted = $state(false);
+  // Whether the chart sections and the header's verdict may mount; reading them runs the analysis.
+  charts = $derived(this.#painted || !chartsWait(this.samples));
   // View-only: the samples keep their stored order. Third click on a column restores it.
   sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
   collapsed = $state<string[]>([]);
@@ -157,6 +165,7 @@ export class ProjectState {
       this.openDrawer(this.samples[0].id);
     }
     this.loaded = true;
+    requestAnimationFrame(() => setTimeout(() => (this.#painted = true)));
   }
 
   #hold(steal = false) {

@@ -39,24 +39,20 @@
       </p>
     {/if}
     <TextsSection {p} />
-    <EachTextSection {p} />
-    <ComparingSection {p} />
-    <VerdictSection {p} />
+    {#if p.charts}
+      <EachTextSection {p} />
+      <ComparingSection {p} />
+      <VerdictSection {p} />
+    {:else}
+      <p class="loading" role="status">Loading charts…</p>
+    {/if}
   </main>
   <SampleDrawer {p} />
 {/if}
 
 <style>
-  /* Shown only if loading is slow enough to notice. */
   .loading {
     color: var(--color-text-muted);
-    animation: appear 0s 300ms both;
-  }
-
-  @keyframes appear {
-    from {
-      visibility: hidden;
-    }
   }
 
   .banner {

@@ -26,7 +26,7 @@
     />
     <span class="status" role="status">{STATUS[p.saveStatus]}</span>
   </div>
-  {#if p.verdict}
+  {#if p.charts && p.verdict}
     {@const v = p.verdict}
     <p class="verdict">
       {#if v.provisional}<span class="provisional">Provisional ·</span>{/if}
