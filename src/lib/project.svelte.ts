@@ -165,13 +165,6 @@ export class ProjectState {
       void putProject(p).then(() => !this.#pending && this.locked && (this.saveStatus = "saved"));
   };
 
-  // Stop saving, so a pending write can't bring a deleted project back.
-  stopSaving() {
-    this.locked = false;
-    this.#pending = undefined;
-    clearTimeout(this.#timer);
-  }
-
   current = $derived(this.samples.find((s) => s.id === this.selId));
 
   add = (name = "", text = "", author = "") => {

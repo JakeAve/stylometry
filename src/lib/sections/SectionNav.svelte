@@ -20,7 +20,8 @@
       if (el && el.getBoundingClientRect().top <= line) id = s.id;
     }
     // At the very bottom the last section is in view even if its top never reaches the nav.
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+    const { scrollHeight } = document.documentElement;
+    if (scrollHeight > innerHeight + 2 && innerHeight + scrollY >= scrollHeight - 2)
       id = SECTIONS.at(-1)!.id;
     active = id;
     const next = [...(document.getElementById(id)?.querySelectorAll("h3[id]") ?? [])].map((h) => ({
