@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use when a change to the stylometry app is about design or components (layout, a chart, a table, a panel, an interaction, styling), or when planning one. Not needed for plumbing such as meta tags, OG images, routing or data wiring. Sets the page order, the component hierarchy, the chart anatomy, how hover, selection, zoom and drill-down work on every graph, and the calm scholarly visual language. For token and unit conventions it defers to the frontend skill.
+description: Use when a change to the stylometry app is about design or components (layout, a chart, a table, a panel, an interaction, styling), or when planning one. Not needed for plumbing such as meta tags, OG images, routing or data wiring. Sets the page order, the component hierarchy, the chart anatomy, baselines and Provisional results, how hover, selection, zoom and drill-down work on every graph, and the calm scholarly visual language. For token and unit conventions it defers to the frontend skill.
 ---
 
 # Stylometry design system
@@ -22,8 +22,10 @@ This file decides _what_ to build and _where_.
 2. **Disclose in three levels.** L0 a plain-English takeaway sentence, always
    shown. L1 the interactive chart, shown. L2 numbers and method, behind a
    `<details>`. Never show a control or chart before it can say something:
-   show one sentence naming what is missing instead ("Needs two authors with
-   two ticked texts each").
+   show one sentence naming what is missing instead, using the view's real
+   minimum ("Needs a third text to show how they cluster"). Show as much as
+   the maths allows from as little text as possible; when a result leans on
+   a fallback, show it and say so (see Baselines and sample size).
 3. **Every mark is live.** Any dot, bar, leaf or word on any chart has a hover
    card, can be clicked to focus its text everywhere, and leads to the words
    behind it. 2-D maps and long strips zoom and pan.
@@ -35,7 +37,11 @@ This file decides _what_ to build and _where_.
 
 ## Page order
 
-One long page with a sticky section nav. Order is answer → evidence → method.
+One long page with a sticky section nav. Sections are split by the question
+they answer, not by method, smallest first: each text on its own, then texts
+against each other, then the verdict. Every section shows something from the
+first text pasted. Within a section, order is answer → evidence → method, and
+the verdict's one line also sits in the header so the answer comes first.
 
 The page frame is wide (`--page-max`, about 72rem): tables, charts and maps
 use its full width, and paired charts (the two maps, radar and flags) sit
@@ -44,13 +50,23 @@ side by side at ≥ 64rem. Prose, takeaways and hints stay at `--measure`.
 ```
 ProjectsPage (no ?p=)  saved projects table, + New project
 ProjectPage
-  ProjectHeader        ◂ Projects · project name (inline edit) · save status
-  SectionNav (sticky)  Texts · Style · Attribution ›(sub-anchors) · focus chip
+  ProjectHeader        ◂ Projects · project name (inline edit) · save status;
+                       below it the verdict line when there is one
+  SectionNav (sticky)  Texts · Each text · Comparing texts · Verdict
+                       ›(sub-anchors) · focus chip
   TextsSection         toolbar (filter, + Sample, Add files, counts) / SamplesTable
-  StyleSection         Radar, Flags
-  AttributionSection   Verdict → Where each text sits → Maps (LDA | PCA side by
-                       side ≥ 64rem) → Along each text → Words that separate
-                       them → Consensus tree → Track record by vocabulary size
+  EachTextSection      how one text writes against writing in general, from
+                       1 text: Radar | Flags → Words it overuses and avoids →
+                       Along the text (against its own average) → Among the
+                       reference corpus. Shows the focused text (default: the
+                       first with no author, else the first); the radar keeps
+                       its several shapes.
+  ComparingSection     how the texts and groups differ: Distances between
+                       texts (2 texts) → How the texts cluster (PCA, 3 texts)
+                       | Author map (LDA, 2 groups × 2) → Words that separate
+                       the groups → Along each text → Consensus tree (3 texts)
+  VerdictSection       only when a text has no author: Who it sits with →
+                       Where each text sits → Track record by vocabulary size
 SampleDrawer           opens on demand, never permanently on the page
 HoverCard              one instance for the whole app
 ```
@@ -61,7 +77,7 @@ Each component has one concern. Three layers, imports only point down:
 
 | Layer                  | Folder                              | Knows about                                                   | Examples                                                                            |
 | ---------------------- | ----------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Pages and sections     | `src/lib/sections/`                 | the project, stores, which views exist                        | `ProjectPage`, `TextsSection`, `AttributionSection`                                 |
+| Pages and sections     | `src/lib/sections/`                 | the project, stores, which views exist                        | `ProjectPage`, `TextsSection`, `ComparingSection`                                   |
 | Views (charts, tables) | `src/lib/charts/`, `src/lib/texts/` | one dataset passed as props; emit through the selection store | `Radar`, `StripPlot`, `ScatterMap`, `RollingStrip`, `ConsensusTree`, `SamplesTable` |
 | Primitives             | `src/lib/ui/`                       | nothing about stylometry                                      | `ChartCard`, `HoverCard`, `ZoomPane`, `Drawer`, `Swatch`, `Chip`, `Notice`          |
 
@@ -100,7 +116,47 @@ Every chart is wrapped in `ChartCard`, so they all read the same way:
   the view.
 - Insufficient data replaces the figure with a `Notice` sentence; the card
   and title stay so the nav and page don't jump.
+- A Provisional result keeps its figure: a `Notice` above it names the cause
+  and the fix, and "Provisional" leads the takeaway.
+- "How to read this" always names the baseline the chart was measured
+  against.
 - Axis labels say direction in words ("← closer to Mormon").
+
+## Baselines and sample size
+
+Word-based views score each word against a baseline (its mean and spread).
+Two exist, and the result is only as good as the one used:
+
+- **The batch** (the project's own known texts, their most frequent words).
+  Best for comparing texts and attributing: the Federalist test favoured it.
+  Used by Comparing texts and Verdict whenever every group has ≥ 2 texts.
+- **The reference corpus** (frozen, 135 chunks of five kinds of writing).
+  What Each text compares against by definition, and the fallback for
+  comparisons when any group has only one text. Only words common in the
+  reference, with a floor on each word's spread and clipped z-scores, so
+  rare words can't dominate.
+
+When a comparison falls back to the reference it is **Provisional**, never
+silently:
+
+- The `Notice` names the thin group and why it matters: "Provisional: Madison
+  has only one text, so words are weighed against the reference corpus and
+  there's no track record for Madison yet. Madison has 1,923 words; aim for
+  about 5,000."
+- It offers the fix: **+ Add a Madison text, about 2,000 words or more**
+  (opens the drawer with the author filled in). From 4,000 words a single
+  text can also be split into ~2,000-word samples; from 5,000 words
+  splitting is the recommended fix and leads the notice ("Madison's one text
+  has 6,240 words, enough on its own. Split it into 3 samples…").
+- The caveat travels with the result: "Provisional" leads the takeaway, the
+  thin group's marks are dashed, and the header's verdict line carries it.
+- It clears by itself once every group has two texts; from then on the track
+  record speaks for how strong the result is.
+
+**Word ballpark** for attribution: about 2,000 words per text and 5,000 or
+more per author (Eder; see the README's sample-size notes). The samples
+table's author rows and the drawer show counts against these. The radar has
+its own floors (100 words to plot, 500 for confidence).
 
 ## Marks: encoding and states
 
@@ -109,7 +165,8 @@ Every chart is wrapped in `ChartCard`, so they all read the same way:
   a chart.
 - **Shape/fill = role.** Known text: filled. Text under test (no author):
   hollow ring in ink. Held-out text that lands with another group: filled in
-  its own colour with an ink outline. Never use colour alone for meaning.
+  its own colour with an ink outline. A group that makes a result
+  Provisional: its marks dashed. Never use colour alone for meaning.
 - **States**, the same on every chart:
 
 | State          | Look                                                        |
@@ -160,10 +217,12 @@ The samples table is the home view and must stay fast to scan and edit with
 hundreds of texts:
 
 - Sticky header, compact rows, numbers right-aligned in `tabular-nums`.
-- Grouped by author with collapsible group rows showing ticked/total and words.
+- Grouped by author with collapsible group rows showing ticked/total and
+  words against the ~5,000-word ballpark ("1 text · 1,923 of ~5,000 words").
 - Columns: analyse checkbox, colour swatch (on the radar or not), name,
   author (editable in the cell, with the project's authors as suggestions),
   words with a status (needs 100, low confidence).
+- The drawer shows a text's word count against ~2,000.
 - Click a row focuses it (same focus as charts); double-click or Enter opens
   the drawer. Shift-click ranges on checkboxes. ↑/↓ move between rows.
 - Toolbar above: filter box, + Sample, Add files, "n of m analysed".
@@ -191,7 +250,10 @@ hundreds of texts:
 - Is it in the right layer, with one concern?
 - Does every new mark have hover, focus, dim and keyboard states?
 - Does the chart sit in a `ChartCard` with a takeaway and both disclosures?
-- Does it say what's missing instead of drawing an empty chart?
+- Does it say what's missing instead of drawing an empty chart, at the
+  view's real minimum?
+- Does it name its baseline, and say Provisional (with the fix) when it
+  falls back to the reference?
 - Any literal colour, px size or font name? Use a token.
 - Checked in light and dark, at desktop width and at 48rem.
 - Did this change confirm a departure from this skill? Then the skill edit
