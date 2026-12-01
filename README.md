@@ -269,6 +269,10 @@ in the page:
   also cut into 1,000-word windows every 250 words, each given to its nearest
   author, drawn as a coloured strip along the text to show where the hand
   may change.
+- **Consensus tree:** Eder's bootstrap consensus tree, as in `stylo`: Ward
+  clustering on Cosine Delta at 100, 200, … 1,000 words, keeping only the
+  groupings more than half the runs agree on. It runs only when opened,
+  in the same Web Worker as the vocabulary curve.
 - **Track record:** leave-one-out over the known texts, shown with every
   verdict, so a weak setup reads as weak.
 - **Track record by vocabulary size:** the same leave-one-out rerun with
