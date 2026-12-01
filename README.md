@@ -260,6 +260,11 @@ in the page:
   strip plot along the line between two chosen authors (known texts as small
   dots, one row per author), and the 15 words whose centroids sit furthest
   apart as a circle grid (area = rate).
+- **Unsupervised map:** Burrows' PCA on the same z-scores, each scaled to
+  length 1 so distance follows Cosine Delta, fitted on the known texts
+  without their labels, with the 8 heaviest-loading words as arrows. On the
+  Book of Mormon speakers PC1 is narrative (_came, had_) against sermon and
+  revelation (_ye, behold, the_): genre, not author.
 - **Track record:** leave-one-out over the known texts, shown with every
   verdict, so a weak setup reads as weak.
 

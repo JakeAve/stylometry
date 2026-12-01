@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { eigSym, lda, project } from "./lda";
+import { eigSym, lda, pca, project, unit } from "./lda";
 
 describe("lda", () => {
   it("decomposes a symmetric matrix", () => {
@@ -34,5 +34,23 @@ describe("lda", () => {
     const [b] = project(l, [-1, 0]);
     expect(Math.sign(a)).toBe(-Math.sign(b));
     expect(l.share[0]).toBeCloseTo(1);
+  });
+
+  it("finds the main spread without labels", () => {
+    // Two clusters along feature 0; feature 1 is small noise. PCA never sees which is which.
+    const xs = [
+      [3, 1, 0.1],
+      [3.2, 1, -0.1],
+      [2.9, 1, 0],
+      [-3, 1, 0.1],
+      [-3.1, 1, -0.1],
+      [-2.8, 1, 0],
+    ];
+    const p = pca(xs, 2);
+    const left = project(p, unit(xs[0]))[0];
+    const right = project(p, unit(xs[3]))[0];
+    expect(Math.sign(left)).toBe(-Math.sign(right));
+    expect(Math.abs(p.axes[0][0])).toBeGreaterThan(Math.abs(p.axes[0][2]));
+    expect(p.share[0]).toBeGreaterThan(0.9);
   });
 });
