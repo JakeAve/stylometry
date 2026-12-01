@@ -134,6 +134,26 @@ export function leaveOneOut(texts: KnownText[]): {
 export const balancedAccuracy = (byAuthor: { correct: number; total: number }[]) =>
   byAuthor.reduce((s, a) => s + a.correct / a.total, 0) / byAuthor.length;
 
+// The track record at each vocabulary size, rebuilt from the same tokens; sizes past the
+// pooled vocabulary are dropped.
+export function mfwCurve(
+  known: Parameters<typeof candidatesFrom>[0],
+  sizes = [25, 50, 100, 200, 300, 500, 1000],
+) {
+  const pooled = new Set(known.flatMap((a) => a.texts.flatMap((t) => t.toks))).size;
+  return sizes
+    .filter((size) => size <= pooled)
+    .map((size) => {
+      const loo = leaveOneOut(candidatesFrom(known, size).texts);
+      return {
+        size,
+        correct: loo.correct,
+        total: loo.total,
+        balanced: balancedAccuracy(loo.byAuthor),
+      };
+    });
+}
+
 // Vocabulary indices whose author centroids sit furthest apart, in z units.
 export function markers(m: Model, n: number): number[] {
   const spread = m.mean.map((_, j) => {

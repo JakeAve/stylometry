@@ -5,6 +5,7 @@ import {
   fit,
   leaveOneOut,
   markers,
+  mfwCurve,
   nearest,
   position,
   rolling,
@@ -106,5 +107,20 @@ describe("known texts", () => {
     expect(w[0].nearest).toBe("H");
     expect(w[6].nearest).toBe("M");
     expect(rolling(m, toks.slice(0, 19), vocab, 20, 10)).toEqual([]);
+  });
+
+  it("scores each vocabulary size and drops sizes past the vocabulary", () => {
+    const known = ["H", "M"].map((author) => ({
+      author,
+      texts: [0, 1, 2].map((i) => ({
+        label: `${author}${i}`,
+        toks: tokens(
+          author === "H" ? `upon the hill upon ${i} the` : `whilst the hill whilst ${i} the`,
+        ),
+      })),
+    }));
+    const curve = mfwCurve(known, [2, 4, 1000]);
+    expect(curve.map((p) => p.size)).toEqual([2, 4]);
+    expect(curve[1]).toMatchObject({ correct: 6, total: 6, balanced: 1 });
   });
 });

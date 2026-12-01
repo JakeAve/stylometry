@@ -805,6 +805,7 @@
       <h2 id="attribution-title">Attribution</h2>
       <Attribution
         {candidates}
+        known={enough}
         texts={disputed.map((e) => ({ id: e.id, label: e.name, slot: slotOf(`s:${e.id}`), text: e.text }))}
         authorSlot={(a) => slotOf(`a:${a}`)}
       />
