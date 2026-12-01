@@ -5,6 +5,7 @@
     balancedAccuracy,
     leaveOneOut,
     markers,
+    mfwCurve,
     nearest,
     position,
     rates,
@@ -13,15 +14,18 @@
     wordCounts,
     type Candidates,
   } from "./attribution";
+  import { background } from "./background";
   import LdaMap from "./LdaMap.svelte";
 
   type Props = {
     candidates: Candidates;
+    // The known texts' tokens by author, to rebuild the vocabulary at other sizes.
+    known: Parameters<typeof mfwCurve>[0];
     texts: { id: number; label: string; slot: number; text: string }[];
     // The author's mean on the radar, 0 when it isn't plotted.
     authorSlot?: (author: string) => number;
   };
-  let { candidates, texts, authorSlot = () => 0 }: Props = $props();
+  let { candidates, known: knownTokens, texts, authorSlot = () => 0 }: Props = $props();
 
   const MARKERS = 15;
   // Strip plot geometry, in SVG units.
@@ -146,6 +150,26 @@
   const rollAuthors = $derived(authors.filter((a) => rolls.some((r) => r.windows.some((w) => w.nearest === a))));
   // Each window is drawn over its middle `STEP` words, so neighbouring cells tile without overlap.
   const wx = (words: number, at: number) => LEFT + (at / words) * (W - LEFT - 10);
+  // One leave-one-out per size is O(texts² × words): about 3.4 s for 210 texts of 2,000 words,
+  // so the curve runs in a worker, and only while its disclosure is open.
+  let curveOpen = $state(false);
+  let curve = $state.raw<ReturnType<typeof mfwCurve>>([]);
+  let curveBusy = $state(false);
+  const runCurve = background("curve", (result) => {
+    curve = result;
+    curveBusy = false;
+  });
+  $effect(() => {
+    if (!curveOpen) return;
+    curveBusy = true;
+    runCurve(knownTokens);
+  });
+  const chance = $derived(1 / authors.length);
+  // Curve geometry: sizes evenly spaced, accuracy 0–100% upward.
+  const CH = 160;
+  const cx = (i: number) => LEFT / 2 + (i / Math.max(1, curve.length - 1)) * (W - LEFT);
+  const cy = (v: number) => 10 + (1 - v) * CH;
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const fmt = (v: number | null) => (v === null ? "—" : v.toFixed(2));
   const radius = (v: number, max: number) => (max ? Math.sqrt(v / max) * 11 : 0);
@@ -345,6 +369,62 @@
 {/if}
 
 <LdaMap kind="pca" vocab={candidates.vocab} {model} known={candidates.texts} {tested} colorOf={rowColor} />
+<section aria-labelledby="curve-title">
+  <h3 id="curve-title">Track record by vocabulary size</h3>
+  <details bind:open={curveOpen}>
+    <summary>Show the curve</summary>
+    {#if curveBusy}<p class="hint" aria-live="polite">{curve.length ? "Updating…" : "Working it out…"}</p>{/if}
+    {#if curve.length}
+      <svg
+        viewBox="0 0 {W} {CH + 40}"
+        role="img"
+        aria-label="Line chart. {curve.map((p) => `${p.size} words: ${pct(p.balanced)}`).join(', ')}."
+      >
+        {#each [0, 0.5, 1] as v (v)}
+          <line class="midline" x1={cx(0)} x2={cx(curve.length - 1)} y1={cy(v)} y2={cy(v)} />
+          <text class="axis" style:--c="var(--color-text-muted)" x={cx(0) - 8} y={cy(v)} text-anchor="end"
+            >{pct(v)}</text
+          >
+        {/each}
+        <line class="chance" x1={cx(0)} x2={cx(curve.length - 1)} y1={cy(chance)} y2={cy(chance)} />
+        <text class="axis" style:--c="var(--color-text-muted)" x={cx(curve.length - 1)} y={cy(chance) - 8} text-anchor="end"
+          >guessing</text
+        >
+        <polyline class="curve" points={curve.map((p, i) => `${cx(i)},${cy(p.balanced)}`).join(" ")} />
+        {#each curve as p, i (p.size)}
+          <circle class="tested" class:current={p.size === candidates.vocab.length} style:--c="var(--color-accent)" cx={cx(i)} cy={cy(p.balanced)} r={p.size === candidates.vocab.length ? 6 : 3.5}>
+            <title>{p.size} words: {pct(p.balanced)}</title>
+          </circle>
+          <text class="dot-label" x={cx(i)} y={CH + 32} class:best={p.size === candidates.vocab.length}>{p.size}</text>
+        {/each}
+      </svg>
+      <details>
+        <summary>Show numbers</summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Words</th><th scope="col">Back to author</th><th scope="col">Per author</th></tr>
+            </thead>
+            <tbody>
+              {#each curve as p (p.size)}
+                <tr class:best={p.size === candidates.vocab.length}>
+                  <th scope="row">{p.size}</th><td>{p.correct} of {p.total}</td><td>{pct(p.balanced)}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="hint">
+        The same leave-one-out track record as the verdict, with the vocabulary cut to each size; the
+        big dot is the {candidates.vocab.length} words the verdicts use, and the dashed line is guessing.
+        Small lists miss signal; long ones let topic words in, and topic tells genre or subject rather than
+        author. In a Federalist test 100 words did best (50 of 65 papers), and 500 fell to 40. If the
+        curve peaks far from the big dot, read the verdicts with that in mind.
+      </p>
+    {/if}
+  </details>
+</section>
 
 <section aria-labelledby="markers-title">
   <h3 id="markers-title">The words that separate them</h3>
@@ -489,6 +569,17 @@
     stroke: var(--c);
     stroke-dasharray: var(--chart-dash);
     stroke-opacity: 0.6;
+  }
+
+  .chance {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: var(--chart-dash);
+  }
+
+  .curve {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: var(--chart-stroke);
   }
 
   .tested {

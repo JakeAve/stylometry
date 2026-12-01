@@ -271,6 +271,10 @@ in the page:
   may change.
 - **Track record:** leave-one-out over the known texts, shown with every
   verdict, so a weak setup reads as weak.
+- **Track record by vocabulary size:** the same leave-one-out rerun with
+  25 to 1,000 most frequent words, as a line chart against guessing, so a
+  project can see whether 100 suits it (`stylo` users read this off repeated
+  runs). Computed only when opened, since it refits once per text per size.
 
 Checks so far: the disputed Federalist papers go to Madison, as in Mosteller
 & Wallace (1964), with _upon, on, there, by, an_ among the top markers. Genre
