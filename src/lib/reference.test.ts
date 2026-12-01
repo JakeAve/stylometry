@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vite-plus/test";
 import { FEATURE_IDS, type Features } from "./features";
-import { cosineDelta, type Reference, sourceTypes, typeMeans, zScore } from "./reference";
+import {
+  cosineDelta,
+  reference,
+  referenceWords,
+  SD_FLOOR,
+  type Reference,
+  sourceTypes,
+  typeMeans,
+  WORD_COUNT,
+  zScore,
+} from "./reference";
 
 const features = Object.fromEntries(
   FEATURE_IDS.map((id) => [id, { mean: 10, std: 2 }]),
@@ -13,6 +23,7 @@ const values = (wordLength: number | null, commas: number): Features =>
 const fixture: Reference = {
   version: "test",
   features,
+  words: { vocab: ["a", "b"], mean: [10, 4], sd: [0.1, 2] },
   chunks: [
     { type: "books", text: "b1", values: values(4, 5) },
     { type: "historical", text: "h1", values: values(3, 9) },
@@ -47,6 +58,21 @@ describe("reference helpers", () => {
 
   it("loads the real reference with its present types", () => {
     expect(sourceTypes().length).toBeGreaterThan(0);
+  });
+});
+
+describe("referenceWords", () => {
+  it("takes a prefix and floors the sd at a share of the mean", () => {
+    const w = referenceWords(2, fixture);
+    expect(w.vocab).toEqual(["a", "b"]);
+    expect(w.sd).toEqual([SD_FLOOR * 10, 2]);
+    expect(referenceWords(1, fixture).mean).toEqual([10]);
+  });
+
+  it("freezes the real reference's common words", () => {
+    expect(reference.words.vocab).toHaveLength(WORD_COUNT);
+    expect(reference.words.vocab.slice(0, 3)).toEqual(["the", "and", "of"]);
+    expect(referenceWords(WORD_COUNT).sd.every((s) => s > 0)).toBe(true);
   });
 });
 

@@ -1,4 +1,4 @@
-import { cosineDelta } from "./reference";
+import { cosineDelta, referenceWords, WORD_COUNT } from "./reference";
 import { clean, isWord, rawTokens } from "./text";
 
 // Word counts over a fixed vocabulary, plus the text's total word count.
@@ -14,9 +14,19 @@ export type Tested = {
   d: (number | null)[];
   best: string;
 };
-export type Model = { authors: string[]; mean: number[]; sd: number[]; centroids: number[][] };
+// What each word's rate is measured against: the known texts themselves, or the frozen reference corpus.
+export type Baseline = "batch" | "reference";
+export type Model = {
+  authors: string[];
+  mean: number[];
+  sd: number[];
+  centroids: number[][];
+  baseline: Baseline;
+};
 
 const VOCAB = 100;
+// The radar clips its z-scores at the same distance.
+const CLIP = 3;
 
 export const tokens = (text: string) =>
   rawTokens(clean(text).text)
@@ -46,18 +56,32 @@ export function splitTexts(raw: string): { label: string; text: string }[] {
     .map((p, i) => ({ label: p.label || `Text ${i + 1}`, text: p.text }));
 }
 
-// Known texts as counts over their own most frequent words, function and topic words alike.
+// The batch is enough when every author has two texts to measure spread from; with fewer, only the
+// reference corpus can say what a word's rate normally does.
+export const pickBaseline = (texts: { author: string }[]): Baseline => {
+  const per = new Map<string, number>();
+  for (const t of texts) per.set(t.author, (per.get(t.author) ?? 0) + 1);
+  return [...per.values()].every((n) => n >= 2) ? "batch" : "reference";
+};
+
+// Known texts as counts over a vocabulary: their own most frequent words, function and topic
+// words alike, or for the reference baseline the reference corpus's.
 export function candidatesFrom(
   known: { author: string; texts: { label: string; toks: string[] }[] }[],
-  size = VOCAB,
+  size?: number,
+  baseline: Baseline = "batch",
 ): Candidates {
   const pool = new Map<string, number>();
   for (const a of known)
     for (const t of a.texts) for (const w of t.toks) pool.set(w, (pool.get(w) ?? 0) + 1);
-  const vocab = [...pool]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, size)
-    .map(([w]) => w);
+  size ??= baseline === "reference" ? WORD_COUNT : VOCAB;
+  const vocab =
+    baseline === "reference"
+      ? referenceWords(size).vocab
+      : [...pool]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, size)
+          .map(([w]) => w);
   const texts = known.flatMap((a) =>
     a.texts.map((t) => ({ label: t.label, author: a.author, ...countVocab(t.toks, vocab) })),
   );
@@ -73,24 +97,36 @@ const average = (rows: number[][]) =>
 // Burrows-style: z-score each word's rate across the known texts, then average each author's z-vectors.
 // The centre is the mean of the author means, so an author with more texts doesn't pull the
 // line between authors into their own cluster.
-export function fit(texts: KnownText[]): Model {
+// With the "reference" baseline the mean and sd come from the reference corpus instead, and the
+// counts must be over its vocabulary (`candidatesFrom` with the same baseline).
+export function fit(texts: KnownText[], baseline: Baseline = "batch"): Model {
   const rs = texts.map(rates);
   const authors = [...new Set(texts.map((p) => p.author))];
-  const mean = average(authors.map((a) => average(rs.filter((_, i) => texts[i].author === a))));
-  const all = average(rs);
-  const sd = all.map((m, j) =>
-    Math.sqrt(rs.reduce((s, r) => s + (r[j] - m) ** 2, 0) / (rs.length - 1)),
-  );
-  const model = { authors, mean, sd, centroids: [] as number[][] };
+  let mean: number[];
+  let sd: number[];
+  if (baseline === "reference") {
+    ({ mean, sd } = referenceWords(texts[0].counts.length));
+  } else {
+    mean = average(authors.map((a) => average(rs.filter((_, i) => texts[i].author === a))));
+    const all = average(rs);
+    sd = all.map((m, j) =>
+      Math.sqrt(rs.reduce((s, r) => s + (r[j] - m) ** 2, 0) / (rs.length - 1)),
+    );
+  }
+  const model = { authors, mean, sd, centroids: [] as number[][], baseline };
   model.centroids = authors.map((a) =>
     average(texts.filter((p) => p.author === a).map((p) => zs(model, p))),
   );
   return model;
 }
 
-// A word that never varies in the known texts carries no signal, so it scores 0.
-export const zs = (m: Pick<Model, "mean" | "sd">, c: Counts) =>
-  rates(c).map((r, j) => (m.sd[j] ? (r - m.mean[j]) / m.sd[j] : 0));
+// A word that never varies in the known texts carries no signal, so it scores 0. Against the
+// reference a rare word can still run far, so those z-scores are clipped.
+export const zs = (m: Pick<Model, "mean" | "sd" | "baseline">, c: Counts) =>
+  rates(c).map((r, j) => {
+    const z = m.sd[j] ? (r - m.mean[j]) / m.sd[j] : 0;
+    return m.baseline === "reference" ? Math.max(-CLIP, Math.min(CLIP, z)) : z;
+  });
 
 // Cosine Delta from the text to each author's centroid, in `authors` order.
 export const distances = (m: Model, c: Counts) =>
@@ -122,14 +158,26 @@ export function position(m: Model, c: Counts, a = 0, b = 1): number {
 // Refit without each known text in turn and check it is given back to its author;
 // `misses` are the ones that are not, with the author they went to. `byAuthor` scores each author
 // on its own, so a big author can't hide a small one that always fails.
-export function leaveOneOut(texts: KnownText[]): {
+export function leaveOneOut(
+  texts: KnownText[],
+  baseline: Baseline = "batch",
+): {
   correct: number;
   total: number;
   misses: { index: number; to: string }[];
   byAuthor: { author: string; correct: number; total: number }[];
 } {
   const misses = texts
-    .map((p, index) => ({ index, to: nearest(fit(texts.filter((o) => o !== p)), p) }))
+    .map((p, index) => ({
+      index,
+      to: nearest(
+        fit(
+          texts.filter((o) => o !== p),
+          baseline,
+        ),
+        p,
+      ),
+    }))
     .filter((m) => m.to !== texts[m.index].author);
   const byAuthor = [...new Set(texts.map((p) => p.author))].map((author) => {
     const total = texts.filter((p) => p.author === author).length;

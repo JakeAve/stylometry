@@ -7,13 +7,16 @@ import {
   markers,
   mfwCurve,
   nearest,
+  pickBaseline,
   position,
   rolling,
   splitTexts,
   tokens,
   wordCounts,
+  zs,
   type KnownText,
 } from "./attribution";
+import { referenceWords, reference, WORD_COUNT } from "./reference";
 
 const vocab = ["upon", "whilst", "the"];
 const sample = (author: string, text: string): KnownText => ({
@@ -124,3 +127,52 @@ describe("known texts", () => {
     expect(curve[1]).toMatchObject({ correct: 6, total: 6, balanced: 1 });
   });
 });
+
+describe("reference baseline", () => {
+  const rv = reference.words.vocab;
+  const [a, b] = [rv[40], rv[41]];
+  // 200 common filler words and 20 of the marker word.
+  const text = (marker: string) => ({
+    label: marker,
+    toks: [...Array(200)].map((_, i) => rv[i % 10]).concat(Array(20).fill(marker)),
+  });
+  const known = [
+    { author: "H", texts: [text(a), text(a)] },
+    { author: "M", texts: [text(b)] },
+  ];
+
+  it("picks the batch only when every author has two texts", () => {
+    expect(pickBaseline(known.flatMap((k) => k.texts.map(() => ({ author: k.author }))))).toBe(
+      "reference",
+    );
+    const two = known.map((k) => ({ ...k, texts: [...k.texts, ...k.texts].slice(0, 2) }));
+    expect(pickBaseline(two.flatMap((k) => k.texts.map(() => ({ author: k.author }))))).toBe(
+      "batch",
+    );
+  });
+
+  it("fits two texts by one author and one by another, and says it used the reference", () => {
+    const c = candidatesFrom(known, undefined, "reference");
+    expect(c.vocab).toEqual(rv.slice(0, WORD_COUNT));
+    const m = fit(c.texts, "reference");
+    expect(m.baseline).toBe("reference");
+    expect(m.mean).toEqual(referenceWords(WORD_COUNT).mean);
+    expect(nearest(m, countOf(c.vocab, a))).toBe("H");
+    expect(nearest(m, countOf(c.vocab, b))).toBe("M");
+  });
+
+  it("clips z-scores at 3, which the batch baseline does not", () => {
+    const c = candidatesFrom(known, undefined, "reference");
+    const m = fit(c.texts, "reference");
+    const huge = countOf(c.vocab, a, 500);
+    expect(Math.max(...zs(m, huge))).toBe(3);
+    expect(
+      fit(candidatesFrom(known.map((k) => ({ ...k, texts: [...k.texts, ...k.texts] }))).texts)
+        .baseline,
+    ).toBe("batch");
+  });
+});
+
+function countOf(vocab: string[], word: string, n = 20) {
+  return { words: 1000, counts: vocab.map((w) => (w === word ? n : 0)) };
+}

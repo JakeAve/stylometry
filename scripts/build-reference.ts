@@ -9,7 +9,9 @@ import {
   type FeatureId,
   type Features,
 } from "../src/lib/features.ts";
+import { WORD_COUNT } from "../src/lib/reference.ts";
 import type { Reference, SourceType } from "../src/lib/reference.ts";
+import { tokens } from "../src/lib/attribution.ts";
 import { clean, isWord, tokenize } from "../src/lib/text.ts";
 import { chunkParagraphs, gutenbergBody, readManifests, readText } from "./corpus.ts";
 
@@ -18,7 +20,7 @@ const { values: opts } = parseArgs({
     "dry-run": { type: "boolean" },
     candidates: { type: "boolean" },
     matches: { type: "string" },
-    version: { type: "string", default: "0" },
+    version: { type: "string", default: "2" },
   },
 });
 const MATCHABLE = ["nominalization", "archaism", "pastTense"] as const;
@@ -135,8 +137,29 @@ for (const id of FEATURE_IDS) {
 }
 
 const round = (x: number) => Number(x.toPrecision(6));
+
+// Each common word's rate per 1,000 words over every chunk; the vocabulary is the words with the
+// most occurrences in all, most frequent first, so any prefix is a smaller vocabulary.
+const chunkTokens = chunks.map((c) => tokens(c.raw));
+const pooled = new Map<string, number>();
+for (const toks of chunkTokens) for (const t of toks) pooled.set(t, (pooled.get(t) ?? 0) + 1);
+const vocab = [...pooled]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, WORD_COUNT)
+  .map(([w]) => w);
+const perChunk = chunkTokens.map((toks) => {
+  const counts = new Map<string, number>();
+  for (const t of toks) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return { counts, words: toks.length };
+});
+const wordRates = vocab.map((w) => perChunk.map((c) => ((c.counts.get(w) ?? 0) / c.words) * 1000));
 const reference: Reference = {
   version: opts.version!,
+  words: {
+    vocab,
+    mean: wordRates.map((xs) => round(mean(xs))),
+    sd: wordRates.map((xs) => round(std(xs))),
+  },
   features: Object.fromEntries(
     FEATURE_IDS.map((id) => {
       const xs = present(chunks, id);
