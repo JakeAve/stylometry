@@ -1,6 +1,6 @@
 ---
 name: dev-env
-description: Use when you need to run the stylometry app locally to see or test a change (start a dev server, preview a worktree, check something in the browser), or when shutting one down. Covers worktree setup, the launch.json entry and port, seeding saved projects from fixtures, and teardown.
+description: Use when you need to run the stylometry app locally to see or test a change (start a dev server, preview a worktree, check something in the browser), or when shutting one down. Default: leave it running after a change so the developer can review. Covers worktree setup, the launch.json entry and port, seeding saved projects from fixtures, and teardown.
 ---
 
 # Local dev environment
@@ -20,6 +20,13 @@ files, untracked) and let the dev server seed them on start and remove them on s
 3. `preview_start` that name. Never start dev servers from Bash.
 4. On load, the page puts every fixture project that is not already in this port's DB
    (`src/lib/devFixtures.ts`, fed by the plugin in `vite.config.ts`). No fixtures is fine.
+
+## Keep it up
+
+After a code change, leave the dev server running and tell the developer the URL so they can
+review. Never stop it at the end of a turn, after verifying, or on your own idea of
+"done". Stop it only when the PR is finished (merged, or they say to tear down), or
+when they ask.
 
 ## Stop
 
