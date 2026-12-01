@@ -135,6 +135,9 @@ Every chart is wrapped in `ChartCard`, so they all read the same way:
   vocabulary curve always waits on the worker. A value that waits (the
   track record) is `"pending"`, never `null`, so nothing says "not enough
   texts" while it is coming.
+- A view that grows with texts² caps itself before it swamps the page: past
+  about 80 texts the distance table lists each text's five nearest instead
+  of every pair, and its Numbers and How to read this say so.
 - A Provisional result keeps its figure and "Provisional" leads its
   takeaway. The `Notice` naming the cause and the fix sits once at the top of
   each section it affects (Comparing texts, Verdict), not on every card.

@@ -8,6 +8,7 @@ import {
   markers,
   mfwCurve,
   nearest,
+  nearestFew,
   pickBaseline,
   position,
   rolling,
@@ -196,3 +197,25 @@ describe("reference baseline", () => {
 function countOf(vocab: string[], word: string, n = 20) {
   return { words: 1000, counts: vocab.map((w) => (w === word ? n : 0)) };
 }
+
+describe("nearestFew", () => {
+  it("lists each row's closest others, skipping itself, ties in index order", () => {
+    const d = [
+      [0, 0.5, 0.2, 0.5],
+      [0.5, 0, 0.9, 0.1],
+      [0.2, 0.9, 0, 0.3],
+      [0.5, 0.1, 0.3, 0],
+    ];
+    expect(nearestFew(d, 2).map((r) => r.map((x) => x.j))).toEqual([
+      [2, 1],
+      [3, 0],
+      [0, 3],
+      [1, 2],
+    ]);
+    expect(nearestFew(d, 9)[0]).toEqual([
+      { j: 2, v: 0.2 },
+      { j: 1, v: 0.5 },
+      { j: 3, v: 0.5 },
+    ]);
+  });
+});

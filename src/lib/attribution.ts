@@ -154,6 +154,16 @@ export const zs = (m: Pick<Model, "mean" | "sd" | "baseline">, c: Counts) =>
 export const distances = (m: Model, c: Counts) =>
   m.centroids.map((centroid) => cosineDelta(zs(m, c), centroid));
 
+// Each row's k nearest other columns of a square distance matrix, closest first; ties keep index order.
+export const nearestFew = (d: number[][], k: number) =>
+  d.map((row, i) =>
+    row
+      .map((v, j) => ({ j, v }))
+      .filter(({ j }) => j !== i)
+      .sort((a, b) => a.v - b.v || a.j - b.j)
+      .slice(0, k),
+  );
+
 export function nearest(m: Model, c: Counts): string {
   const d = distances(m, c);
   return m.authors[d.indexOf(Math.min(...d.map((x) => x ?? Infinity)))];
