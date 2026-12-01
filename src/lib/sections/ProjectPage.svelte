@@ -12,21 +12,27 @@
   // The page mounts once per URL, so the key never changes under it.
   // svelte-ignore state_referenced_locally
   const p = new ProjectState(key, asked);
+
+  // The sections mount after the browser looked for the URL's #fragment, so scroll to it once they exist.
+  $effect(() => {
+    if (p.loaded && p.charts && location.hash)
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  });
 </script>
 
 <svelte:head>
-  <title>{p.loaded && !p.missing ? `${p.name.trim() || "Untitled"} · ` : ""}Stylometry</title>
+  <title
+    >{p.missing ? "Not found · " : p.loaded ? `${p.name.trim() || "Untitled"} · ` : ""}Stylometry</title
+  >
 </svelte:head>
 
 {#if !p.loaded}
   <main class="frame"><p class="loading" role="status">Loading project…</p></main>
 {:else if p.missing}
-  <main class="frame">
-    <p class="banner" role="status">
-      No project found.
-      <a class="button" href="?new">Create a new one</a>
-      <a class="button" href={location.pathname}>See all projects</a>
-    </p>
+  <main class="frame not-found">
+    <h1>Project not found</h1>
+    <p>This project doesn't exist in this browser. It may have been deleted, or the link is wrong.</p>
+    <p><a class="button" href={location.pathname}>◂ Back to projects</a></p>
   </main>
 {:else}
   <ProjectHeader {p} />
@@ -55,6 +61,12 @@
     color: var(--color-text-muted);
   }
 
+  .not-found {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+
   .banner {
     max-width: var(--measure);
     padding: var(--space-2) var(--space-3);
@@ -62,7 +74,6 @@
     border-radius: var(--radius-md);
   }
 
-  .banner a.button,
   .banner button {
     margin-left: var(--space-2);
   }
