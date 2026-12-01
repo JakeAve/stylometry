@@ -13,8 +13,11 @@ import {
   type Baseline,
   type Candidates,
   type Counts as WordCounts,
+  type KnownText,
+  type Loo,
   type Model,
 } from "./attribution";
+import { background } from "./background";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
 import { referenceWords, WORD_COUNT, zScore } from "./reference";
@@ -38,9 +41,10 @@ export type SaveStatus = "new" | "saving" | "saved" | "read-only";
 
 // ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
 const settleDelay = (chars: number) => (chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600));
-// A project with this many ticked texts mounts its charts after a paint, so its texts show first.
+// A project with this many ticked texts mounts its charts after a paint, so its texts show first,
+// and fits its maps and track record in workers, showing them pending meanwhile.
 // Measured on a prod build: 89 texts mount the charts in ~0.3 s, 120 in ~1.8 s; below the gate they
-// mount at once, with no "Loading charts…" flash.
+// mount at once and fit here, with no "Loading charts…" or skeleton flash.
 const CHARTS_WAIT_TEXTS = 100;
 export const chartsWait = (samples: Pick<Sample, "on">[]) =>
   samples.filter((s) => s.on).length >= CHARTS_WAIT_TEXTS;
@@ -66,8 +70,9 @@ export class ProjectState {
   saveStatus = $state<SaveStatus>("new");
   analysing = $state(false);
   #painted = $state(false);
+  big = $derived(chartsWait(this.samples));
   // Whether the chart sections and the header's verdict may mount; reading them runs the analysis.
-  charts = $derived(this.#painted || !chartsWait(this.samples));
+  charts = $derived(this.#painted || !this.big);
   // View-only: the samples keep their stored order. Third click on a column restores it.
   sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
   collapsed = $state<string[]>([]);
@@ -101,6 +106,11 @@ export class ProjectState {
       untrack(() => (this.saveStatus = "saving"));
       clearTimeout(this.#timer);
       this.#timer = setTimeout(this.flush, 400);
+    });
+
+    $effect(() => {
+      if (this.charts && this.disputed.length && this.loo === "pending")
+        this.#runLoo(this.candidates.texts, this.baseline);
     });
 
     // Analysis reads each sample's settled text, which catches up once typing pauses for a delay
@@ -517,9 +527,17 @@ export class ProjectState {
     return { authors: [], mean, sd, centroids: [], baseline: "reference" };
   });
   // The track record: null until two authors exist and one of them has two texts to hold out.
-  loo = $derived.by(() => {
+  // A big project works it out in a worker: "pending" until the result for these texts is back.
+  #looDone = $state.raw<{ texts: KnownText[]; baseline?: Baseline; result: Loo }>();
+  #runLoo = background("loo", (result, [texts, baseline]) => {
+    this.#looDone = { texts, baseline, result };
+  });
+  loo = $derived.by((): Loo | null | "pending" => {
     if (this.model.authors.length < 2 || !this.enough.length) return null;
-    return leaveOneOut(this.candidates.texts, this.baseline);
+    const { texts } = this.candidates;
+    if (!this.big) return leaveOneOut(texts, this.baseline);
+    const done = this.#looDone;
+    return done?.texts === texts && done.baseline === this.baseline ? done.result : "pending";
   });
   // Each text with no author, counted on the comparison vocabulary, with its distance to each
   // author and the nearest ("" with no authors). Counts are kept while the vocabulary is the same array.

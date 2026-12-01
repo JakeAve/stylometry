@@ -2,17 +2,20 @@ import type { jobs } from "./attribution.worker";
 
 type Jobs = typeof jobs;
 
-let worker: Worker | undefined;
+// One worker per job, so the jobs run side by side and a quick one never waits behind the curve.
+const workers = new Map<string, Worker>();
 const replies = new Map<number, (result: unknown) => void>();
 let nextId = 0;
 
 function post(job: string, args: unknown[], reply: (result: unknown) => void) {
+  let worker = workers.get(job);
   if (!worker) {
     worker = new Worker(new URL("./attribution.worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (e: MessageEvent<{ id: number; result: unknown }>) => {
       replies.get(e.data.id)?.(e.data.result);
       replies.delete(e.data.id);
     };
+    workers.set(job, worker);
   }
   const id = nextId++;
   replies.set(id, reply);

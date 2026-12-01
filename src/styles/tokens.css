@@ -57,6 +57,8 @@
   --z-toast: 1000;
 
   --measure: 65ch;
+  /* A pending chart holds two lines of takeaway, so most fill in without moving what's below. */
+  --takeaway-min-height: calc(2 * var(--text-lg) * var(--leading-normal));
   --page-max: 72rem;
   --list-max-height: 20rem;
   --drawer-width: 28rem;

@@ -23,7 +23,9 @@ This file decides _what_ to build and _where_.
    shown. L1 the interactive chart, shown. L2 numbers and method, behind a
    `<details>`. Never show a control or chart before it can say something:
    show one sentence naming what is missing instead, using the view's real
-   minimum ("Needs a third text to show how they cluster"). Show as much as
+   minimum ("Needs a third text to show how they cluster"). A chart that has
+   enough data but is still being worked out shows pending (see Chart
+   anatomy), never the missing sentence. Show as much as
    the maths allows from as little text as possible; when a result leans on
    a fallback, show it and say so (see Baselines and sample size).
 3. **Every mark is live.** Any dot, bar, leaf or word on any chart has a hover
@@ -117,6 +119,23 @@ Every chart is wrapped in `ChartCard`, so they all read the same way:
   the view.
 - Insufficient data replaces the figure with a `Notice` sentence; the card
   and title stay so the nav and page don't jump.
+- **Pending.** A slow view (one that runs in the worker) shows its card at
+  once with `pending`: "Working it out…" in the takeaway's place, holding
+  two lines (`--takeaway-min-height`), and a still placeholder block at the
+  figure's final height, with the legend and
+  disclosures already in place, so nothing below moves when it fills in.
+  Pass the height the figure will have (`figureHeight`, or `figureRatio`
+  for a viewBox that scales), worked out from the props; a 2-D map that
+  waits keeps its tallest frame. A takeaway longer than two lines moves
+  what's below by its extra lines when it fills in; don't fake a draft
+  sentence to hold it. Re-running with a result already drawn keeps it and
+  shows "Updating…" in the title row; never draw an old result against new
+  props. Work it out on the page instead when that is cheap enough not to
+  notice (the maps and track record below the "Loading charts…" gate, the
+  tree under 20 texts), so a small project never flashes a skeleton; the
+  vocabulary curve always waits on the worker. A value that waits (the
+  track record) is `"pending"`, never `null`, so nothing says "not enough
+  texts" while it is coming.
 - A Provisional result keeps its figure and "Provisional" leads its
   takeaway. The `Notice` naming the cause and the fix sits once at the top of
   each section it affects (Comparing texts, Verdict), not on every card.
@@ -252,7 +271,8 @@ hundreds of texts:
   Never for errors, never on chart marks. Both light and dark
   must be checked.
 - **Motion:** state changes (hover, focus dimming, zoom reset) ease over
-  `--duration-base`; nothing animates on load; respect
+  `--duration-base`; nothing animates on load, pending skeletons included
+  (no shimmer or pulse); respect
   `prefers-reduced-motion`.
 - **Copy:** say what a number means in words and give its unit ("per 1,000
   words", "standard deviations from the reference"). Round in L0/L1; full
@@ -265,6 +285,9 @@ hundreds of texts:
 - Does the chart sit in a `ChartCard` with a takeaway and both disclosures?
 - Does it say what's missing instead of drawing an empty chart, at the
   view's real minimum?
+- If it's slow: does it run in the worker, show a still skeleton at the
+  figure's final height while pending, and run on the
+  page where it's cheap, so a small project shows no skeleton?
 - Does it name its baseline, and say Provisional (with the fix) when it
   falls back to the reference?
 - Any literal colour, px size or font name? Use a token.

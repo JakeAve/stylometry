@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { balancedAccuracy, type leaveOneOut, type Model, type Tested } from "../attribution";
+  import { balancedAccuracy, type Loo, type Model, type Tested } from "../attribution";
   import ChartCard from "../ui/ChartCard.svelte";
   
   type Props = {
     model: Model;
     vocab: string[];
     tested: Tested[];
-    loo: ReturnType<typeof leaveOneOut> | null;
+    loo: Loo | null | "pending";
     thin?: string[];
   };
   let { model, vocab, tested, loo, thin = [] }: Props = $props();
@@ -27,7 +27,9 @@
     );
   const takeaway = $derived(
     `${tested.map((t) => `${t.label} sits closer to ${t.best}`).join("; ")}. ` +
-      (loo
+      (loo === "pending"
+        ? "Holding out one known text at a time to see how many go back to the right author: working it out…"
+        : loo
         ? `Holding out one known text at a time, ${loo.correct} of ${loo.total} go back to the right author (${pct(balancedAccuracy(loo.byAuthor))} per author, where guessing gets ${pct(1 / authors.length)}).`
         : "With one text per author there is no track record yet."),
   );
@@ -59,7 +61,7 @@
         {/each}
       </tbody>
     </table>
-    {#if loo}<table>
+    {#if loo && loo !== "pending"}<table>
       <caption>Track record by author: known texts that go back to their author when held out.</caption>
       <thead>
         <tr><th scope="col">Author</th><th scope="col">Back to author</th></tr>

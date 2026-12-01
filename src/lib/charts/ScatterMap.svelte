@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { zs, type KnownText, type Model, type Tested } from "../attribution";
+  import { ldaMap, pcaMap, zs, type KnownText, type Model, type Tested } from "../attribution";
+  import { background } from "../background";
   import { nearestOn, placeLabels, type Box } from "../labels";
-  import { lda, pca, project, spread, unit } from "../lda";
+  import { project, spread, unit, type Lda } from "../lda";
   import ChartCard from "../ui/ChartCard.svelte";
   import Swatch from "../ui/Swatch.svelte";
 
@@ -16,30 +17,82 @@
     vocab?: string[];
     // Authors with one text: their marks are dashed and the result is provisional.
     thin?: string[];
+    // Small projects fit the map here, at once, so it never shows pending.
+    inline?: boolean;
   };
-  let { model, known, tested, colorOf, kind = "lda", vocab = [], thin = [] }: Props = $props();
+  let {
+    model: modelNow,
+    known: knownNow,
+    tested: testedNow,
+    colorOf,
+    kind = "lda",
+    vocab: vocabNow = [],
+    thin = [],
+    inline = false,
+  }: Props = $props();
 
   const W = 600;
   const MAX_H = 560;
   const PAD = 28;
 
+  // Fitting takes up to a second on large projects, so it runs in the worker. A map is drawn
+  // with the texts it was fitted on, since the props may change while it runs.
+  type Built = { map: Lda; model: Model; known: KnownText[]; tested: Tested[]; vocab: string[] };
+  const fit = (m: Model, k: KnownText[], t: Tested[]) =>
+    (kind === "pca" ? pcaMap : ldaMap)(m, k, t.map((x) => x.c));
+  let fromWorker = $state.raw<Built | null>(null);
+  let busy = $state(false);
+  let sent: Omit<Built, "map"> | undefined;
+  // svelte-ignore state_referenced_locally
+  const run = background(kind, (map) => {
+    if (!inline && sent) fromWorker = { map, ...sent };
+    busy = false;
+  });
+  $effect(() => {
+    if (inline) return;
+    busy = true;
+    sent = { model: modelNow, known: knownNow, tested: testedNow, vocab: vocabNow };
+    run(
+      modelNow,
+      knownNow,
+      testedNow.map((t) => t.c),
+    );
+  });
+  const built = $derived<Built | null>(
+    inline
+      ? {
+          map: fit(modelNow, knownNow, testedNow),
+          model: modelNow,
+          known: knownNow,
+          tested: testedNow,
+          vocab: vocabNow,
+        }
+      : fromWorker,
+  );
+  // Until the first map arrives the card is pending and draws nothing that reads these.
+  const { map, model, known, tested, vocab } = $derived(
+    built ?? {
+      map: { axes: [], share: [], centre: [] },
+      model: modelNow,
+      known: knownNow,
+      tested: testedNow,
+      vocab: vocabNow,
+    },
+  );
+
   // PCA works on unit vectors, so both its fit and its placements go through `unit`. It is fitted
   // on every text, since it never looks at authors; LDA only on the known texts.
   const vec = (c: Tested["c"]) => (kind === "pca" ? unit(zs(model, c)) : zs(model, c));
-  const map = $derived(
-    kind === "pca"
-      ? pca([...known, ...tested.map((t) => t.c)].map((c) => zs(model, c)))
-      : lda(
-          known.map((t) => zs(model, t)),
-          known.map((t) => t.author),
-          Math.min(2, model.authors.length - 1),
-        ),
-  );
   const axis = $derived(kind === "pca" ? "PC" : "LD");
   // Two authors give the author map one axis; each author then gets a lane of its own, with the
   // texts with no author in the middle one.
   const oneAxis = $derived(map.axes.length < 2);
   const LANE = 0.6;
+  const LANE_PX = 48;
+  // Two authors give one axis, each author a lane; the skeleton takes the height that will be drawn.
+  const pendingRatio = $derived(
+    W / (kind === "lda" && modelNow.authors.length < 3 ? 2 * PAD + LANE_PX : MAX_H),
+  );
   const lane = (author: string) =>
     author ? ((model.authors.length - 1) / 2 - model.authors.indexOf(author)) * LANE : 0;
   const place = (c: Tested["c"], author: string) => {
@@ -60,6 +113,7 @@
 
   // Each text with no author and the author whose centre it lands nearest on the map.
   const takeaway = $derived.by(() => {
+    if (!built) return "";
     const share = Math.round(((map.share[0] ?? 0) + (map.share[1] ?? 0)) * 100);
     if (!groups.length) {
       const all = samples.flatMap((a, i) => samples.slice(i + 1).map((b) => [a, b] as const));
@@ -118,11 +172,14 @@
     return ws.map((w) => ({ ...w, x: w.x * k, y: w.y * k }));
   });
   const sx = (x: number) => PAD + (x - frame.x0) * frame.k;
-  // SVG y grows downward; the second axis grows upward.
-  const LANE_PX = 48;
+  // A two-axis map that waits on the worker keeps the tallest frame, the height its skeleton held,
+  // with the texts centred in it. SVG y grows downward; the second axis grows upward.
+  const height = $derived(
+    oneAxis ? 2 * PAD + ((frame.y1 - frame.y0) / LANE) * LANE_PX : inline ? frame.h : MAX_H,
+  );
+  const top = $derived(oneAxis ? 0 : (height - frame.h) / 2);
   const sy = (y: number) =>
-    oneAxis ? PAD + ((frame.y1 - y) / LANE) * LANE_PX : PAD + (frame.y1 - y) * frame.k;
-  const height = $derived(oneAxis ? 2 * PAD + ((frame.y1 - frame.y0) / LANE) * LANE_PX : frame.h);
+    oneAxis ? PAD + ((frame.y1 - y) / LANE) * LANE_PX : top + PAD + (frame.y1 - y) * frame.k;
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   const base = $derived(
     model.baseline === "batch"
@@ -180,6 +237,9 @@
   title={kind === "pca" ? "How the texts cluster" : "How the authors separate"}
   {takeaway}
   provisional={thin.length > 0}
+  pending={!built}
+  updating={busy}
+  figureRatio={pendingRatio}
 >
   <svg
     viewBox="0 0 {W} {height}"
@@ -242,10 +302,10 @@
     {#if !oneAxis}<text class="axis" x={sx(0) + 6} y="10">{axis}2 · {pct(map.share[1] ?? 0)}</text>{/if}
   </svg>
   {#snippet legend()}
-    {#each groups as g (g.author)}<span
-        ><Swatch color={g.color} dashed={thin.includes(g.author)} /> {g.author}</span
+    {#each model.authors as a (a)}<span
+        ><Swatch color={colorOf(a)} dashed={thin.includes(a)} /> {a}</span
       >{/each}
-    {#if samples.length}<span><Swatch hollow /> No author</span>{/if}
+    {#if tested.length}<span><Swatch hollow /> No author</span>{/if}
   {/snippet}
   {#snippet numbers()}
     <table>
