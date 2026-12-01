@@ -77,6 +77,7 @@
     </div>
   {/if}
   {#snippet numbers()}
+    {#if curve.length}
     <table>
       <thead>
         <tr><th scope="col">Words</th><th scope="col">Back to author</th><th scope="col">Per author</th></tr>
@@ -89,6 +90,7 @@
         {/each}
       </tbody>
     </table>
+  {/if}
   {/snippet}
   {#snippet howTo()}
     <p>

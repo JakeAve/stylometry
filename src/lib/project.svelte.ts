@@ -266,10 +266,11 @@ export class ProjectState {
       ? this.colorOf(s.author.trim())
       : seriesColor(this.authors.length + this.#unauthored.indexOf(s.id));
   // A radar entry's colour: an author mean's, or its text's.
-  colorOfKey = (key: string) =>
-    key.startsWith("a:")
-      ? this.colorOf(key.slice(2))
-      : this.colorOfSample(this.samples.find((s) => `s:${s.id}` === key) ?? { id: 0, author: "" });
+  colorOfKey = (key: string) => {
+    if (key.startsWith("a:")) return this.colorOf(key.slice(2));
+    const s = this.samples.find((s) => `s:${s.id}` === key);
+    return s ? this.colorOfSample(s) : seriesColor(-1);
+  };
 
   #settled = $state.raw(new Map<number, string>());
   #settleTimers = new Map<number, ReturnType<typeof setTimeout>>();

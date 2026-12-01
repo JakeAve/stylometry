@@ -140,8 +140,10 @@
     </div>
   {/if}
   {#snippet legend()}
+    {#if drawn}
     {#each authors as a (a)}<span><Swatch color={colorOf(a)} /> {a}</span>{/each}
     <span><Swatch hollow /> No author</span>
+  {/if}
   {/snippet}
   {#snippet howTo()}
     <p>

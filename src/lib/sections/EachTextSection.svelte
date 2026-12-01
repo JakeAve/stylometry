@@ -37,6 +37,7 @@
       .flatMap((s) => s.zs.map((z, i) => ({ s, z, axis: FEATURE_LABELS[AXES[i]] })))
       .filter((a): a is typeof a & { z: number } => a.z !== null)
       .sort((a, b) => Math.abs(b.z) - Math.abs(a.z))[0];
+    if (!series.length) return "No shape is shown: click a text below to draw it.";
     if (!top) return "Every text shown needs more words for its axes.";
     const sd = Math.abs(top.z).toFixed(1);
     return Math.abs(top.z) < 1
