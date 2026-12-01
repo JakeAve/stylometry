@@ -15,6 +15,7 @@
     type Candidates,
   } from "./attribution";
   import { background } from "./background";
+  import ConsensusTree from "./ConsensusTree.svelte";
   import LdaMap from "./LdaMap.svelte";
 
   type Props = {
@@ -425,6 +426,7 @@
     {/if}
   </details>
 </section>
+<ConsensusTree known={knownTokens} {tested} colorOf={rowColor} />
 
 <section aria-labelledby="markers-title">
   <h3 id="markers-title">The words that separate them</h3>
