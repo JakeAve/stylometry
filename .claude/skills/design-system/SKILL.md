@@ -37,6 +37,10 @@ This file decides _what_ to build and _where_.
 
 One long page with a sticky section nav. Order is answer → evidence → method.
 
+The page frame is wide (`--page-max`, about 72rem): tables, charts and maps
+use its full width, and paired charts (the two maps, radar and flags) sit
+side by side at ≥ 64rem. Prose, takeaways and hints stay at `--measure`.
+
 ```
 ProjectsPage (no ?p=)  saved projects table, + New project
 ProjectPage
