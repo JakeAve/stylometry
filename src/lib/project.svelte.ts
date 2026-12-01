@@ -38,11 +38,12 @@ export type SaveStatus = "new" | "saving" | "saved" | "read-only";
 
 // ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
 const settleDelay = (chars: number) => (chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600));
-// A project this many ticked characters or more mounts its charts after a paint, so its texts show
-// first; below it the charts are quick enough to mount at once, with no "Loading charts…" flash.
-const CHARTS_WAIT_CHARS = 100_000;
-export const chartsWait = (samples: Pick<Sample, "on" | "text">[]) =>
-  samples.reduce((n, s) => n + (s.on ? s.text.length : 0), 0) >= CHARTS_WAIT_CHARS;
+// A project with this many ticked texts mounts its charts after a paint, so its texts show first.
+// Measured on a prod build: 89 texts mount the charts in ~0.3 s, 120 in ~1.8 s; below the gate they
+// mount at once, with no "Loading charts…" flash.
+const CHARTS_WAIT_TEXTS = 100;
+export const chartsWait = (samples: Pick<Sample, "on">[]) =>
+  samples.filter((s) => s.on).length >= CHARTS_WAIT_TEXTS;
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 // One open project: its samples, autosave, the tab lock, and every analysis the sections read.
