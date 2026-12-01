@@ -5,6 +5,7 @@
  */
 :root {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -53,6 +54,7 @@
   --z-toast: 1000;
 
   --measure: 65ch;
+  --page-max: 72rem;
   --list-max-height: 20rem;
 
   --chart-stroke: 2px;

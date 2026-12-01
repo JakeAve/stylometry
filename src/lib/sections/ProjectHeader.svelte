@@ -1,0 +1,96 @@
+<script lang="ts">
+  import type { ProjectState } from "../project.svelte";
+
+  let { p }: { p: ProjectState } = $props();
+
+  const STATUS = {
+    new: "Not saved until you add a text",
+    saving: "Saving…",
+    saved: "Saved in this browser",
+    "read-only": "Not saving: open in another tab",
+  };
+</script>
+
+<header class="frame">
+  <div class="bar">
+    <a class="back" href={location.pathname}>◂ Projects</a>
+    <input
+      class="name"
+      aria-label="Project name"
+      bind:value={p.name}
+      onblur={() => (p.name = p.name.trim() || "Untitled")}
+      onkeydown={(ev) => ev.key === "Enter" && ev.currentTarget.blur()}
+      disabled={p.taken}
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <span class="status" role="status">{STATUS[p.saveStatus]}</span>
+  </div>
+  {#if p.verdict}
+    <p class="verdict">
+      {#each p.verdict.texts as t, i (i)}{i ? "; " : ""}{t.label} sits with
+        <strong>{t.best}</strong>{/each}
+      <span class="unit">
+        {p.verdict.correct} of {p.verdict.total} held-out known texts go back to the right author
+      </span>
+    </p>
+  {/if}
+</header>
+
+<style>
+  header {
+    gap: var(--space-2);
+    padding-bottom: 0;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .back {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--color-text);
+  }
+
+  /* Reads as the page heading; the border shows only on hover and focus. */
+  .name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    padding: 0 var(--space-1);
+    margin-left: calc(-1 * var(--space-1));
+    background: none;
+    border-color: transparent;
+  }
+
+  .name:hover:not(:disabled),
+  .name:focus-visible {
+    border-color: var(--color-border);
+  }
+
+  .status {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .verdict {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    max-width: var(--measure);
+  }
+
+  .verdict .unit {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+  }
+</style>

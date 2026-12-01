@@ -6,6 +6,167 @@ body {
   line-height: var(--leading-normal);
 }
 
+/* The page frame: wide for tables and charts; prose keeps to --measure. */
+.frame {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin: 0;
+}
+
+.hint,
+.unit,
+caption {
+  color: var(--color-text-muted);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  max-width: var(--measure);
+}
+
+.unit {
+  display: block;
+  font-size: var(--text-xs);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+/* A colour key: a short line in the series colour --c. */
+.key {
+  display: inline-block;
+  flex: none;
+  width: var(--space-4);
+  vertical-align: middle;
+  border-top: var(--chart-stroke) solid var(--c);
+}
+
+textarea,
+select,
+input,
+button {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+input,
+select {
+  padding: var(--space-1) var(--space-2);
+}
+
+textarea {
+  padding: var(--space-3);
+  resize: vertical;
+}
+
+button {
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+}
+
+button.quiet {
+  color: var(--color-text-muted);
+}
+
+button.link {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+
+a.button {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+textarea:focus-visible,
+select:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: var(--chart-stroke) solid var(--color-accent);
+  outline-offset: var(--border-width);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: right;
+  vertical-align: top;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+thead th {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-normal);
+}
+
+tbody th {
+  font-weight: var(--weight-normal);
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Numbers sit behind a disclosure under each chart; the chart is the default view. */
 details > summary {
   cursor: pointer;
@@ -20,4 +181,10 @@ details[open] > summary {
 
 [hidden] {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 }
