@@ -12,6 +12,12 @@
   // The page mounts once per URL, so the key never changes under it.
   // svelte-ignore state_referenced_locally
   const p = new ProjectState(key, asked);
+
+  // The sections mount after the browser looked for the URL's #fragment, so scroll to it once they exist.
+  $effect(() => {
+    if (p.loaded && p.charts && location.hash)
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  });
 </script>
 
 <svelte:head>
