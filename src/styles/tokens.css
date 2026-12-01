@@ -56,6 +56,7 @@
   --measure: 65ch;
   --page-max: 72rem;
   --list-max-height: 20rem;
+  --drawer-width: 28rem;
 
   --chart-stroke: 2px;
   /* Paper-coloured outline behind chart labels, so they read over marks. */

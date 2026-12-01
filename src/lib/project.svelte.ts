@@ -54,6 +54,9 @@ export class ProjectState {
   // View-only: the samples keep their stored order. Third click on a column restores it.
   sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
   collapsed = $state<string[]>([]);
+  // The drawer edits `current`; each openDrawer call bumps `drawerFocus` so it takes focus.
+  drawerOpen = $state(false);
+  drawerFocus = $state(0);
 
   #nextId = 1;
   #stored = false;
@@ -137,6 +140,8 @@ export class ProjectState {
     } else if (!this.samples.length) {
       this.missing = this.asked;
       this.samples.push(this.#make());
+      // A new project has nowhere else to paste, so it opens on its empty text.
+      this.openDrawer(this.samples[0].id);
     }
     this.loaded = true;
   }
@@ -179,6 +184,14 @@ export class ProjectState {
     this.#joinRadar([s]);
   };
 
+  // Opens the drawer on a text, or on a new empty one (with `author` filled in) when id is null.
+  openDrawer = (id: number | null, { author = "" } = {}) => {
+    if (id === null) this.add("", "", author);
+    else this.selId = id;
+    this.drawerOpen = true;
+    this.drawerFocus++;
+  };
+
   // A saved selection takes new texts that no author mean covers, while the radar has room.
   #joinRadar(added: Sample[]) {
     if (!this.radar) return;
@@ -198,7 +211,11 @@ export class ProjectState {
     // Ids are reused after a reload, so a stale key would attach to a new sample.
     if (this.radar) this.radar = this.radar.filter((e) => e.key !== `s:${id}`);
     this.hidden = this.hidden.filter((k) => k !== `s:${id}`);
-    if (this.selId === id) this.selId = this.samples[Math.min(i, this.samples.length - 1)]?.id ?? 0;
+    if (this.selId === id) {
+      this.selId = this.samples[Math.min(i, this.samples.length - 1)]?.id ?? 0;
+      // The drawer was on this text; closing beats silently showing its neighbour.
+      this.drawerOpen = false;
+    }
   };
 
   // Shift-click ticks or unticks every visible row between the last click and this one.
@@ -248,11 +265,13 @@ export class ProjectState {
     const { author, id } = current;
     const i = this.samples.indexOf(current);
     const pieces = this.parts;
+    const open = this.drawerOpen;
     this.remove(id);
     const added = pieces.map((p) => this.#make(p.label, p.text, author));
     this.samples.splice(i, 0, ...added);
     this.#joinRadar(added);
     this.selId = this.samples[i].id;
+    this.drawerOpen = open; // stays on the first piece
   };
 
   authors = $derived([...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))]);

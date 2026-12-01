@@ -222,12 +222,15 @@ hundreds of texts:
 - Sticky header, compact rows, numbers right-aligned in `tabular-nums`.
 - Grouped by author with collapsible group rows showing ticked/total and
   words against the ~5,000-word ballpark ("1 text · 1,923 of ~5,000 words").
-- Columns: analyse checkbox, colour swatch (on the radar or not), name,
-  author (editable in the cell, with the project's authors as suggestions),
-  words with a status (needs 100, low confidence).
+- Columns: analyse checkbox (headed "Analyse"), colour swatch (on the radar
+  or not), name, author (editable in the cell, with the project's authors as
+  suggestions), words with a status (needs 100, low confidence), and quiet
+  **Edit** and **Remove** buttons on every row. Remove asks first; a text's
+  words can't be restored.
 - The drawer shows a text's word count against ~2,000.
-- Click a row focuses it (same focus as charts); double-click or Enter opens
-  the drawer. Shift-click ranges on checkboxes. ↑/↓ move between rows.
+- Click a row focuses it (same focus as charts); Edit, double-click or Enter
+  opens the drawer. Double-click alone is too hidden to be the only way in.
+  Shift-click ranges on checkboxes. ↑/↓ move between rows.
 - Toolbar above: filter box, + Sample, Add files, "n of m analysed".
 
 ## Visual language

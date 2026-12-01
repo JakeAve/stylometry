@@ -188,3 +188,10 @@ details[open] > summary {
     scroll-behavior: auto !important;
   }
 }
+
+/* With the sample drawer open on a wide screen, the page narrows beside it instead of under it. */
+@media (min-width: 64rem) {
+  body.drawer-open {
+    padding-inline-end: var(--drawer-width);
+  }
+}
