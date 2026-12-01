@@ -37,7 +37,12 @@
   const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const takeaway = $derived.by(() => {
-    if (!curve?.length) return "";
+    // Pending, the longest form of the sentence holds the takeaway's space.
+    if (!curve) {
+      const used = current === null ? "" : `; the ${current} the verdicts use get 100%`;
+      return `Held-out texts go back to their author most often with the 1000 most frequent words (100% per author)${used}.`;
+    }
+    if (!curve.length) return "";
     const best = curve.reduce((a, b) => (b.balanced > a.balanced ? b : a));
     const now = curve.find((p) => p.size === current);
     const used = now ? `; the ${current} the verdicts use get ${pct(now.balanced)}` : "";

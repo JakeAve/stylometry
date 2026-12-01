@@ -28,7 +28,7 @@
   const takeaway = $derived(
     `${tested.map((t) => `${t.label} sits closer to ${t.best}`).join("; ")}. ` +
       (loo === "pending"
-        ? "Working out the track record…"
+        ? "Holding out one known text at a time to see how many go back to the right author: working it out…"
         : loo
         ? `Holding out one known text at a time, ${loo.correct} of ${loo.total} go back to the right author (${pct(balancedAccuracy(loo.byAuthor))} per author, where guessing gets ${pct(1 / authors.length)}).`
         : "With one text per author there is no track record yet."),

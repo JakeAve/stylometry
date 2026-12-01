@@ -112,29 +112,41 @@
   );
 
   // Each text with no author and the author whose centre it lands nearest on the map.
+  // Pending, the same sentence with the longest names and "100%" stands in, to hold its space.
+  const longest = (xs: string[]) => xs.reduce((a, b) => (b.length > a.length ? b : a), "");
   const takeaway = $derived.by(() => {
-    if (!built) return "";
-    const share = Math.round(((map.share[0] ?? 0) + (map.share[1] ?? 0)) * 100);
-    if (!groups.length) {
-      const all = samples.flatMap((a, i) => samples.slice(i + 1).map((b) => [a, b] as const));
-      const [a, b] = all.reduce((p, q) =>
-        Math.hypot(q[0].xy[0] - q[1].xy[0], q[0].xy[1] - q[1].xy[1]) <
-        Math.hypot(p[0].xy[0] - p[1].xy[0], p[0].xy[1] - p[1].xy[1])
-          ? q
-          : p,
-      );
-      return `${a.label} and ${b.label} land closest together. The two axes hold ${share}% of the spread among the texts.`;
+    const share = built ? Math.round(((map.share[0] ?? 0) + (map.share[1] ?? 0)) * 100) : 100;
+    if (!model.authors.length) {
+      let a = longest(tested.map((t) => t.label)),
+        b = a;
+      if (built) {
+        const all = samples.flatMap((a, i) => samples.slice(i + 1).map((b) => [a, b] as const));
+        [a, b] = all
+          .reduce((p, q) =>
+            Math.hypot(q[0].xy[0] - q[1].xy[0], q[0].xy[1] - q[1].xy[1]) <
+            Math.hypot(p[0].xy[0] - p[1].xy[0], p[0].xy[1] - p[1].xy[1])
+              ? q
+              : p,
+          )
+          .map((s) => s.label);
+      }
+      return `${a} and ${b} land closest together. The two axes hold ${share}% of the spread among the texts.`;
     }
-    const near = samples.map((s) => {
-      const g = groups.reduce((a, b) =>
-        Math.hypot(b.x - s.xy[0], b.y - s.xy[1]) < Math.hypot(a.x - s.xy[0], a.y - s.xy[1]) ? b : a,
-      );
-      return `${s.label} lands nearest the ${g.author} texts`;
+    const near = tested.map((t, i) => {
+      const s = built ? samples[i] : undefined;
+      const author = s
+        ? groups.reduce((a, b) =>
+            Math.hypot(b.x - s.xy[0], b.y - s.xy[1]) < Math.hypot(a.x - s.xy[0], a.y - s.xy[1])
+              ? b
+              : a,
+          ).author
+        : longest(model.authors);
+      return `${t.label} lands nearest the ${author} texts`;
     });
     return `${near.length ? `${near.join("; ")}. ` : ""}${
       kind === "pca"
         ? `The two axes hold ${share}% of the spread among the texts, found without knowing who wrote what.`
-        : oneAxis
+        : (built ? oneAxis : model.authors.length < 3)
           ? "With two authors the map has one axis, the line that best separates them."
           : `The two axes hold ${share}% of the spread between the authors.`
     }`;

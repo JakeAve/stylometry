@@ -92,7 +92,6 @@
         colorOf={p.colorOf}
         baseline={p.baseline}
         thin={p.thin}
-        inline={!p.big}
       />
     {:else}
       <ChartCard

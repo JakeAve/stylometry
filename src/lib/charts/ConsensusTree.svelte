@@ -12,10 +12,8 @@
     colorOf: (author: string) => string;
     baseline: Baseline;
     thin?: string[];
-    // Small projects build the tree here, at once, so it never shows pending.
-    inline?: boolean;
   };
-  let { known, tested, colorOf, baseline, thin = [], inline = false }: Props = $props();
+  let { known, tested, colorOf, baseline, thin = [] }: Props = $props();
 
   // Drawn at the figure's own width, so one unit is one CSS pixel and labels keep their size.
   let box = $state(600);
@@ -26,6 +24,9 @@
 
   // About half a second for 200 texts, so it runs in the worker, which keeps the page responsive.
   // The tree keeps the texts it was built from, since the props may change while it runs.
+  // Under 20 texts (about 25 ms) it is built here instead, so a small project never shows pending.
+  const rows = $derived(known.reduce((n, a) => n + a.texts.length, 0) + tested.length);
+  const inline = $derived(rows < 20);
   type Built = { tree: Node; known: Known; tested: Tested[] };
   let fromWorker = $state.raw<Built | null>(null);
   let busy = $state(false);
@@ -58,7 +59,6 @@
       : fromWorker,
   );
   const tree = $derived(built?.tree ?? null);
-  const rows = $derived(known.reduce((n, a) => n + a.texts.length, 0) + tested.length);
   // Leaves in the order `bootstrapTree` numbers them: known texts, then the tested ones.
   const leaves = $derived(
     built
@@ -104,7 +104,14 @@
 
   // Who each text with no author is grouped with first, by author; with no known texts, by name.
   const takeaway = $derived.by(() => {
-    if (!tree || !built) return "";
+    // Pending, a sentence of the same shape with stand-ins holds the takeaway's space.
+    if (!tree || !built) {
+      const a = known.map((k) => k.author).reduce((x, y) => (y.length > x.length ? y : x), "");
+      const n = rows - tested.length;
+      return tested.length
+        ? tested.map((t) => `${t.label} is grouped first with 00 ${a} texts and 00 ${a} texts`).join("; ") + "."
+        : `${n} of ${n} known texts are grouped first only with texts by their own author.`;
+    }
     const nKnown = leaves.length - built.tested.length;
     if (!built.tested.length) {
       const own = leaves.filter((leaf, l) =>
