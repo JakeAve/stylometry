@@ -8,6 +8,8 @@
     nearest,
     position,
     rates,
+    rolling,
+    tokens,
     wordCounts,
     type Candidates,
   } from "./attribution";
@@ -121,6 +123,29 @@
   const sx = (x: number) => LEFT + ((x + limit) / (2 * limit)) * (W - LEFT - 10);
   const testedY = $derived(authors.length * ROW + ROW);
   const height = $derived(testedY + ROW + 24);
+
+  // Rolling classification: window and step in words; a strip needs at least two windows.
+  const WINDOW = 1000;
+  const STEP = 250;
+  const MIN_WORDS = WINDOW + STEP;
+  const STRIP = 28;
+  // Tokens per text, kept across edits to other texts.
+  let tokCache = new Map<string, string[]>();
+  const rolls = $derived.by(() => {
+    const next = new Map<string, string[]>();
+    const out = tested
+      .map((t) => {
+        const toks = tokCache.get(t.text) ?? tokens(t.text);
+        next.set(t.text, toks);
+        return { ...t, words: toks.length, windows: rolling(model, toks, candidates.vocab, WINDOW, STEP) };
+      })
+      .filter((r) => r.windows.length > 1);
+    tokCache = next;
+    return out;
+  });
+  const rollAuthors = $derived(authors.filter((a) => rolls.some((r) => r.windows.some((w) => w.nearest === a))));
+  // Each window is drawn over its middle `STEP` words, so neighbouring cells tile without overlap.
+  const wx = (words: number, at: number) => LEFT + (at / words) * (W - LEFT - 10);
 
   const fmt = (v: number | null) => (v === null ? "—" : v.toFixed(2));
   const radius = (v: number, max: number) => (max ? Math.sqrt(v / max) * 11 : 0);
@@ -263,6 +288,57 @@
     </p>
   </details>
 </section>
+
+{#if rolls.length}
+  <section aria-labelledby="rolling-title">
+    <h3 id="rolling-title">Along each text</h3>
+    <ul class="legend">
+      {#each rollAuthors as a (a)}
+        <li><span class="swatch" style:--c={rowColor(a) ?? "var(--color-text-muted)"}></span>{a}</li>
+      {/each}
+    </ul>
+    <svg
+      viewBox="0 0 {W} {rolls.length * STRIP}"
+      role="img"
+      aria-label="Each text in {WINDOW}-word windows, coloured by the nearest author. {rolls
+        .map((r) => `${r.label}: ${[...new Set(r.windows.map((w) => w.nearest))].join(', ')}`)
+        .join('. ')}."
+    >
+      {#each rolls as r, i (r.id)}
+        {@const y = i * STRIP + 4}
+        <text class="row-label" x="0" y={y + (STRIP - 8) / 2}>{r.label}</text>
+        <rect class="track" x={LEFT} {y} width={W - LEFT - 10} height={STRIP - 8} />
+        {#each r.windows as w (w.start)}
+          {@const x0 = wx(r.words, w.start + (WINDOW - STEP) / 2)}
+          <rect
+            class="cell"
+            style:--c={rowColor(w.nearest) ?? "var(--color-text-muted)"}
+            x={x0}
+            {y}
+            width={wx(r.words, w.start + (WINDOW + STEP) / 2) - x0}
+            height={STRIP - 8}
+            ><title
+              >Words {w.start + 1}–{w.end}: closer to {w.nearest} ({fmt(w.distances[authors.indexOf(w.nearest)])})</title
+            ></rect
+          >
+        {/each}
+      {/each}
+    </svg>
+    <p class="hint">Only texts of {MIN_WORDS.toLocaleString()} words or more get a strip.</p>
+    <details>
+      <summary>Details</summary>
+      <p class="hint">
+        Rolling classification (Eder 2016): a {WINDOW.toLocaleString()}-word window slides along each
+        text {STEP} words at a time, and each window goes to the author whose known texts are closest by
+        Cosine Delta, as in the verdict. Each cell covers the middle {STEP} words of its window, so the
+        first and last {(WINDOW - STEP) / 2} words of a text have no cell. A strip spans its whole text,
+        whatever its length; hover a cell for its word range and distance. A colour change suggests a
+        change of hand, but {WINDOW.toLocaleString()} words is short for Delta, so isolated cells are
+        noise more often than not.
+      </p>
+    </details>
+  </section>
+{/if}
 
 {#if authors.length > 2}
   <LdaMap {model} known={candidates.texts} {tested} colorOf={rowColor} />
@@ -443,6 +519,33 @@
 
   .scroll {
     overflow-x: auto;
+  }
+
+  .track {
+    fill: var(--color-border);
+  }
+
+  .cell {
+    fill: var(--c);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .swatch {
+    display: inline-block;
+    width: var(--space-3);
+    height: var(--space-3);
+    margin-right: var(--space-1);
+    vertical-align: middle;
+    background: var(--c);
   }
 
   table {

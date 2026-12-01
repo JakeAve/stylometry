@@ -7,6 +7,7 @@ import {
   markers,
   nearest,
   position,
+  rolling,
   splitTexts,
   tokens,
   wordCounts,
@@ -95,5 +96,15 @@ describe("known texts", () => {
     );
     expect(c.vocab).toEqual(["the", "upon"]);
     expect(c.texts[1]).toEqual({ label: "b", author: "M", words: 2, counts: [1, 0] });
+  });
+
+  it("rolls along a text and finds where the author changes", () => {
+    const m = fit(samples);
+    const toks = [...tokens("upon the ".repeat(20)), ...tokens("whilst the ".repeat(20))];
+    const w = rolling(m, toks, vocab, 20, 10);
+    expect(w.map((x) => x.start)).toEqual([0, 10, 20, 30, 40, 50, 60]);
+    expect(w[0].nearest).toBe("H");
+    expect(w[6].nearest).toBe("M");
+    expect(rolling(m, toks.slice(0, 19), vocab, 20, 10)).toEqual([]);
   });
 });
