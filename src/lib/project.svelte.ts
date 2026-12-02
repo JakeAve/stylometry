@@ -35,11 +35,11 @@ import {
   type VoiceTo,
 } from "./intake";
 import { referenceWords, WORD_COUNT, zScore } from "./reference";
+import { assignSeries, pickSeries, SERIES } from "./colors";
 import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
 import { groupRows, worksOf } from "./works";
 
 export const MIN_WORDS = 100;
-const SERIES = 10;
 const seriesColor = (i: number) =>
   i >= 0 && i < SERIES ? `var(--series-${i + 1})` : "var(--color-text-muted)";
 export const CONFIDENT_WORDS = 500;
@@ -53,7 +53,12 @@ export const AUTHOR_WORDS = 5000;
 export type Sample = StoredSample;
 export type SortKey = "radar" | "name" | "words";
 export type SaveStatus = "new" | "saving" | "saved" | "read-only";
-type Extra = { radar: Entry[] | null; hidden: string[]; aliases: Record<string, string> };
+type Extra = {
+  radar: Entry[] | null;
+  hidden: string[];
+  aliases: Record<string, string>;
+  colors: Record<string, number>;
+};
 type ToastAction = { label: string; run: () => void };
 // Files read and waiting for the review panel. Each file's changes are kept by its path, apart
 // from what was read, so re-reading them (the split toggle) keeps them.
@@ -125,6 +130,8 @@ export class ProjectState {
   drawerFocus = $state(0);
   // `--- Name` → author matches the user asked to remember; saved with the project.
   aliases = $state<Record<string, string>>({});
+  // Author → series index the user picked (-1: no colour); the rest are assigned (colors.ts).
+  colors = $state<Record<string, number>>({});
   // Ids from the latest add, until the next change; the list marks them new.
   fresh = $state<number[]>([]);
   reading = $state<{ done: number; total: number } | null>(null);
@@ -156,6 +163,7 @@ export class ProjectState {
         radar: $state.snapshot(this.radar),
         hidden: $state.snapshot(this.hidden),
         aliases: $state.snapshot(this.aliases),
+        colors: $state.snapshot(this.colors),
       };
       const name = this.name.trim() || "Untitled";
       const selId = this.selId;
@@ -233,6 +241,7 @@ export class ProjectState {
       this.radar = p.radar ?? null;
       this.hidden = p.hidden ?? [];
       this.aliases = p.aliases ?? {};
+      this.colors = p.colors ?? {};
       this.selId = p.selId;
       this.#stored = true;
       this.saveStatus = "saved";
@@ -317,6 +326,7 @@ export class ProjectState {
     radar: $state.snapshot(this.radar),
     hidden: $state.snapshot(this.hidden),
     aliases: $state.snapshot(this.aliases),
+    colors: $state.snapshot(this.colors),
   });
   undo = () => this.#step(this.#history.undo(), 0);
   redo = () => this.#step(this.#history.redo(), 1);
@@ -328,7 +338,12 @@ export class ProjectState {
       this.samples.filter((r) => to.get(r.id) && from.get(r.id)?.on !== to.get(r.id)!.on),
     );
     this.samples = apply(this.samples, to, s.at, from);
-    ({ radar: this.radar, hidden: this.hidden, aliases: this.aliases } = s.extra[side]);
+    ({
+      radar: this.radar,
+      hidden: this.hidden,
+      aliases: this.aliases,
+      colors: this.colors,
+    } = s.extra[side]);
     const ids = new Set(this.samples.map((r) => r.id));
     if (this.picked.some((id) => !ids.has(id)))
       this.picked = this.picked.filter((id) => ids.has(id));
@@ -427,6 +442,10 @@ export class ProjectState {
         ? this.radar.filter((e) => e.key !== `a:${from}`)
         : this.radar.map((e) => ({ ...e, key: a(e.key) }));
     if (this.hidden.includes(`a:${from}`)) this.hidden = [...new Set(this.hidden.map(a))];
+    if (from in this.colors) {
+      const { [from]: i, ...rest } = this.colors;
+      this.colors = to in rest ? rest : { ...rest, [to]: i };
+    }
     const flips = Object.entries(this.open);
     if (flips.some(([k]) => k === `a:${from}` || k.startsWith(`w:${from}/`))) {
       const open: Record<string, boolean> = {};
@@ -725,9 +744,9 @@ export class ProjectState {
         (a, b) => a === b,
       )),
   );
-  // One colour per author for the whole app, in project order, so every chart agrees. Texts
-  // with no author take the series after the authors' where they need a colour (the radar and
-  // flags); dot charts draw them as hollow rings instead. Past ten series, grey.
+  // One colour per author for the whole app, so every chart agrees: the user's picks, then the
+  // rest most words first (colors.ts). Texts with no author take the series no author holds where
+  // they need a colour (the radar and flags); dot charts draw them as hollow rings instead.
   #unauthoredWas: number[] | undefined;
   #unauthored = $derived.by(
     () =>
@@ -737,11 +756,49 @@ export class ProjectState {
         (a, b) => a === b,
       )),
   );
-  colorOf = (author: string) => seriesColor(this.authors.indexOf(author));
+  #series = $derived.by(() => {
+    const words = new Map<string, number>();
+    for (const e of this.measured) {
+      const a = e.author.trim();
+      if (a) words.set(a, (words.get(a) ?? 0) + e.m.words);
+    }
+    // A stable sort: equal counts keep project order.
+    const order = [...this.authors].sort((a, b) => (words.get(b) ?? 0) - (words.get(a) ?? 0));
+    return assignSeries(order, this.colors);
+  });
+  // The author holding each series, for the colour picker.
+  holders = $derived.by(() => {
+    const out: (string | undefined)[] = Array(SERIES);
+    for (const [a, i] of this.#series.byAuthor) if (i >= 0) out[i] = a;
+    return out;
+  });
+  colorOf = (author: string) => seriesColor(this.#series.byAuthor.get(author) ?? -1);
   colorOfSample = (s: Pick<Sample, "id" | "author">) =>
     s.author.trim()
       ? this.colorOf(s.author.trim())
-      : seriesColor(this.authors.length + this.#unauthored.indexOf(s.id));
+      : seriesColor(this.#series.free[this.#unauthored.indexOf(s.id)] ?? -1);
+  seriesOf = (author: string) => this.#series.byAuthor.get(author) ?? -1;
+  colorsPicked = $derived(this.authors.some((a) => this.colors[a] !== undefined));
+  // `i`: a series, -1 for no colour, null for automatic. A series another author holds is taken
+  // from them, leaving them with no colour.
+  pickColor = (author: string, i: number | null) => {
+    const holder = i !== null && i >= 0 ? this.holders[i] : undefined;
+    const label =
+      i === null
+        ? `${author}'s colour back to automatic`
+        : i < 0
+          ? `Took ${author}'s colour away`
+          : holder && holder !== author
+            ? `Gave ${holder}'s colour to ${author}`
+            : `Coloured ${author}`;
+    this.change(label, () => {
+      this.colors = pickSeries(this.colors, author, i, holder);
+    });
+  };
+  resetColors = () =>
+    this.change("Colours back to automatic", () => {
+      this.colors = {};
+    });
   // A radar entry's colour: an author mean's, or its text's.
   colorOfKey = (key: string) => {
     if (key.startsWith("a:")) return this.colorOf(key.slice(2));
