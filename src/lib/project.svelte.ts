@@ -20,8 +20,10 @@ import {
 import { background } from "./background";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
+import { apply, diff, History, type Step } from "./history";
 import { referenceWords, WORD_COUNT, zScore } from "./reference";
 import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
+import { groupRows, worksOf } from "./works";
 
 export const MIN_WORDS = 100;
 const SERIES = 10;
@@ -36,8 +38,22 @@ export const AUTHOR_WORDS = 5000;
 // One kind of writing sample. An author makes it a known text for attribution; without one it is
 // a text to attribute.
 export type Sample = StoredSample;
-export type SortKey = "radar" | "name" | "author" | "words";
+export type SortKey = "radar" | "name" | "words";
 export type SaveStatus = "new" | "saving" | "saved" | "read-only";
+type Extra = { radar: Entry[] | null; hidden: string[] };
+type ToastAction = { label: string; run: () => void };
+
+// Past this many texts the list opens with its authors and works collapsed.
+const OPEN_TEXTS = 50;
+// Switch toggles reach the analysis this long after the last one, so a run of clicks recomputes once.
+const SETTLE_ON_MS = 300;
+const TOAST_MS = 8000;
+const sameFields = <T extends object>(a: T, b: T) =>
+  (Object.keys(a) as (keyof T)[]).every((k) => a[k] === b[k]);
+// The previous array when nothing in it changed, so deriveds downstream don't re-run.
+const keep = <T>(last: T[] | undefined, next: T[], eq: (a: T, b: T) => boolean) =>
+  last && last.length === next.length && next.every((x, i) => eq(x, last[i])) ? last : next;
+const plural = (n: number, one: string) => `${n.toLocaleString()} ${one}${n === 1 ? "" : "s"}`;
 
 // ~2.7 ms of analysis per 1,000 words; words estimated as characters / 6.
 const settleDelay = (chars: number) => (chars < 12_000 ? 0 : Math.min(1500, 250 + chars / 600));
@@ -70,12 +86,16 @@ export class ProjectState {
   saveStatus = $state<SaveStatus>("new");
   analysing = $state(false);
   #painted = $state(false);
-  big = $derived(chartsWait(this.samples));
+  big = $derived.by(() => chartsWait(this.#inputs));
   // Whether the chart sections and the header's verdict may mount; reading them runs the analysis.
   charts = $derived(this.#painted || !this.big);
   // View-only: the samples keep their stored order. Third click on a column restores it.
   sort = $state<{ key: SortKey; dir: 1 | -1 } | null>(null);
-  collapsed = $state<string[]>([]);
+  // Only the author (`a:<author>`) and work (`w:<author>/<work>`) rows flipped from the default.
+  open = $state<Record<string, boolean>>({});
+  view = $state<"all" | "on" | "off">("all");
+  picked = $state<number[]>([]);
+  toast = $state<{ text: string; actions: ToastAction[] } | null>(null);
   // The drawer edits `current`; each openDrawer call bumps `drawerFocus` so it takes focus.
   drawerOpen = $state(false);
   drawerFocus = $state(0);
@@ -85,6 +105,11 @@ export class ProjectState {
   #pending: Parameters<typeof putProject>[0] | undefined;
   #timer: ReturnType<typeof setTimeout> | undefined;
   #anchor = 0;
+  #history = new History<Sample, Extra>();
+  #toastTimer: ReturnType<typeof setTimeout> | undefined;
+  // The analysis's `on` for texts switched in the last SETTLE_ON_MS: their value before the switch.
+  #heldOn = $state.raw(new Map<number, boolean>());
+  #heldTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(key: string, asked: boolean) {
     this.key = key;
@@ -141,9 +166,10 @@ export class ProjectState {
     });
   }
 
-  #make(name = "", text = "", author = ""): Sample {
+  #make(name = "", text = "", author = "", work = ""): Sample {
     const id = this.#nextId++;
-    return { id, name: name || `Text ${id}`, author, text, on: true };
+    name ||= `Text ${id}`;
+    return { id, name, author, work: work || name, text, on: true };
   }
 
   // The project lives in IndexedDB under the `?p=` key; this tab saves only while it holds the
@@ -156,11 +182,15 @@ export class ProjectState {
       // Restored texts count as settled, so the settle effect has nothing to write on load: a write
       // after the first render would recompute every analysis a second time.
       this.#settled = new Map(p.samples.map((s) => [s.id, s.text]));
+      this.#history = new History();
       // Older projects kept `slot` and `hidden` on each sample; they restart on the default.
-      this.samples = p.samples.map(({ id, name, author, text, on }) => ({
+      // Projects from before works take theirs from the text names.
+      const works = worksOf(p.samples.map((s) => s.name));
+      this.samples = p.samples.map(({ id, name, author, work, text, on }, i) => ({
         id,
         name,
         author,
+        work: work ?? works[i],
         text,
         on,
       }));
@@ -238,27 +268,214 @@ export class ProjectState {
     this.radar = assignSlots(keys, this.radar);
   }
 
-  remove = (id: number) => {
-    const i = this.samples.findIndex((s) => s.id === id);
-    this.samples.splice(i, 1);
+  // Every change to the list is one undoable step with a toast naming it. Rows changed in `fn`
+  // are recorded by id, so undoing it leaves edits made to other texts meanwhile alone.
+  change = (label: string, fn: () => void) => {
+    const before = $state.snapshot(this.samples);
+    const x0 = this.#extra();
+    fn();
+    const d = diff(before, $state.snapshot(this.samples));
+    const x1 = this.#extra();
+    if (!d.before.size && JSON.stringify(x0) === JSON.stringify(x1)) return;
+    this.#history.push({ label, ...d, extra: [x0, x1] });
+    this.say(label, [{ label: "Undo", run: this.undo }]);
+  };
+  #extra = (): Extra => ({
+    radar: $state.snapshot(this.radar),
+    hidden: $state.snapshot(this.hidden),
+  });
+  undo = () => this.#step(this.#history.undo(), 0);
+  redo = () => this.#step(this.#history.redo(), 1);
+  #step(s: Step<Sample, Extra> | undefined, side: 0 | 1) {
+    if (!s) return;
+    const [to, from] = side ? [s.after, s.before] : [s.before, s.after];
+    this.#holdOn(
+      this.samples.filter((r) => to.get(r.id) && from.get(r.id)?.on !== to.get(r.id)!.on),
+    );
+    this.samples = apply(this.samples, to, s.at, from);
+    ({ radar: this.radar, hidden: this.hidden } = s.extra[side]);
+    const ids = new Set(this.samples.map((r) => r.id));
+    if (this.picked.some((id) => !ids.has(id)))
+      this.picked = this.picked.filter((id) => ids.has(id));
+    if (!ids.has(this.selId)) {
+      this.selId = this.samples[0]?.id ?? 0;
+      this.drawerOpen = false;
+    }
+    this.say(side ? `Redone: ${s.label}` : `Undone: ${s.label}`, [
+      side ? { label: "Undo", run: this.undo } : { label: "Redo", run: this.redo },
+    ]);
+  }
+
+  // Keeps the analysis on these texts' current `on` until switching pauses.
+  #holdOn(rows: Sample[]) {
+    if (!rows.length) return;
+    const held = new Map(this.#heldOn);
+    for (const s of rows) if (!held.has(s.id)) held.set(s.id, s.on);
+    this.#heldOn = held;
+    clearTimeout(this.#heldTimer);
+    this.#heldTimer = setTimeout(() => (this.#heldOn = new Map()), SETTLE_ON_MS);
+  }
+
+  say = (text: string, actions: ToastAction[] = []) => {
+    clearTimeout(this.#toastTimer);
+    this.toast = { text, actions };
+    this.#toastTimer = setTimeout(() => (this.toast = null), TOAST_MS);
+  };
+
+  // Texts in or out of the analysis. The list shows the switch at once; the analysis catches up
+  // SETTLE_ON_MS after the last switch.
+  setOn = (ids: number[], on: boolean) => {
+    const set = new Set(ids);
+    const moved = this.samples.filter((s) => set.has(s.id) && s.on !== on);
+    if (!moved.length) return;
+    const authors = [...new Set(moved.map((s) => s.author.trim()))];
+    const whole =
+      authors.length === 1 &&
+      authors[0] &&
+      this.samples.every((s) => s.author.trim() !== authors[0] || set.has(s.id));
+    const what =
+      moved.length === 1
+        ? moved[0].name
+        : whole
+          ? `${authors[0]} (${plural(moved.length, "text")})`
+          : plural(moved.length, "text");
+    const label = `${on ? "Brought back" : "Set aside"} ${what}`;
+    const known = () =>
+      new Set(this.samples.filter((s) => s.on && s.author.trim()).map((s) => s.author.trim())).size;
+    const was = known();
+    this.change(label, () => {
+      this.#holdOn(moved);
+      this.samples = this.samples.map((s) => (set.has(s.id) ? { ...s, on } : s));
+    });
+    const now = known();
+    if (was >= 2 && now < 2)
+      this.say(
+        `${label}. ${now ? "Only one author is left" : "No authors are left"}, so comparisons will pause.`,
+        [{ label: "Undo", run: this.undo }],
+      );
+  };
+
+  // Gives texts an author ("" for none). An author left with no texts hands its radar entry and
+  // open rows to the new one.
+  relabel = (ids: number[], author: string) => {
+    const to = author.trim();
+    const set = new Set(ids);
+    const moved = this.samples.filter((s) => set.has(s.id) && s.author.trim() !== to);
+    if (!moved.length) return;
+    const emptied = [...new Set(moved.map((s) => s.author.trim()))].filter(
+      (a) => a && !this.samples.some((s) => !set.has(s.id) && s.author.trim() === a),
+    );
+    const what = moved.length === 1 ? moved[0].name : plural(moved.length, "text");
+    this.change(`Moved ${what} to ${to || "No author"}`, () => {
+      this.samples = this.samples.map((s) =>
+        set.has(s.id) && s.author.trim() !== to ? { ...s, author: to } : s,
+      );
+      if (to) for (const a of emptied) this.#moveKeys(a, to);
+    });
+  };
+
+  // Renaming to an author that exists merges the two.
+  renameAuthor = (from: string, to: string) => {
+    to = to.trim();
+    if (!from || !to || to === from) return;
+    const merge = this.authors.includes(to);
+    this.change(merge ? `Merged ${from} into ${to}` : `Renamed ${from} to ${to}`, () => {
+      this.samples = this.samples.map((s) => (s.author.trim() === from ? { ...s, author: to } : s));
+      this.#moveKeys(from, to);
+    });
+  };
+
+  #moveKeys(from: string, to: string) {
+    const a = (k: string) => (k === `a:${from}` ? `a:${to}` : k);
+    if (this.radar?.some((e) => e.key === `a:${from}`))
+      this.radar = this.radar.some((e) => e.key === `a:${to}`)
+        ? this.radar.filter((e) => e.key !== `a:${from}`)
+        : this.radar.map((e) => ({ ...e, key: a(e.key) }));
+    if (this.hidden.includes(`a:${from}`)) this.hidden = [...new Set(this.hidden.map(a))];
+    const flips = Object.entries(this.open);
+    if (flips.some(([k]) => k === `a:${from}` || k.startsWith(`w:${from}/`))) {
+      const open: Record<string, boolean> = {};
+      for (const [k, v] of flips) {
+        const moved =
+          k === `a:${from}`
+            ? `a:${to}`
+            : k.startsWith(`w:${from}/`)
+              ? `w:${to}/${k.slice(from.length + 3)}`
+              : k;
+        if (!(moved in open) || moved === k) open[moved] = v;
+      }
+      this.open = open;
+    }
+  }
+
+  removeMany = (ids: number[]) => {
+    const set = new Set(ids);
+    const gone = this.samples.filter((s) => set.has(s.id));
+    if (!gone.length) return;
+    this.change(`Removed ${gone.length === 1 ? gone[0].name : plural(gone.length, "text")}`, () =>
+      this.#drop(set),
+    );
+  };
+  remove = (id: number) => this.removeMany([id]);
+
+  #drop(set: Set<number>) {
+    const i = this.samples.findIndex((s) => s.id === this.selId);
+    this.samples = this.samples.filter((s) => !set.has(s.id));
     // Ids are reused after a reload, so a stale key would attach to a new sample.
-    if (this.radar) this.radar = this.radar.filter((e) => e.key !== `s:${id}`);
-    this.hidden = this.hidden.filter((k) => k !== `s:${id}`);
-    if (this.selId === id) {
+    const stale = (k: string) => k.startsWith("s:") && set.has(+k.slice(2));
+    if (this.radar?.some((e) => stale(e.key))) this.radar = this.radar.filter((e) => !stale(e.key));
+    if (this.hidden.some(stale)) this.hidden = this.hidden.filter((k) => !stale(k));
+    if (this.picked.some((id) => set.has(id)))
+      this.picked = this.picked.filter((id) => !set.has(id));
+    if (set.has(this.selId)) {
       this.selId = this.samples[Math.min(i, this.samples.length - 1)]?.id ?? 0;
       // The drawer was on this text; closing beats silently showing its neighbour.
       this.drawerOpen = false;
     }
-  };
+  }
 
-  // Shift-click ticks or unticks every visible row between the last click and this one.
-  tick = (id: number, on: boolean, shift: boolean) => {
-    const ids = this.groups.flatMap((g) => (this.isOpen(g) ? g.rows.map((r) => r.e.id) : []));
-    const a = ids.indexOf(this.#anchor),
-      b = ids.indexOf(id);
-    const range = shift && a >= 0 ? ids.slice(Math.min(a, b), Math.max(a, b) + 1) : [id];
-    for (const s of this.samples) if (range.includes(s.id)) s.on = on;
+  // Selection, for acting on many texts at once; separate from the one focused text (selId).
+  #picked = $derived(new Set(this.picked));
+  isPicked = (id: number) => this.#picked.has(id);
+  inView = (s: Pick<Sample, "on">) => this.view === "all" || s.on === (this.view === "on");
+  // Text rows on screen, in list order.
+  #shownIds = () =>
+    this.groups.flatMap((g) =>
+      this.isOpen(`a:${g.author}`)
+        ? g.works.flatMap((w) =>
+            w.rows.length < 2 || g.works.length < 2 || this.isOpen(`w:${g.author}/${w.work}`)
+              ? w.rows.filter((r) => this.inView(r.s)).map((r) => r.s.id)
+              : [],
+          )
+        : [],
+    );
+  pick = (id: number, mode: "toggle" | "range" | "only") => {
+    if (mode === "only") this.picked = [id];
+    else if (mode === "range") {
+      const ids = this.#shownIds();
+      const a = ids.indexOf(this.#anchor),
+        b = ids.indexOf(id);
+      if (a < 0 || b < 0) this.picked = [...this.#picked, id];
+      else
+        this.picked = [
+          ...new Set([...this.picked, ...ids.slice(Math.min(a, b), Math.max(a, b) + 1)]),
+        ];
+    } else
+      this.picked = this.#picked.has(id)
+        ? this.picked.filter((x) => x !== id)
+        : [...this.picked, id];
     this.#anchor = id;
+  };
+  pickMany = (ids: number[], on: boolean) => {
+    const next = new Set(this.picked);
+    for (const id of ids)
+      if (on) next.add(id);
+      else next.delete(id);
+    this.picked = [...next];
+  };
+  pickAll = () => (this.picked = this.samples.filter(this.inView).map((s) => s.id));
+  clearPicked = () => {
+    if (this.picked.length) this.picked = [];
   };
 
   // The first add or remove saves the default entries, so later changes keep their colours.
@@ -278,16 +495,24 @@ export class ProjectState {
   // Every file becomes its own sample; the selected sample takes the first if it is still empty.
   load = async (files: FileList | null | undefined) => {
     if (!files?.length) return;
+    const read = await Promise.all(
+      [...files].map(async (f) => ({ name: f.name.replace(/\.txt$/i, ""), text: await f.text() })),
+    );
     const current = this.current;
     const author = current?.author ?? "";
-    for (const f of files) {
-      const name = f.name.replace(/\.txt$/i, "");
-      const text = await f.text();
-      if (current && !current.text.trim()) {
-        current.text = text;
-        if (/^Text \d+$/.test(current.name)) current.name = name;
-      } else this.add(name, text, author);
-    }
+    this.change(`Added ${read.length === 1 ? read[0].name : plural(read.length, "text")}`, () => {
+      const added: Sample[] = [];
+      for (const { name, text } of read) {
+        if (current && !current.text.trim()) {
+          current.text = text;
+          if (/^Text \d+$/.test(current.name)) current.name = current.work = name;
+        } else added.push(this.#make(name, text, author));
+      }
+      if (!added.length) return;
+      this.samples = [...this.samples, ...added];
+      this.selId = added.at(-1)!.id;
+      this.#joinRadar(added);
+    });
   };
 
   // A block with "--- Title" lines splits into one sample per text, keeping the author.
@@ -305,25 +530,48 @@ export class ProjectState {
       );
   };
   #replace(s: Sample, pieces: { label: string; text: string }[]) {
-    const { author, id } = s;
-    const i = this.samples.indexOf(s);
-    const open = this.drawerOpen;
-    const wasSel = this.selId === id;
-    this.remove(id);
-    const added = pieces.map((p) => this.#make(p.label, p.text, author));
-    this.samples.splice(i, 0, ...added);
-    this.#joinRadar(added);
-    if (wasSel) {
-      this.selId = this.samples[i].id;
-      this.drawerOpen = open; // stays on the first piece
-    }
+    const { author, id, name } = s;
+    // A text alone in its work (a new one, say) names the work its pieces share.
+    const alone = !this.samples.some(
+      (x) => x.id !== id && x.work === s.work && x.author.trim() === author.trim(),
+    );
+    const work = alone ? name : s.work;
+    this.change(`Split ${name} into ${plural(pieces.length, "text")}`, () => {
+      const i = this.samples.findIndex((x) => x.id === id);
+      const open = this.drawerOpen;
+      const wasSel = this.selId === id;
+      this.#drop(new Set([id]));
+      const added = pieces.map((p) => this.#make(p.label, p.text, author, work));
+      this.samples = [...this.samples.slice(0, i), ...added, ...this.samples.slice(i)];
+      this.#joinRadar(added);
+      if (wasSel) {
+        this.selId = added[0].id;
+        this.drawerOpen = open; // stays on the first piece
+      }
+    });
   }
 
-  authors = $derived([...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))]);
+  #authorsWas: string[] | undefined;
+  authors = $derived.by(
+    () =>
+      (this.#authorsWas = keep(
+        this.#authorsWas,
+        [...new Set(this.samples.map((s) => s.author.trim()).filter(Boolean))],
+        (a, b) => a === b,
+      )),
+  );
   // One colour per author for the whole app, in project order, so every chart agrees. Texts
   // with no author take the series after the authors' where they need a colour (the radar and
   // flags); dot charts draw them as hollow rings instead. Past ten series, grey.
-  #unauthored = $derived(this.samples.filter((s) => !s.author.trim()).map((s) => s.id));
+  #unauthoredWas: number[] | undefined;
+  #unauthored = $derived.by(
+    () =>
+      (this.#unauthoredWas = keep(
+        this.#unauthoredWas,
+        this.samples.filter((s) => !s.author.trim()).map((s) => s.id),
+        (a, b) => a === b,
+      )),
+  );
   colorOf = (author: string) => seriesColor(this.authors.indexOf(author));
   colorOfSample = (s: Pick<Sample, "id" | "author">) =>
     s.author.trim()
@@ -350,22 +598,35 @@ export class ProjectState {
       }),
     );
   }
-  #analysed = (s: Sample) => this.#settled.get(s.id) ?? s.text;
+
+  // What the analysis reads of each text: its settled text and settled `on`. The same array
+  // while those are unchanged, so a switch or a work change doesn't recompute anything.
+  #inputsWas: Pick<Sample, "id" | "name" | "author" | "text" | "on">[] | undefined;
+  #inputs = $derived.by(() => {
+    const held = this.#heldOn;
+    const next = this.samples.map((s) => ({
+      id: s.id,
+      name: s.name,
+      author: s.author,
+      text: this.#settled.get(s.id) ?? s.text,
+      on: held.get(s.id) ?? s.on,
+    }));
+    return (this.#inputsWas = keep(this.#inputsWas, next, sameFields));
+  });
 
   // Keyed by text, so an edit re-measures only the sample whose text changed.
   // Counts are kept so an author mean pools them instead of re-measuring the joined texts.
   #measureCache = new Map<string, { c: Counts; m: Measured }>();
   measured = $derived.by(() => {
     const next = new Map<string, { c: Counts; m: Measured }>();
-    const out = this.samples.map((s) => {
-      const text = this.#analysed(s);
-      let r = this.#measureCache.get(text);
+    const out = this.#inputs.map((s) => {
+      let r = this.#measureCache.get(s.text);
       if (!r) {
-        const c = count(text);
+        const c = count(s.text);
         r = { c, m: values(c) };
       }
-      next.set(text, r);
-      return { ...s, text, ...r };
+      next.set(s.text, r);
+      return { ...s, ...r };
     });
     this.#measureCache = next;
     return out;
@@ -377,34 +638,54 @@ export class ProjectState {
   #sortValue: Record<SortKey, (e: (typeof this.measured)[number]) => string | number> = {
     radar: (e) => this.swatch(e) || CAP + 1, // radar colour order, unplotted last
     name: (e) => e.name,
-    author: (e) => e.author.trim() || "￿",
     words: (e) => e.m.words,
   };
-  sampleRows = $derived.by(() => {
-    const out = this.measured.map((e, i) => ({ e, s: this.samples[i] }));
-    if (!this.sort) return out;
+  // Author › work › text. `e` is what the analysis sees, `s` the stored text (its live `on`).
+  // Sorting orders texts within each work; authors and works keep project order.
+  groups = $derived.by(() => {
+    const rows = this.measured.map((e, i) => {
+      const s = this.samples[i];
+      return { e, s, author: s.author.trim(), work: s.work };
+    });
+    const groups = groupRows(rows);
+    if (!this.sort) return groups;
     const { key, dir } = this.sort;
     const v = this.#sortValue[key];
-    return out.sort((a, b) => {
-      const x = v(a.e),
-        y = v(b.e);
-      return dir * (typeof x === "number" ? x - (y as number) : collator.compare(x, y as string));
-    });
+    for (const g of groups)
+      for (const w of g.works)
+        w.rows.sort((a, b) => {
+          const x = v(a.e),
+            y = v(b.e);
+          return (
+            dir * (typeof x === "number" ? x - (y as number) : collator.compare(x, y as string))
+          );
+        });
+    return groups;
   });
-  // Rows grouped by author, groups in the order their first row sorts. One group draws no header.
-  groups = $derived.by(() => {
-    const by = new Map<string, typeof this.sampleRows>();
-    for (const r of this.sampleRows) {
-      const a = r.e.author.trim();
-      by.set(a, [...(by.get(a) ?? []), r]);
-    }
-    return [...by].map(([author, rows]) => ({ author, rows }));
-  });
-  isOpen = (g: { author: string }) => this.groups.length < 2 || !this.collapsed.includes(g.author);
-  toggleGroup = (author: string) =>
-    (this.collapsed = this.collapsed.includes(author)
-      ? this.collapsed.filter((a) => a !== author)
-      : [...this.collapsed, author]);
+  isOpen = (key: string) => this.open[key] ?? this.samples.length <= OPEN_TEXTS;
+  // Collapsing a group or switching the chips drops the selected texts it hides, so the bar never
+  // acts on texts out of sight.
+  toggleOpen = (key: string) => {
+    const closing = this.isOpen(key);
+    this.open = { ...this.open, [key]: !closing };
+    if (!closing) return;
+    const under = (r: { author: string; work: string }) =>
+      key === `a:${r.author}` || key === `w:${r.author}/${r.work}`;
+    const hide = new Set(
+      this.groups
+        .flatMap((g) => g.works.flatMap((w) => w.rows))
+        .filter(under)
+        .map((r) => r.s.id),
+    );
+    if (this.picked.some((id) => hide.has(id)))
+      this.picked = this.picked.filter((id) => !hide.has(id));
+  };
+  setView = (view: typeof this.view) => {
+    this.view = view;
+    const shown = new Set(this.samples.filter(this.inView).map((s) => s.id));
+    if (this.picked.some((id) => !shown.has(id)))
+      this.picked = this.picked.filter((id) => shown.has(id));
+  };
 
   #cands = $derived(
     this.measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),
@@ -422,7 +703,7 @@ export class ProjectState {
   });
   slotOf = (key: string) => this.entries.find((e) => e.key === key)?.slot ?? 0;
   // A sample's swatch: its colour when it, or its author's mean, is on the radar.
-  swatch = (s: Sample) =>
+  swatch = (s: Pick<Sample, "id" | "author">) =>
     this.slotOf(`s:${s.id}`) || this.slotOf(`a:${s.author.trim()}`)
       ? this.colorOfSample(s)
       : undefined;
@@ -470,13 +751,12 @@ export class ProjectState {
   ready = $derived.by(() => {
     const next = new Map<string, string[]>();
     const byAuthor = new Map<string, { label: string; toks: string[] }[]>();
-    for (const s of this.samples) {
-      const a = s.author.trim();
-      const text = this.#analysed(s);
-      if (!s.on || !a || !text.trim()) continue;
+    for (const { author, text, on, name } of this.#inputs) {
+      const a = author.trim();
+      if (!on || !a || !text.trim()) continue;
       const toks = this.#tokenCache.get(text) ?? tokens(text);
       next.set(text, toks);
-      byAuthor.set(a, [...(byAuthor.get(a) ?? []), { label: s.name, toks }]);
+      byAuthor.set(a, [...(byAuthor.get(a) ?? []), { label: name, toks }]);
     }
     this.#tokenCache = next;
     return [...byAuthor].map(([author, texts]) => ({ author, texts }));

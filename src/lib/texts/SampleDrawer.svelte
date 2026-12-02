@@ -1,14 +1,13 @@
 <script lang="ts">
   import { tick } from "svelte";
   import { TEXT_WORDS, type ProjectState } from "../project.svelte";
-  import ConfirmButton from "../ui/ConfirmButton.svelte";
   import Drawer from "../ui/Drawer.svelte";
   import Swatch from "../ui/Swatch.svelte";
 
   let { p }: { p: ProjectState } = $props();
 
   let textarea = $state<HTMLTextAreaElement>();
-  // Each openDrawer call puts the cursor in the text, so + Sample is ready to paste into.
+  // Each openDrawer call puts the cursor in the text, so + Add text is ready to paste into.
   $effect(() => {
     if (!p.drawerFocus) return;
     void tick().then(() => {
@@ -29,7 +28,7 @@
   {#if p.current}
     {@const current = p.current}
     {@const words = p.measured.find((e) => e.id === current.id)?.m.words ?? 0}
-    <!-- Keyed, so state such as an armed Remove never carries over to another text. -->
+    <!-- Keyed, so nothing typed or focused carries over to another text. -->
     {#key current.id}
     <div
       class="body"
@@ -73,12 +72,12 @@
         </p>
       {/if}
       <div class="remove">
-        <ConfirmButton
-          label="Remove"
-          confirm="Remove for good"
-          name={current.name}
-          onconfirm={() => p.remove(current.id)}
-        />
+        <button
+          type="button"
+          class="quiet"
+          aria-label="Remove {current.name}"
+          onclick={() => p.remove(current.id)}>Remove</button
+        >
       </div>
       <datalist id="drawer-authors">
         {#each p.authors as a (a)}<option value={a}></option>{/each}
