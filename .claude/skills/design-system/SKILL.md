@@ -56,9 +56,8 @@ ProjectPage
                        below it the verdict line when there is one
   SectionNav (sticky)  Texts · Each text · Comparing texts · Verdict
                        ›(sub-anchors) · focus chip
-  TextsSection         toolbar (filter, + Add text, Add files, All · Analysed · Set aside
-                       chips, counts) / TextsTable; files drop anywhere on the
-                       page (overlay, then a review panel above the list)
+  TextsSection         toolbar (+ Add text, Add files, All · Analysed · Set aside
+                       chips, counts) / TextsTable
   EachTextSection      how one text writes against writing in general, from
                        1 text: Radar | Flags → Words it overuses and avoids →
                        Along the text (against its own average) → Among the
@@ -264,30 +263,25 @@ hundreds of texts:
   its texts differ; toggling it sets them all. The list and counts change at
   once; the analysis catches up once the switching pauses. Words: **Set
   aside** / **Bring back**, never "bench". Chips above the table show All ·
-  Analysed · Set aside with counts, beside a filter box.
+  Analysed · Set aside with counts; switching chips, or collapsing a group,
+  drops the selected texts it hides.
 - **Select box, not analyse.** The box selects: ⇧-click for a range, Space
   toggles the focused row, ⌘A all shown, Esc clears; an author or work box
   selects its texts. Selecting floats the **selection bar**: "n selected ·
   Author (type or pick) · Set aside / Bring back · Remove", keys A (author),
   S, ⌫, Esc. The author picker filters the project's authors, ↵ applies the
-  first match, and ends with "+ New author" and "No author".
+  first match (nothing while the field is empty), and ends with "+ New
+  author" and "No author".
 - Rename an author by editing its group row's name; renaming to an existing
   author merges the two.
-- **Undo, not confirm.** Every change (set aside, relabel, rename, remove, a
-  whole drop or split) acts at once and is one undo step, named in a toast
+- **Undo, not confirm.** Every change (set aside, relabel, rename, remove,
+  Add files, split) acts at once and is one undo step, named in a toast
   with **Undo**; ⌘Z / ⇧⌘Z outside fields. Undo restores only the texts the
   step changed, so typing done meanwhile survives. Nothing asks first.
 - Click a row focuses it (same focus as charts); Edit, double-click or Enter
   opens the drawer. Double-click alone is too hidden to be the only way in.
-  ↑/↓ move between rows.
-- **Ways in.** Files and folders drop anywhere on the page, any time: an
-  overlay offers a band per author (that author, no review), No author, Set
-  aside, and a large "Review N files" zone that opens a review panel above
-  the list (same select box and bar) before anything is added. Add files
-  opens the same review. Pasting on the list adds one text with its author
-  cell ready. **+ Add text** opens the drawer, which takes typed or pasted
-  text only. A new project starts with no texts: the list is one drop zone
-  with Add files and "or paste a text".
+- **+ Add text** opens the drawer on a new text; **Add files** adds one text
+  per file.
 - The drawer shows a text's word count against ~2,000, and its own Remove
   (with Undo).
 

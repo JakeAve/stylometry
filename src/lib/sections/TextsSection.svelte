@@ -50,7 +50,7 @@
     </label>
     <div class="chips" role="group" aria-label="Show">
       {#each VIEWS as [v, label] (v)}
-        <button type="button" aria-pressed={p.view === v} onclick={() => (p.view = v)}
+        <button type="button" aria-pressed={p.view === v} onclick={() => p.setView(v)}
           >{label} <span class="n">{countOf(v).toLocaleString()}</span></button
         >
       {/each}

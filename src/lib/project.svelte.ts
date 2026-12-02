@@ -289,6 +289,9 @@ export class ProjectState {
   #step(s: Step<Sample, Extra> | undefined, side: 0 | 1) {
     if (!s) return;
     const [to, from] = side ? [s.after, s.before] : [s.before, s.after];
+    this.#holdOn(
+      this.samples.filter((r) => to.get(r.id) && from.get(r.id)?.on !== to.get(r.id)!.on),
+    );
     this.samples = apply(this.samples, to, s.at, from);
     ({ radar: this.radar, hidden: this.hidden } = s.extra[side]);
     const ids = new Set(this.samples.map((r) => r.id));
@@ -301,6 +304,16 @@ export class ProjectState {
     this.say(side ? `Redone: ${s.label}` : `Undone: ${s.label}`, [
       side ? { label: "Undo", run: this.undo } : { label: "Redo", run: this.redo },
     ]);
+  }
+
+  // Keeps the analysis on these texts' current `on` until switching pauses.
+  #holdOn(rows: Sample[]) {
+    if (!rows.length) return;
+    const held = new Map(this.#heldOn);
+    for (const s of rows) if (!held.has(s.id)) held.set(s.id, s.on);
+    this.#heldOn = held;
+    clearTimeout(this.#heldTimer);
+    this.#heldTimer = setTimeout(() => (this.#heldOn = new Map()), SETTLE_ON_MS);
   }
 
   say = (text: string, actions: ToastAction[] = []) => {
@@ -331,11 +344,7 @@ export class ProjectState {
       new Set(this.samples.filter((s) => s.on && s.author.trim()).map((s) => s.author.trim())).size;
     const was = known();
     this.change(label, () => {
-      const held = new Map(this.#heldOn);
-      for (const s of moved) if (!held.has(s.id)) held.set(s.id, s.on);
-      this.#heldOn = held;
-      clearTimeout(this.#heldTimer);
-      this.#heldTimer = setTimeout(() => (this.#heldOn = new Map()), SETTLE_ON_MS);
+      this.#holdOn(moved);
       this.samples = this.samples.map((s) => (set.has(s.id) ? { ...s, on } : s));
     });
     const now = known();
@@ -521,7 +530,12 @@ export class ProjectState {
       );
   };
   #replace(s: Sample, pieces: { label: string; text: string }[]) {
-    const { author, id, work, name } = s;
+    const { author, id, name } = s;
+    // A text alone in its work (a new one, say) names the work its pieces share.
+    const alone = !this.samples.some(
+      (x) => x.id !== id && x.work === s.work && x.author.trim() === author.trim(),
+    );
+    const work = alone ? name : s.work;
     this.change(`Split ${name} into ${plural(pieces.length, "text")}`, () => {
       const i = this.samples.findIndex((x) => x.id === id);
       const open = this.drawerOpen;
@@ -649,7 +663,29 @@ export class ProjectState {
     return groups;
   });
   isOpen = (key: string) => this.open[key] ?? this.samples.length <= OPEN_TEXTS;
-  toggleOpen = (key: string) => (this.open = { ...this.open, [key]: !this.isOpen(key) });
+  // Collapsing a group or switching the chips drops the selected texts it hides, so the bar never
+  // acts on texts out of sight.
+  toggleOpen = (key: string) => {
+    const closing = this.isOpen(key);
+    this.open = { ...this.open, [key]: !closing };
+    if (!closing) return;
+    const under = (r: { author: string; work: string }) =>
+      key === `a:${r.author}` || key === `w:${r.author}/${r.work}`;
+    const hide = new Set(
+      this.groups
+        .flatMap((g) => g.works.flatMap((w) => w.rows))
+        .filter(under)
+        .map((r) => r.s.id),
+    );
+    if (this.picked.some((id) => hide.has(id)))
+      this.picked = this.picked.filter((id) => !hide.has(id));
+  };
+  setView = (view: typeof this.view) => {
+    this.view = view;
+    const shown = new Set(this.samples.filter(this.inView).map((s) => s.id));
+    if (this.picked.some((id) => !shown.has(id)))
+      this.picked = this.picked.filter((id) => shown.has(id));
+  };
 
   #cands = $derived(
     this.measured.map((e) => ({ id: e.id, author: e.author.trim(), on: e.on, words: e.m.words })),

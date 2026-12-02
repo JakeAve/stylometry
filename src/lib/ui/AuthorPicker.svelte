@@ -26,6 +26,8 @@
   let typed = $state(value);
   let open = $state(false);
   let active = $state(0);
+  // Whether ↑/↓ chose an option since the last keystroke: ↵ on an empty field picks only then.
+  let moved = false;
   let input = $state<HTMLInputElement>();
 
   const options = $derived.by(() => {
@@ -46,6 +48,7 @@
 
   const pick = (a: string) => {
     open = false;
+    moved = false;
     typed = "";
     onpick(a);
   };
@@ -70,6 +73,7 @@
     oninput={() => {
       open = true;
       active = 0;
+      moved = false;
     }}
     onblur={() => {
       open = false;
@@ -81,10 +85,12 @@
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
         open = true;
+        moved = true;
         const n = options.length;
         active = (active + (ev.key === "ArrowDown" ? 1 : n - 1)) % n;
       } else if (ev.key === "Enter") {
         ev.preventDefault();
+        if (!typed.trim() && !moved) return;
         pick(options[Math.min(active, options.length - 1)].a);
       } else if (ev.key === "Escape") {
         ev.preventDefault();
