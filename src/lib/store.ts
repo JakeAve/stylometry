@@ -23,7 +23,7 @@ export type Project = {
   hidden: string[];
   // `--- Name` → author matches remembered from the review.
   aliases?: Record<string, string>;
-  // Author → series index (0–9) the user picked for it.
+  // Author → series index (0–9) the user picked for it, or -1 for no colour.
   colors?: Record<string, number>;
 };
 
