@@ -139,30 +139,33 @@
       >{#if !s.on}<span class="meta"> · set aside</span>{/if}
     </th>
     <td class="author">
+      <!-- The button keeps the cell's size while the picker floats over it, so nothing moves. -->
+      <button
+        type="button"
+        class="link cell"
+        class:hidden={editing === e.id}
+        aria-label="Author of {e.name}: {author || 'none'}. Change"
+        onclick={(ev) => {
+          ev.stopPropagation();
+          const list = ev.currentTarget.closest(".list")!.getBoundingClientRect();
+          editUp = ev.currentTarget.getBoundingClientRect().top > list.top + list.height / 2;
+          editing = e.id;
+        }}>{author || "—"}</button
+      >
       {#if editing === e.id}
-        <AuthorPicker
-          authors={p.authors}
-          value={author}
-          autofocus
-          up={editUp}
-          onpick={(a) => {
-            editing = null;
-            p.relabel([e.id], a);
-          }}
-          oncancel={() => (editing = null)}
-        />
-      {:else}
-        <button
-          type="button"
-          class="link cell"
-          aria-label="Author of {e.name}: {author || 'none'}. Change"
-          onclick={(ev) => {
-            ev.stopPropagation();
-            const list = ev.currentTarget.closest(".list")!.getBoundingClientRect();
-            editUp = ev.currentTarget.getBoundingClientRect().top > list.top + list.height / 2;
-            editing = e.id;
-          }}>{author || "—"}</button
-        >
+        <span class="float">
+          <AuthorPicker
+            authors={p.authors}
+            value={author}
+            autofocus
+            up={editUp}
+            onpick={(a) => {
+              editing = null;
+              p.relabel([e.id], a);
+            }}
+            oncancel={() => (editing = null)}
+          />
+        </span>
       {/if}
     </td>
     <td class="words" class:warn={e.m.words < MIN_WORDS && !author}>
@@ -458,6 +461,22 @@
 
   .cell {
     color: inherit;
+  }
+
+  .cell.hidden {
+    visibility: hidden;
+  }
+
+  td.author {
+    position: relative;
+  }
+
+  .float {
+    position: absolute;
+    inset-inline-start: var(--space-2);
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    z-index: var(--z-dropdown);
   }
 
   .row-actions {
