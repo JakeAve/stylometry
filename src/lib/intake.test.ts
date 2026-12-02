@@ -95,6 +95,15 @@ describe("readText", () => {
     ]);
   });
 
+  it("keeps a joined file whole when a later piece holds a Gutenberg header", () => {
+    const joined = readText(
+      "oz.txt",
+      "--- wizard 01\nA girl.\n--- glinda 01\nTitle: Glinda\n*** START OF THE PROJECT GUTENBERG EBOOK ***\nA witch.",
+      ctx(),
+    );
+    expect(joined.pieces.map((p) => p.name)).toEqual(["wizard 01", "glinda 01"]);
+  });
+
   it("takes an author from a folder only on an exact match, never from a loose file name", () => {
     const authors = ctx(["Baum"]);
     expect(readText("oz/baum/zixi.txt", "Text.", authors)).toMatchObject({

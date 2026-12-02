@@ -22,6 +22,16 @@
   let editing = $state<number | null>(null);
   // Its list opens upward in the lower half of the scrolling list, so the list doesn't clip it.
   let editUp = $state(false);
+  // A pasted text opens its author cell for typing.
+  $effect(() => {
+    if (p.editAuthorId === null) return;
+    editing = p.editAuthorId;
+    editUp = false;
+    p.editAuthorId = null;
+  });
+  // The latest add, tinted until the next change.
+  const fresh = $derived(new Set(p.fresh));
+  const freshIn = (rows: Row[]) => rows.filter((r) => fresh.has(r.s.id)).length;
 
   const switchOf = (rows: Row[]) => {
     const n = rows.filter((r) => r.s.on).length;
@@ -83,6 +93,7 @@
     class:selected={e.id === p.selId}
     class:picked={p.isPicked(e.id)}
     class:off={!s.on}
+    class:new={fresh.has(e.id)}
     onclick={(ev) => {
       p.selId = e.id;
       // Focus moves to the row, so Space and ⌘A act on the list.
@@ -255,6 +266,7 @@
                   <span>No author</span>
                   <span class="tag">under test</span>
                 {/if}
+                {#if freshIn(all)}<span class="tag new">+{freshIn(all).toLocaleString()}</span>{/if}
                 <span class="meta">
                   · {plural(g.works.length, "work")} ·
                   {on === 0
@@ -287,12 +299,18 @@
                 {@const wkey = `w:${g.author}/${w.work}`}
                 {@const ws = switchOf(w.rows)}
                 {@const won = w.rows.filter((r) => r.s.on).length}
-                <tr class="work" class:off={ws === false} onclick={() => p.toggleOpen(wkey)}>
+                <tr
+                  class="work"
+                  class:off={ws === false}
+                  class:new={freshIn(w.rows)}
+                  onclick={() => p.toggleOpen(wkey)}
+                >
                   <td class="box">{@render selectBox(rows, w.work)}</td>
                   <th scope="row" colspan="3">
                     <span class="group-name nested">
                       {@render chevron(wkey, w.work)}
                       <span>{w.work}</span>
+                      {#if freshIn(w.rows)}<span class="tag new">new</span>{/if}
                       <span class="meta">
                         · {plural(w.rows.length, "text")}{won === 0
                           ? " · set aside"
@@ -422,6 +440,16 @@
     color: var(--color-text-muted);
     background: var(--color-bg);
     border-radius: var(--radius-lg);
+  }
+
+  tr.new {
+    background: var(--color-new-bg);
+  }
+
+  .tag.new {
+    font-weight: var(--weight-bold);
+    color: var(--color-new);
+    background: var(--color-new-bg);
   }
 
   tr.picked {

@@ -49,7 +49,8 @@ export function stripHeader(raw: string): { text: string; title?: string; author
       .replace(/^(["'])(.*)\1$/, "$2");
 
   const start = text.match(/^\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG.*$/im);
-  if (start) {
+  // After a `--- Name` line, a header belongs to one piece of a joined file, not to the file.
+  if (start && !MARKER.test(text.slice(0, start.index))) {
     const head = text.slice(0, start.index);
     title = field(head, "Title");
     author = field(head, "Author");
