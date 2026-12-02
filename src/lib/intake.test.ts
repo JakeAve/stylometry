@@ -36,6 +36,9 @@ describe("stripHeader", () => {
     const by = stripHeader("A Tale\n\nby L. Frank Baum\n\nBy the time it ended, all slept.");
     expect(by.author).toBe("L. Frank Baum");
     expect(by.text).not.toContain("Baum");
+    expect(stripHeader("OZMA\n\n   BY\n RUTH PLUMLY THOMPSON\n\nOnce.").author).toBe(
+      "Ruth Plumly Thompson",
+    );
   });
 });
 
@@ -54,6 +57,9 @@ describe("readText", () => {
   it("doesn't split at a Markdown rule", () => {
     const r = readText("notes.md", "One part.\n\n---\n\nAnother part.", ctx());
     expect(r.pieces.map((p) => p.name)).toEqual(["notes"]);
+    expect(readText("r.md", "---\n\nFirst part.\n\n---\n\nSecond.", ctx()).whole).toContain(
+      "First part.",
+    );
   });
 
   it("makes marker names works under the file author unless they are authors", () => {

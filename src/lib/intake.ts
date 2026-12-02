@@ -53,30 +53,34 @@ export function stripHeader(raw: string): { text: string; title?: string; author
     title = field(head, "Title");
     author = field(head, "Author");
     text = text.slice(start.index! + start[0].length);
-    const end = text.search(/^\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG/im);
+    const end = text.search(
+      /^(?:\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG|End of (?:the )?Project Gutenberg)/im,
+    );
     if (end >= 0) text = text.slice(0, end);
+    text = text.replace(/^\s*Produced by[\s\S]*?\n\s*\n/, "");
   }
 
   const front = text.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
-  if (front) {
+  // Only a block of `key: value` lines is front matter; two Markdown rules can enclose prose.
+  if (front && front[1].split("\n").every((l) => !l.trim() || /^(\s|[\w-]+:)/.test(l))) {
     title ??= field(front[1], "title");
     author ??= field(front[1], "author");
     text = text.slice(front[0].length);
   }
 
-  // "by X" on a short line among the first few, X capitalised ("By the time..." isn't one).
-  if (!author) {
-    const lines = text.split("\n");
-    const top = lines.findIndex((l) => l.trim());
-    for (let i = Math.max(top, 0); i < Math.min(lines.length, top + 6); i++) {
-      const m = lines[i].trim().match(/^[Bb]y\s+(\p{Lu}[^!?]*?)\.?$/u);
-      if (m && m[1].split(/\s+/).length <= 5) {
-        author = m[1];
-        lines.splice(i, 1);
-        text = lines.join("\n");
-        break;
-      }
-    }
+  // A title page's "by X" (or "BY" over "X") with every word of X capitalised, so "By the time..."
+  // isn't one. An all-caps name is title-cased.
+  const head = text.split("\n", 40).join("\n");
+  const by = author
+    ? null
+    : head.match(
+        /^[ \t]*[Bb][Yy](?:[ \t]+|[ \t]*\n\s*)(\p{Lu}\S*(?:[ \t]+\p{Lu}\S*){0,4})[ \t]*$/mu,
+      );
+  if (by) {
+    author = by[1].replace(/\.$/, "");
+    if (author === author.toUpperCase())
+      author = author.toLowerCase().replace(/(^|[\s.])\p{L}/gu, (c) => c.toUpperCase());
+    text = text.slice(0, by.index) + text.slice(by.index! + by[0].length);
   }
   return { text: text.trim(), title, author };
 }
@@ -154,7 +158,7 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
     pieces = split[0].trim() ? [piece(work, split[0])] : [];
     for (let i = 1; i < split.length; i += 2) {
       const name = split[i];
-      const voice = name.replace(/\s*\d+$/, "") || name;
+      const voice = name.replace(/\s+\d+$/, "");
       const m = matchAuthor(voice, ctx);
       pieces.push(
         piece(
