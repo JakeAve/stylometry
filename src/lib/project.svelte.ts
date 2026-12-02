@@ -601,10 +601,14 @@ export class ProjectState {
     this.review = { collected, items, on, split: true, remember: true, rows: {}, voices };
   }
 
+  setReview = (patch: Partial<Pick<Review, "rows" | "voices" | "remember">>) => {
+    if (this.review) this.review = { ...this.review, ...patch };
+  };
+
   setReviewSplit = (split: boolean) => {
     if (!this.review) return;
-    this.review.items = readAll(this.review.collected, this.#context(split));
-    this.review.split = split;
+    const items = readAll(this.review.collected, this.#context(split));
+    this.review = { ...this.review, items, split };
   };
 
   // The review's files as they will be added.

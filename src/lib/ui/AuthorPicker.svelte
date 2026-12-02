@@ -9,6 +9,7 @@
     oncancel,
     placeholder = "Author",
     up = false,
+    extra = [],
   }: {
     authors: string[];
     value?: string;
@@ -19,6 +20,8 @@
     placeholder?: string;
     // Opens the list above the field, for a field at the bottom of the screen.
     up?: boolean;
+    // Choices after "No author" that aren't an author ("Leave out"); picking one runs it.
+    extra?: { label: string; run: () => void }[];
   } = $props();
 
   const id = $props.id();
@@ -33,9 +36,11 @@
   const options = $derived.by(() => {
     const t = typed.trim();
     const q = t.toLowerCase();
-    const out = authors.filter((a) => a.toLowerCase().includes(q)).map((a) => ({ label: a, a }));
+    const out: { label: string; a: string; run?: () => void }[] = authors
+      .filter((a) => a.toLowerCase().includes(q))
+      .map((a) => ({ label: a, a }));
     if (t && !authors.includes(t)) out.push({ label: `+ New author “${t}”`, a: t });
-    out.push({ label: "No author", a: "" });
+    out.push({ label: "No author", a: "" }, ...extra.map((e) => ({ ...e, a: "" })));
     return out;
   });
 
@@ -46,11 +51,12 @@
     open = true;
   });
 
-  const pick = (a: string) => {
+  const pick = (o: (typeof options)[number]) => {
     open = false;
     moved = false;
     typed = "";
-    onpick(a);
+    if (o.run) o.run();
+    else onpick(o.a);
   };
 </script>
 
@@ -91,7 +97,7 @@
       } else if (ev.key === "Enter") {
         ev.preventDefault();
         if (!typed.trim() && !moved) return;
-        pick(options[Math.min(active, options.length - 1)].a);
+        pick(options[Math.min(active, options.length - 1)]);
       } else if (ev.key === "Escape") {
         ev.preventDefault();
         input?.blur();
@@ -109,7 +115,7 @@
           class:none={!o.a}
           onmousedown={(ev) => {
             ev.preventDefault(); // keep focus, so blur doesn't cancel first
-            pick(o.a);
+            pick(o);
           }}
         >
           {o.label}

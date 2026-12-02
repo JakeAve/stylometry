@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ProjectState } from "../project.svelte";
+  import ReviewPanel from "../texts/ReviewPanel.svelte";
   import TextsTable from "../texts/TextsTable.svelte";
 
   let { p }: { p: ProjectState } = $props();
@@ -45,7 +46,8 @@
   onkeydown={(ev) => {
     if (p.taken || !(ev.metaKey || ev.ctrlKey) || ev.key.toLowerCase() !== "a") return;
     const t = ev.target as Element;
-    if (!t.closest?.("#texts") || t.closest("input:not([type=checkbox]), textarea, select")) return;
+    if (!t.closest?.("#texts") || t.closest(".review, input:not([type=checkbox]), textarea, select"))
+      return;
     ev.preventDefault();
     p.pickAll();
   }}
@@ -75,6 +77,9 @@
       {/each}
     </div>
   </div>
+  {#if p.review}
+    <ReviewPanel {p} r={p.review} />
+  {/if}
   {#if p.samples.length}
     <TextsTable {p} />
   {:else}
