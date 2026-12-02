@@ -30,16 +30,7 @@
     {@const words = p.measured.find((e) => e.id === current.id)?.m.words ?? 0}
     <!-- Keyed, so nothing typed or focused carries over to another text. -->
     {#key current.id}
-    <div
-      class="body"
-      role="group"
-      aria-label="Text"
-      ondragover={(ev) => ev.preventDefault()}
-      ondrop={(ev) => {
-        ev.preventDefault();
-        void p.load(ev.dataTransfer?.files);
-      }}
-    >
+    <div class="body" role="group" aria-label="Text">
       <div class="head">
         {#if p.swatch(current)}<Swatch color={p.swatch(current)} />{/if}
         <input class="name" aria-label="Name" bind:value={current.name} autocomplete="off" />
@@ -57,7 +48,7 @@
         bind:value={current.text}
         spellcheck="false"
         autocomplete="off"
-        placeholder="Paste a text of 100 words or more, or drop .txt files here."
+        placeholder="Paste or type a text of 100 words or more."
       ></textarea>
       <p class="hint status">
         <span class="count">

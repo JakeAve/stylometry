@@ -1,4 +1,5 @@
 import { chunkText } from "./attribution";
+import type { Collected } from "./files";
 import { clean, isWord, rawTokens } from "./text";
 
 // Where the file's author came from: "markers" when a `--- Name` line named a project author.
@@ -48,7 +49,8 @@ export function stripHeader(raw: string): { text: string; title?: string; author
       .replace(/^(["'])(.*)\1$/, "$2");
 
   const start = text.match(/^\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG.*$/im);
-  if (start) {
+  // After a `--- Name` line, a header belongs to one piece of a joined file, not to the file.
+  if (start && !MARKER.test(text.slice(0, start.index))) {
     const head = text.slice(0, start.index);
     title = field(head, "Title");
     author = field(head, "Author");
@@ -135,8 +137,10 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
   let author = "";
   let found: Found = "none";
   let suggest: string | undefined;
-  const byFolder = folder ? matchAuthor(folder, ctx) : {};
-  const byName = matchAuthor(base, ctx);
+  // Folder and file names count only on an exact project author, never a remembered voice.
+  const names = { ...ctx, aliases: {} };
+  const byFolder = folder ? matchAuthor(folder, names) : {};
+  const byName = matchAuthor(base, names);
   if (headed) [author, found] = [matchAuthor(headed, ctx).author ?? headed, "header"];
   else if (byFolder.author) [author, found] = [byFolder.author, "folder"];
   else if (byName.author) [author, found] = [byName.author, "filename"];
@@ -195,4 +199,118 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
     words,
     ...(words ? {} : { skipped: "No text in this file" }),
   };
+}
+
+const fileName = (path: string) => path.split("/").at(-1) ?? path;
+
+// Every collected file read; files that couldn't be opened come back skipped with the reason.
+export const readAll = (collected: Collected[], ctx: Context): Incoming[] =>
+  collected.map((c) =>
+    c.text === undefined
+      ? {
+          file: c.path,
+          work: fileName(c.path).replace(/\.[^.]+$/, ""),
+          author: "",
+          found: "none",
+          voices: [],
+          pieces: [],
+          whole: "",
+          words: 0,
+          skipped: c.skipped ?? "Couldn't open this",
+        }
+      : readText(c.path, c.text, ctx),
+  );
+
+// Where a `--- Name` voice goes: to an author, as a work by the file's author, or nowhere.
+export type VoiceTo = { author: string } | "work" | "out";
+// A file on its way in, with what the review chose for it.
+export type Adding = Incoming & { on?: boolean; out?: boolean; map?: Record<string, VoiceTo> };
+export type ReviewRow = { author?: string; on?: boolean; out?: boolean };
+
+// Read files with the review's choices: each file's row, and where each voice goes. A file with
+// one voice shows no voice table, so its row's author is that voice's author too.
+export const applyReview = (
+  items: Incoming[],
+  rows: Record<string, ReviewRow>,
+  voices: Record<string, VoiceTo>,
+  on: boolean,
+): Adding[] =>
+  items.map((it) => {
+    const row = rows[it.file] ?? {};
+    const solo = it.voices.length === 1 ? voices[it.voices[0]] : undefined;
+    const author = row.author ?? (typeof solo === "object" ? solo.author : it.author);
+    return {
+      ...it,
+      author,
+      on: row.on ?? on,
+      out: row.out,
+      map: solo ? { [it.voices[0]]: typeof solo === "object" ? { author } : solo } : voices,
+    };
+  });
+
+export type Plan = {
+  pieces: { name: string; work: string; author: string; text: string; on: boolean }[];
+  dupes: number;
+  unreadable: string[];
+  split: boolean;
+};
+
+// The texts adding these files makes. `author` (even "") overrides every piece's; a text already
+// in `existing` or earlier in the batch is counted as a duplicate instead.
+export function planAdd(
+  items: Adding[],
+  existing: Set<string>,
+  opts: { author?: string; on?: boolean } = {},
+): Plan {
+  const seen = new Set(existing);
+  const plan: Plan = { pieces: [], dupes: 0, unreadable: [], split: false };
+  for (const it of items) {
+    if (it.skipped) plan.unreadable.push(fileName(it.file));
+    if (it.skipped || it.out) continue;
+    const chunked = !it.voices.length && it.pieces.length > 1;
+    for (const p of it.pieces) {
+      const to = p.voice ? it.map?.[p.voice] : undefined;
+      if (to === "out") continue;
+      const fp = fingerprint(p.text);
+      if (seen.has(fp)) {
+        plan.dupes++;
+        continue;
+      }
+      seen.add(fp);
+      plan.split ||= chunked;
+      const mapped = typeof to === "object";
+      plan.pieces.push({
+        name: p.name,
+        work: mapped ? it.work : to === "work" ? p.voice! : p.work,
+        author: opts.author ?? (mapped ? to.author : p.voice && !to ? p.author : it.author),
+        text: p.text,
+        on: it.on ?? opts.on ?? true,
+      });
+    }
+  }
+  return plan;
+}
+
+const plural = (n: number, one: string) => `${n.toLocaleString()} ${one}${n === 1 ? "" : "s"}`;
+const list = (a: string[]) =>
+  a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
+
+// The toast after an add: "Added 3 works to Thompson, split into 89 texts of about 2,000 words."
+export function addMessage({ pieces, dupes, unreadable, split }: Plan, to?: string): string {
+  const n = pieces.length;
+  const works = new Set(pieces.map((p) => `${p.author}\n${p.work}`)).size;
+  const at = to === undefined ? "" : ` to ${to || "No author"}`;
+  const out = [
+    !n
+      ? "Nothing added."
+      : n === works
+        ? `Added ${plural(n, "text")}${at}.`
+        : `Added ${plural(works, "work")}${at}, ${split ? `split into ${plural(n, "text")} of about 2,000 words` : plural(n, "text")}.`,
+  ];
+  if (dupes) out.push(`${dupes.toLocaleString()} skipped, already in this project.`);
+  if (unreadable.length)
+    out.push(
+      `${unreadable.length > 3 ? `${unreadable.length} files` : list(unreadable)} can't be read.`,
+    );
+  return out.join(" ");
 }

@@ -38,6 +38,14 @@ async function decode(file: File): Promise<string> {
   }
 }
 
+// A second file at a path already taken (two dropped folders of one name) becomes "01 (2).txt".
+export function uniquePath(path: string, taken: Set<string>): string {
+  let out = path;
+  for (let n = 2; taken.has(out); n++) out = path.replace(/(\.[^./]+)?$/, ` (${n})$1`);
+  taken.add(out);
+  return out;
+}
+
 // Flattens a drop or a picker's files into readable texts with their paths in the drop.
 export async function collectFiles(
   from: DataTransfer | FileList | File[],
@@ -60,7 +68,9 @@ export async function collectFiles(
   }
 
   const out: Collected[] = [];
+  const taken = new Set<string>();
   for (const [i, f] of found.entries()) {
+    f.path = uniquePath(f.path, taken);
     const ext = f.path.match(/\.([^./]+)$/)?.[1].toLowerCase();
     if (!f.file) out.push({ path: f.path, skipped: f.skipped });
     else if (ext === "txt" || ext === "md") out.push({ path: f.path, text: await decode(f.file) });

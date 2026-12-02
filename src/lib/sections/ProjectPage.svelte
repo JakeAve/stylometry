@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ProjectState } from "../project.svelte";
+  import DropOverlay from "../texts/DropOverlay.svelte";
   import SampleDrawer from "../texts/SampleDrawer.svelte";
   import SelectionBar from "../texts/SelectionBar.svelte";
   import Toast from "../ui/Toast.svelte";
@@ -73,9 +74,10 @@
     {/if}
   </main>
   <SampleDrawer {p} />
+  <DropOverlay {p} />
   <div class="dock" inert={p.taken}>
     <Toast toast={p.toast} />
-    {#if p.picked.length && !p.taken}
+    {#if p.picked.length && !p.taken && !p.review}
       <SelectionBar
         count={p.picked.length}
         authors={p.authors}

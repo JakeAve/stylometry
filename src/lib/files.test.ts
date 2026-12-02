@@ -54,3 +54,10 @@ it("flattens folders, decodes Latin-1, ignores dotfiles and skips what it can't 
     { path: "a.md", text: "A." },
   ]);
 });
+
+it("keeps two dropped folders of one name apart", async () => {
+  const load = (body: string) =>
+    dirEntry("/load", [fileEntry("/load/01.txt", file("01.txt", body))]);
+  const drop = { items: [item(load("First.")), item(load("Second."))] } as unknown as DataTransfer;
+  expect((await collectFiles(drop)).map((c) => c.path)).toEqual(["load/01.txt", "load/01 (2).txt"]);
+});

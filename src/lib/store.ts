@@ -21,6 +21,8 @@ export type Project = {
   // null: the radar follows defaultKeys; an array: the user's selection after their first edit.
   radar: Entry[] | null;
   hidden: string[];
+  // `--- Name` → author matches remembered from the review.
+  aliases?: Record<string, string>;
 };
 
 const STORE = "projects";
