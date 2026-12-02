@@ -27,7 +27,8 @@
   onkeydowncapture={(ev) => {
     const t = ev.target as Element;
     if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.defaultPrevented) return;
-    if (t.closest?.("input:not([type=checkbox]), textarea, select, [contenteditable]")) return;
+    if (t.closest?.("input:not([type=checkbox]), textarea, select, [contenteditable], [popover]"))
+      return;
     const action = actions.find((a) => a.key?.toLowerCase() === ev.key.toLowerCase());
     if (ev.key === "Escape") onclear();
     else if (ev.key.toLowerCase() === "a") picker?.focus();

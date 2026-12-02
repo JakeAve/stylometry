@@ -71,6 +71,7 @@
   --chart-halo: 3px;
   --chart-dash: 0.375rem 0.25rem;
   --chart-fill-opacity: 0.12;
+  --dim-opacity: 0.3;
   /* Most fill all radar shapes may add up to, so overlap stays readable as the count grows. */
   --chart-fill-total: 0.4;
 

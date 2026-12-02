@@ -4,6 +4,7 @@
   import { AUTHOR_WORDS, CONFIDENT_WORDS, MIN_WORDS, type ProjectState } from "../project.svelte";
   import AuthorPicker from "../ui/AuthorPicker.svelte";
   import Swatch from "../ui/Swatch.svelte";
+  import ColorPicker from "../ui/ColorPicker.svelte";
   import Switch from "../ui/Switch.svelte";
 
   // Author › work › text. The box on the left selects; the switch on the right takes texts in or
@@ -248,7 +249,15 @@
               <span class="group-name">
                 {@render chevron(`a:${g.author}`, label)}
                 {#if g.author}
-                  <Swatch color={p.colorOf(g.author)} />
+                  <ColorPicker
+                    color={p.colorOf(g.author)}
+                    label={g.author}
+                    current={p.seriesOf(g.author)}
+                    holders={p.holders}
+                    picked={p.colors[g.author] !== undefined}
+                    onpick={(i) => p.pickColor(g.author, i)}
+                    onreset={p.colorsPicked ? p.resetColors : undefined}
+                  />
                   <input
                     class="rename"
                     value={g.author}

@@ -191,8 +191,14 @@ its own floors (100 words to plot, 500 for confidence).
 ## Marks: encoding and states
 
 - **Colour = group (author/voice).** One `colorOf(author)` for the whole app,
-  stable in project order, from `--series-1..10`. Never compute colours inside
-  a chart.
+  from `--series-1..10`. Automatic: authors by words, most first, take the
+  series of their rank; past ten, grey. The author's swatch in the texts table
+  opens a palette to pick another colour or **No colour**. Colours other
+  authors hold are dimmed; picking one asks inline ("Nephi has this colour.
+  Remove Nephi's colour and give it to Mormon?"), since that author loses
+  theirs. A pick moves no other author: the rest keep their rank's series when
+  it's free and only a freed series goes to the next author without one.
+  Never compute colours inside a chart.
 - **Shape/fill = role.** Known text: filled. Text under test (no author):
   hollow ring in ink. Held-out text that lands with another group: filled in
   its own colour with an ink outline. A group that makes a result
@@ -280,7 +286,8 @@ hundreds of texts:
 - **Undo, not confirm.** Every change (set aside, relabel, rename, remove,
   a drop or review add, a paste, split) acts at once and is one undo step, named in a toast
   with **Undo**; ⌘Z / ⇧⌘Z outside fields. Undo restores only the texts the
-  step changed, so typing done meanwhile survives. Nothing asks first.
+  step changed, so typing done meanwhile survives. Nothing asks first,
+  except taking another author's colour (see Marks), which is still undoable.
 - Click a row focuses it (same focus as charts); Edit, double-click or Enter
   opens the drawer. Double-click alone is too hidden to be the only way in.
 - **Files drop anywhere on the page, any time.** Dragging files over the page
