@@ -1,0 +1,194 @@
+import { chunkText } from "./attribution";
+import { clean, isWord, rawTokens } from "./text";
+
+// Where the file's author came from: "markers" when a `--- Name` line named a project author.
+export type Found = "markers" | "header" | "folder" | "filename" | "none";
+export type Piece = {
+  name: string;
+  work: string;
+  author: string;
+  suggest?: string;
+  voice?: string;
+  text: string;
+  words: number;
+  duplicate?: boolean;
+};
+export type Incoming = {
+  file: string;
+  work: string;
+  author: string;
+  found: Found;
+  suggest?: string;
+  voices: string[];
+  pieces: Piece[];
+  whole: string;
+  words: number;
+  skipped?: string;
+};
+export type Context = {
+  authors: string[];
+  aliases: Record<string, string>;
+  existing: Set<string>;
+  split: boolean;
+};
+
+const MARKER = /^---[ \t]+(\S.*?)[ \t]*$/m;
+
+// Counted as the table counts them.
+const countWords = (text: string) => rawTokens(clean(text).text).filter(isWord).length;
+
+export function stripHeader(raw: string): { text: string; title?: string; author?: string } {
+  let text = raw.replace(/\r\n?/g, "\n");
+  let title: string | undefined;
+  let author: string | undefined;
+  const field = (src: string, key: string) =>
+    src
+      .match(new RegExp(`^${key}:[ \\t]*(.+)$`, "im"))?.[1]
+      .trim()
+      .replace(/^(["'])(.*)\1$/, "$2");
+
+  const start = text.match(/^\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG.*$/im);
+  if (start) {
+    const head = text.slice(0, start.index);
+    title = field(head, "Title");
+    author = field(head, "Author");
+    text = text.slice(start.index! + start[0].length);
+    const end = text.search(/^\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG/im);
+    if (end >= 0) text = text.slice(0, end);
+  }
+
+  const front = text.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
+  if (front) {
+    title ??= field(front[1], "title");
+    author ??= field(front[1], "author");
+    text = text.slice(front[0].length);
+  }
+
+  // "by X" on a short line among the first few, X capitalised ("By the time..." isn't one).
+  if (!author) {
+    const lines = text.split("\n");
+    const top = lines.findIndex((l) => l.trim());
+    for (let i = Math.max(top, 0); i < Math.min(lines.length, top + 6); i++) {
+      const m = lines[i].trim().match(/^[Bb]y\s+(\p{Lu}[^!?]*?)\.?$/u);
+      if (m && m[1].split(/\s+/).length <= 5) {
+        author = m[1];
+        lines.splice(i, 1);
+        text = lines.join("\n");
+        break;
+      }
+    }
+  }
+  return { text: text.trim(), title, author };
+}
+
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+// Exact (case-insensitive, or a remembered alias) sets the author; a shared surname or a close
+// spelling is only a suggestion ("Alma the Younger" → "Alma", "Baum" → "L. Frank Baum").
+export function matchAuthor(
+  name: string,
+  ctx: Pick<Context, "authors" | "aliases">,
+): { author?: string; suggest?: string } {
+  const n = name.trim().toLowerCase();
+  if (!n) return {};
+  const alias = Object.entries(ctx.aliases).find(([k]) => k.toLowerCase() === n);
+  if (alias) return { author: alias[1] };
+  const exact = ctx.authors.find((a) => a.toLowerCase() === n);
+  if (exact) return { author: exact };
+  const words = (s: string) => s.toLowerCase().split(/\s+/);
+  const nw = words(n);
+  const suggest = ctx.authors.find((a) => {
+    const aw = words(a);
+    return aw.includes(nw.at(-1)!) || nw.includes(aw.at(-1)!) || distance(n, a.toLowerCase()) <= 2;
+  });
+  return suggest ? { suggest } : {};
+}
+
+// FNV-1a over the whitespace-normalised text.
+export function fingerprint(text: string): string {
+  const s = text.trim().replace(/\s+/g, " ");
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16);
+}
+
+export function readText(path: string, raw: string, ctx: Context): Incoming {
+  const parts = path.split("/").filter(Boolean);
+  const base = (parts.at(-1) ?? path).replace(/\.[^.]+$/, "");
+  const folder = parts.at(-2);
+  const { text, title, author: headed } = stripHeader(raw);
+  const work = title || base;
+
+  let author = "";
+  let found: Found = "none";
+  let suggest: string | undefined;
+  const byFolder = folder ? matchAuthor(folder, ctx) : {};
+  const byName = matchAuthor(base, ctx);
+  if (headed) [author, found] = [matchAuthor(headed, ctx).author ?? headed, "header"];
+  else if (byFolder.author) [author, found] = [byFolder.author, "folder"];
+  else if (byName.author) [author, found] = [byName.author, "filename"];
+  else if (folder) suggest = byFolder.suggest ?? folder;
+
+  const piece = (name: string, body: string, extra: Partial<Piece> = {}): Piece => ({
+    name,
+    work,
+    author,
+    text: body.trim(),
+    words: countWords(body),
+    ...extra,
+  });
+
+  let pieces: Piece[];
+  const split = text.split(MARKER);
+  if (split.length > 1) {
+    // Text before the first marker is kept as a piece of its own, named after the work.
+    pieces = split[0].trim() ? [piece(work, split[0])] : [];
+    for (let i = 1; i < split.length; i += 2) {
+      const name = split[i];
+      const voice = name.replace(/\s*\d+$/, "") || name;
+      const m = matchAuthor(voice, ctx);
+      pieces.push(
+        piece(
+          name,
+          split[i + 1],
+          m.author ? { author: m.author, voice } : { work: voice, voice, suggest: m.suggest },
+        ),
+      );
+      if (m.author) found = "markers";
+    }
+  } else {
+    const words = countWords(text);
+    pieces =
+      ctx.split && words >= 4000
+        ? chunkText(text, Math.round(words / 2000)).map((t, k) =>
+            piece(`${work} ${String(k + 1).padStart(2, "0")}`, t),
+          )
+        : [piece(work, text)];
+  }
+  pieces = pieces.filter((p) => p.text);
+  for (const p of pieces) if (ctx.existing.has(fingerprint(p.text))) p.duplicate = true;
+
+  const voices = [...new Set(pieces.flatMap((p) => (p.voice ? [p.voice] : [])))];
+  const words = pieces.reduce((n, p) => n + p.words, 0);
+  return {
+    file: path,
+    work,
+    author,
+    found,
+    suggest,
+    voices,
+    pieces,
+    whole: text,
+    words,
+    ...(words ? {} : { skipped: "No text in this file" }),
+  };
+}
