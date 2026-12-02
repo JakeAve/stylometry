@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ProjectState } from "../project.svelte";
   import SampleDrawer from "../texts/SampleDrawer.svelte";
+  import Toast from "../ui/Toast.svelte";
   import ComparingSection from "./ComparingSection.svelte";
   import EachTextSection from "./EachTextSection.svelte";
   import ProjectHeader from "./ProjectHeader.svelte";
@@ -18,7 +19,21 @@
     if (p.loaded && p.charts && location.hash)
       document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   });
+
+  // Keys typed into a field are the field's own (the drawer's text keeps its native undo).
+  const typing = (t: EventTarget | null) =>
+    t instanceof Element && !!t.closest("input, textarea, select, [contenteditable]");
 </script>
+
+<svelte:window
+  onkeydown={(ev) => {
+    if (p.taken || !p.loaded || typing(ev.target)) return;
+    if (!(ev.metaKey || ev.ctrlKey) || ev.altKey || ev.key.toLowerCase() !== "z") return;
+    ev.preventDefault();
+    if (ev.shiftKey) p.redo();
+    else p.undo();
+  }}
+/>
 
 <svelte:head>
   <title
@@ -54,6 +69,9 @@
     {/if}
   </main>
   <SampleDrawer {p} />
+  <div class="dock" inert={p.taken}>
+    <Toast toast={p.toast} />
+  </div>
 {/if}
 
 <style>
@@ -72,6 +90,23 @@
     padding: var(--space-2) var(--space-3);
     border: var(--border-width) solid var(--color-accent);
     border-radius: var(--radius-md);
+  }
+
+  /* Toasts and the selection bar float at the bottom of the viewport, stacked. */
+  .dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: var(--space-4);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    pointer-events: none;
+  }
+
+  .dock > :global(*) {
+    pointer-events: auto;
   }
 
   .banner button {

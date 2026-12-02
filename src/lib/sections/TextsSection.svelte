@@ -8,7 +8,6 @@
   const COLUMNS = [
     ["radar", "Radar"],
     ["name", "Name"],
-    ["author", "Author"],
     ["words", "Words"],
   ] as const;
 </script>
@@ -30,10 +29,11 @@
               aria-label="Analyse all"
               checked={p.samples.length > 0 && p.samples.every((s) => s.on)}
               indeterminate={p.samples.some((s) => s.on) && !p.samples.every((s) => s.on)}
-              onchange={(ev) => {
-                const on = ev.currentTarget.checked;
-                for (const s of p.samples) s.on = on;
-              }}
+              onchange={(ev) =>
+                p.setOn(
+                  p.samples.map((s) => s.id),
+                  ev.currentTarget.checked,
+                )}
             />Analyse
             </label>
           </th>
@@ -56,12 +56,12 @@
           <th scope="col" aria-label="Actions"></th>
         </tr>
       </thead>
-      {#each p.groups as g (g.author)}
-        {@const n = g.rows.filter((r) => r.e.on).length}
+      {#each p.groups.map((g) => ({ author: g.author, rows: g.works.flatMap((w) => w.rows) })) as g (g.author)}
+        {@const n = g.rows.filter((r) => r.s.on).length}
         {@const label = g.author || "unknown"}
-        {@const words = g.rows.reduce((t, r) => t + (r.e.on ? r.e.m.words : 0), 0)}
+        {@const words = g.rows.reduce((t, r) => t + (r.s.on ? r.e.m.words : 0), 0)}
         <tbody>
-          {#if p.groups.length > 1}
+          {#if true}
             <tr class="group">
               <td>
                 <input
@@ -69,20 +69,21 @@
                   aria-label="Analyse all by {label}"
                   checked={n === g.rows.length}
                   indeterminate={n > 0 && n < g.rows.length}
-                  onchange={(ev) => {
-                    const on = ev.currentTarget.checked;
-                    for (const r of g.rows) r.s.on = on;
-                  }}
+                  onchange={(ev) =>
+                    p.setOn(
+                      g.rows.map((r) => r.s.id),
+                      ev.currentTarget.checked,
+                    )}
                 />
               </td>
               <th scope="rowgroup" colspan="5">
                 <button
                   type="button"
                   class="link"
-                  aria-expanded={p.isOpen(g)}
-                  onclick={() => p.toggleGroup(g.author)}
+                  aria-expanded={p.isOpen(`a:${g.author}`)}
+                  onclick={() => p.toggleOpen(`a:${g.author}`)}
                 >
-                  <span class="arrow" aria-hidden="true">{p.isOpen(g) ? "▾" : "▸"}</span>{label}
+                  <span class="arrow" aria-hidden="true">{p.isOpen(`a:${g.author}`) ? "▾" : "▸"}</span>{label}
                 </button>
                 <span class="unit">
                   {n} of {g.rows.length} analysed · {g.author
@@ -92,10 +93,10 @@
               </th>
             </tr>
           {/if}
-          {#each p.isOpen(g) ? g.rows : [] as { e } (e.id)}
+          {#each p.isOpen(`a:${g.author}`) ? g.rows : [] as { e, s } (e.id)}
             {@const plotted = p.slotOf(`s:${e.id}`) > 0}
             {@const swatch = p.swatch(e)}
-            <tr class:selected={e.id === p.selId} class:off={!e.on} onclick={() => (p.selId = e.id)}
+            <tr class:selected={e.id === p.selId} class:off={!s.on} onclick={() => (p.selId = e.id)}
               ondblclick={(ev) => {
                 if (!(ev.target as Element).closest("input, button:not(.link)")) p.openDrawer(e.id);
               }}
@@ -104,10 +105,10 @@
                 <input
                   type="checkbox"
                   aria-label="Analyse {e.name}"
-                  checked={e.on}
+                  checked={s.on}
                   onclick={(ev) => {
                     ev.stopPropagation();
-                    p.tick(e.id, ev.currentTarget.checked, ev.shiftKey);
+                    p.setOn([e.id], ev.currentTarget.checked);
                   }}
                 />
               </td>

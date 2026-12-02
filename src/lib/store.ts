@@ -6,6 +6,8 @@ export type StoredSample = {
   id: number;
   name: string;
   author: string;
+  // The source the text came from; texts split from one file share it.
+  work: string;
   text: string;
   on: boolean;
 };
