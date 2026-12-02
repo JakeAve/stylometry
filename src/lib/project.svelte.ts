@@ -434,7 +434,7 @@ export class ProjectState {
     this.groups.flatMap((g) =>
       this.isOpen(`a:${g.author}`)
         ? g.works.flatMap((w) =>
-            w.rows.length < 2 || this.isOpen(`w:${g.author}/${w.work}`)
+            w.rows.length < 2 || g.works.length < 2 || this.isOpen(`w:${g.author}/${w.work}`)
               ? w.rows.filter((r) => this.inView(r.s)).map((r) => r.s.id)
               : [],
           )

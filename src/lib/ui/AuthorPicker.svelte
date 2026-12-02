@@ -38,6 +38,11 @@
   });
 
   export const focus = () => input?.focus();
+  $effect(() => {
+    if (!autofocus || !input) return;
+    input.focus();
+    open = true;
+  });
 
   const pick = (a: string) => {
     open = false;
@@ -47,12 +52,10 @@
 </script>
 
 <span class="picker" class:up>
-  <!-- svelte-ignore a11y_autofocus -->
   <input
     bind:this={input}
     bind:value={typed}
     {placeholder}
-    {autofocus}
     aria-label={placeholder}
     role="combobox"
     aria-expanded={open}

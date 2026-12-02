@@ -6,7 +6,7 @@
   import Switch from "../ui/Switch.svelte";
 
   // Author › work › text. The box on the left selects; the switch on the right takes texts in or
-  // out of the analysis. A work of one text shows only its text row.
+  // out of the analysis. A work of one text, or an author's only work, shows no work row.
   let { p }: { p: ProjectState } = $props();
 
   type Row = ProjectState["groups"][number]["works"][number]["rows"][number];
@@ -20,6 +20,8 @@
   );
   // The text whose author cell is being edited.
   let editing = $state<number | null>(null);
+  // Its list opens upward in the lower half of the scrolling list, so the list doesn't clip it.
+  let editUp = $state(false);
 
   const switchOf = (rows: Row[]) => {
     const n = rows.filter((r) => r.s.on).length;
@@ -81,7 +83,12 @@
     class:selected={e.id === p.selId}
     class:picked={p.isPicked(e.id)}
     class:off={!s.on}
-    onclick={() => (p.selId = e.id)}
+    onclick={(ev) => {
+      p.selId = e.id;
+      // Focus moves to the row, so Space and ⌘A act on the list.
+      if (!(ev.target as Element).closest("input, button"))
+        ev.currentTarget.querySelector<HTMLElement>("th button")?.focus({ preventScroll: true });
+    }}
     ondblclick={(ev) => {
       if (!(ev.target as Element).closest("input, button:not(.link)")) p.openDrawer(e.id);
     }}
@@ -94,6 +101,7 @@
         onclick={(ev) => {
           ev.stopPropagation();
           p.pick(e.id, ev.shiftKey ? "range" : "toggle");
+          ev.currentTarget.checked = p.isPicked(e.id);
         }}
       />
     </td>
@@ -136,6 +144,7 @@
           authors={p.authors}
           value={author}
           autofocus
+          up={editUp}
           onpick={(a) => {
             editing = null;
             p.relabel([e.id], a);
@@ -149,6 +158,8 @@
           aria-label="Author of {e.name}: {author || 'none'}. Change"
           onclick={(ev) => {
             ev.stopPropagation();
+            const list = ev.currentTarget.closest(".list")!.getBoundingClientRect();
+            editUp = ev.currentTarget.getBoundingClientRect().top > list.top + list.height / 2;
             editing = e.id;
           }}>{author || "—"}</button
         >
@@ -204,7 +215,11 @@
       {@const st = switchOf(all)}
       {#if shown.length}
         <tbody>
-          <tr class="author" class:off={st === false}>
+          <tr
+            class="author"
+            class:off={st === false}
+            onclick={() => p.toggleOpen(`a:${g.author}`)}
+          >
             <td class="box">{@render selectBox(shown, `all by ${label}`)}</td>
             <th scope="rowgroup" colspan="3">
               <span class="group-name">
@@ -263,13 +278,13 @@
           {#if p.isOpen(`a:${g.author}`)}
             {#each g.works as w (w.work)}
               {@const rows = w.rows.filter((r) => p.inView(r.s))}
-              {#if w.rows.length < 2}
+              {#if w.rows.length < 2 || g.works.length < 2}
                 {#each rows as r (r.e.id)}{@render textRow(r, false)}{/each}
               {:else if rows.length}
                 {@const wkey = `w:${g.author}/${w.work}`}
                 {@const ws = switchOf(w.rows)}
                 {@const won = w.rows.filter((r) => r.s.on).length}
-                <tr class="work" class:off={ws === false}>
+                <tr class="work" class:off={ws === false} onclick={() => p.toggleOpen(wkey)}>
                   <td class="box">{@render selectBox(rows, w.work)}</td>
                   <th scope="row" colspan="3">
                     <span class="group-name nested">
@@ -347,6 +362,7 @@
 
   tr.author,
   tr.work {
+    cursor: pointer;
     background: var(--color-surface);
   }
 
