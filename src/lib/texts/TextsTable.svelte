@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { CAP } from "../entries";
   import { AUTHOR_WORDS, CONFIDENT_WORDS, MIN_WORDS, type ProjectState } from "../project.svelte";
   import AuthorPicker from "../ui/AuthorPicker.svelte";
@@ -23,11 +24,18 @@
   // Its list opens upward in the lower half of the scrolling list, so the list doesn't clip it.
   let editUp = $state(false);
   // A pasted text opens its author cell for typing.
+  let list = $state<HTMLElement>();
   $effect(() => {
-    if (p.editAuthorId === null) return;
-    editing = p.editAuthorId;
-    editUp = false;
+    const id = p.editAuthorId;
+    if (id === null || !list) return;
     p.editAuthorId = null;
+    void tick().then(() => {
+      const row = list?.querySelector(`tr[data-id="${id}"]`);
+      if (!row || !list) return;
+      const box = list.getBoundingClientRect();
+      editUp = row.getBoundingClientRect().top > box.top + box.height / 2;
+      editing = id;
+    });
   });
   // The latest add, tinted until the next change.
   const fresh = $derived(new Set(p.fresh));
@@ -94,6 +102,7 @@
     class:picked={p.isPicked(e.id)}
     class:off={!s.on}
     class:new={fresh.has(e.id)}
+    data-id={e.id}
     onclick={(ev) => {
       p.selId = e.id;
       // Focus moves to the row, so Space and ⌘A act on the list.
@@ -201,7 +210,7 @@
   </tr>
 {/snippet}
 
-<div class="scroll list">
+<div class="scroll list" bind:this={list}>
   <table class="samples">
     <caption>
       Switch a text off to set it aside: it keeps its author and stays here, but no analysis uses it.

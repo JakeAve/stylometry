@@ -76,8 +76,7 @@
   // The cell whose picker is open: `f:<file>` or `v:<voice>`.
   let editing = $state<string | null>(null);
   const noAuthor = $derived(
-    items.filter((it) => !it.skipped && !it.out && !it.author && planAdd([it], existing).pieces.length)
-      .length,
+    items.filter((it) => planAdd([it], existing).pieces.some((x) => !x.author)).length,
   );
 
   const voiceRows = (it: Adding) =>
@@ -332,7 +331,7 @@
       <input type="checkbox" checked={r.split} onchange={(ev) => p.setReviewSplit(ev.currentTarget.checked)} />
       Split long files into ~2,000-word texts
     </label>
-    {#if Object.keys(r.voices).length}
+    {#if r.items.some((it) => it.voices.length > 1)}
       <label>
         <input
           type="checkbox"

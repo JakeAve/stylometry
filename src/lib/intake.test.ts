@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   addMessage,
+  applyReview,
   fingerprint,
   matchAuthor,
   planAdd,
@@ -163,6 +164,21 @@ describe("planAdd", () => {
     expect(addMessage(plan, "Thompson")).toBe(
       "Added 2 texts to Thompson. 2 skipped, already in this project. cover.pdf can't be read.",
     );
+  });
+
+  it("gives a one-voice file's texts the author its row picks", () => {
+    const alma = readText(
+      "alma.txt",
+      "--- Alma 01\nI did go.\n--- Alma 02\nAnd so.",
+      ctx(["Alma"]),
+    );
+    const pick = (author?: string) =>
+      planAdd(
+        applyReview([alma], { "alma.txt": { author } }, { Alma: { author: "Alma" } }, true),
+        new Set(),
+      ).pieces.map((p) => p.author);
+    expect(pick()).toEqual(["Alma", "Alma"]);
+    expect(pick("Nephi")).toEqual(["Nephi", "Nephi"]);
   });
 
   it("applies the review's voice matches, file author and set aside", () => {

@@ -37,7 +37,7 @@
   onpaste={(ev) => {
     if (p.taken || !p.loaded) return;
     const t = ev.target as Element;
-    if (t.closest?.("input, textarea, select, [contenteditable], aside")) return;
+    if (t.closest?.("input:not([type=checkbox]), textarea, select, [contenteditable], aside")) return;
     const text = ev.clipboardData?.getData("text/plain") ?? "";
     if (!text.trim()) return;
     ev.preventDefault();

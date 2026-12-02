@@ -223,6 +223,29 @@ export const readAll = (collected: Collected[], ctx: Context): Incoming[] =>
 export type VoiceTo = { author: string } | "work" | "out";
 // A file on its way in, with what the review chose for it.
 export type Adding = Incoming & { on?: boolean; out?: boolean; map?: Record<string, VoiceTo> };
+export type ReviewRow = { author?: string; on?: boolean; out?: boolean };
+
+// Read files with the review's choices: each file's row, and where each voice goes. A file with
+// one voice shows no voice table, so its row's author is that voice's author too.
+export const applyReview = (
+  items: Incoming[],
+  rows: Record<string, ReviewRow>,
+  voices: Record<string, VoiceTo>,
+  on: boolean,
+): Adding[] =>
+  items.map((it) => {
+    const row = rows[it.file] ?? {};
+    const solo = it.voices.length === 1 ? voices[it.voices[0]] : undefined;
+    const author = row.author ?? (typeof solo === "object" ? solo.author : it.author);
+    return {
+      ...it,
+      author,
+      on: row.on ?? on,
+      out: row.out,
+      map: solo ? { [it.voices[0]]: typeof solo === "object" ? { author } : solo } : voices,
+    };
+  });
+
 export type Plan = {
   pieces: { name: string; work: string; author: string; text: string; on: boolean }[];
   dupes: number;

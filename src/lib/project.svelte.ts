@@ -24,12 +24,14 @@ import { collectFiles, type Collected } from "./files";
 import { apply, diff, History, type Step } from "./history";
 import {
   addMessage,
+  applyReview,
   fingerprint,
   matchAuthor,
   planAdd,
   readAll,
   type Adding,
   type Incoming,
+  type ReviewRow,
   type VoiceTo,
 } from "./intake";
 import { referenceWords, WORD_COUNT, zScore } from "./reference";
@@ -61,7 +63,7 @@ export type Review = {
   on: boolean;
   split: boolean;
   remember: boolean;
-  rows: Record<string, { author?: string; on?: boolean; out?: boolean }>;
+  rows: Record<string, ReviewRow>;
   voices: Record<string, VoiceTo>;
 };
 
@@ -612,17 +614,8 @@ export class ProjectState {
   };
 
   // The review's files as they will be added.
-  reviewItems = (r: Review): Adding[] =>
-    r.items.map((it) => {
-      const row = r.rows[it.file] ?? {};
-      return {
-        ...it,
-        author: row.author ?? it.author,
-        on: row.on ?? r.on,
-        out: row.out,
-        map: r.voices,
-      };
-    });
+  // The review's files as they will be added.
+  reviewItems = (r: Review): Adding[] => applyReview(r.items, r.rows, r.voices, r.on);
 
   addReview = () => {
     const r = this.review && $state.snapshot(this.review);
