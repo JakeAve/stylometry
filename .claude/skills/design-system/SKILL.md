@@ -56,7 +56,9 @@ ProjectPage
                        below it the verdict line when there is one
   SectionNav (sticky)  Texts · Each text · Comparing texts · Verdict
                        ›(sub-anchors) · focus chip
-  TextsSection         toolbar (filter, + Sample, Add files, counts) / SamplesTable
+  TextsSection         toolbar (+ Add text, Add files, All · Analysed · Set aside
+                       chips, counts) / TextsTable; files drop anywhere on the
+                       page (overlay, then a review panel above the list)
   EachTextSection      how one text writes against writing in general, from
                        1 text: Radar | Flags → Words it overuses and avoids →
                        Along the text (against its own average) → Among the
@@ -71,6 +73,7 @@ ProjectPage
   VerdictSection       only when a text has no author: Who it sits with →
                        Where each text sits → Track record by vocabulary size
 SampleDrawer           opens on demand, never permanently on the page
+SelectionBar, Toast    float at the bottom of the viewport, stacked
 HoverCard              one instance for the whole app
 ```
 
@@ -78,11 +81,11 @@ HoverCard              one instance for the whole app
 
 Each component has one concern. Three layers, imports only point down:
 
-| Layer                  | Folder                              | Knows about                                                   | Examples                                                                            |
-| ---------------------- | ----------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Pages and sections     | `src/lib/sections/`                 | the project, stores, which views exist                        | `ProjectPage`, `TextsSection`, `ComparingSection`                                   |
-| Views (charts, tables) | `src/lib/charts/`, `src/lib/texts/` | one dataset passed as props; emit through the selection store | `Radar`, `StripPlot`, `ScatterMap`, `RollingStrip`, `ConsensusTree`, `SamplesTable` |
-| Primitives             | `src/lib/ui/`                       | nothing about stylometry                                      | `ChartCard`, `HoverCard`, `ZoomPane`, `Drawer`, `Swatch`, `Chip`, `Notice`          |
+| Layer                  | Folder                              | Knows about                                                   | Examples                                                                              |
+| ---------------------- | ----------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Pages and sections     | `src/lib/sections/`                 | the project, stores, which views exist                        | `ProjectPage`, `TextsSection`, `ComparingSection`                                     |
+| Views (charts, tables) | `src/lib/charts/`, `src/lib/texts/` | one dataset passed as props; emit through the selection store | `Radar`, `StripPlot`, `ScatterMap`, `RollingStrip`, `ConsensusTree`, `TextsTable`     |
+| Primitives             | `src/lib/ui/`                       | nothing about stylometry                                      | `ChartCard`, `HoverCard`, `ZoomPane`, `Drawer`, `Swatch`, `Switch`, `Notice`, `Toast` |
 
 - Maths stays in plain `.ts` modules (`attribution.ts`, `lda.ts`, `tree.ts`,
   with tests); components only lay out what those return. Slow jobs go
@@ -241,22 +244,51 @@ circle).
 
 ## Texts: table and drawer
 
-The samples table is the home view and must stay fast to scan and edit with
+The texts table is the home view and must stay fast to scan and edit with
 hundreds of texts:
 
+- Author › work › text. One group per author in its series colour, then
+  **No author** (ink ring, "under test"); no other groups. A work is one
+  source (texts split from one file share it); a work of one text shows only
+  its text row. Author rows say "14 works · 286 of 312 texts analysed" and
+  words against the ~5,000-word ballpark; author and work rows collapse, and
+  start collapsed past about 50 texts.
 - Sticky header, compact rows, numbers right-aligned in `tabular-nums`.
-- Grouped by author with collapsible group rows showing ticked/total and
-  words against the ~5,000-word ballpark ("1 text · 1,923 of ~5,000 words").
-- Columns: analyse checkbox (headed "Analyse"), colour swatch (on the radar
-  or not), name, author (editable in the cell, with the project's authors as
-  suggestions), words with a status (needs 100, low confidence), and quiet
-  **Edit** and **Remove** buttons on every row. Remove asks first; a text's
-  words can't be restored.
-- The drawer shows a text's word count against ~2,000.
+- Columns: select box, radar swatch (on the radar or not), name, author (a
+  button that opens the author picker in the cell), words with a status
+  (needs 100, low confidence), a quiet **Edit**, and an **Analyse** switch on
+  the right. Author and work rows carry a select box and a switch too.
+- **Analyse switch, not a checkbox.** Switching a text, work or author off
+  sets it aside in place: the row dims and says "set aside", it keeps its
+  author, and no analysis uses it. An author or work switch shows "some" when
+  its texts differ; toggling it sets them all. The list and counts change at
+  once; the analysis catches up once the switching pauses. Words: **Set
+  aside** / **Bring back**, never "bench". Chips above the table show All ·
+  Analysed · Set aside with counts.
+- **Select box, not analyse.** The box selects: ⇧-click for a range, Space
+  toggles the focused row, ⌘A all shown, Esc clears; an author or work box
+  selects its texts. Selecting floats the **selection bar**: "n selected ·
+  Author (type or pick) · Set aside / Bring back · Remove", keys A (author),
+  S, ⌫, Esc. The author picker filters the project's authors, ↵ applies the
+  first match, and ends with "+ New author" and "No author".
+- Rename an author by editing its group row's name; renaming to an existing
+  author merges the two.
+- **Undo, not confirm.** Every change (set aside, relabel, rename, remove, a
+  whole drop or split) acts at once and is one undo step, named in a toast
+  with **Undo**; ⌘Z / ⇧⌘Z outside fields. Undo restores only the texts the
+  step changed, so typing done meanwhile survives. Nothing asks first.
 - Click a row focuses it (same focus as charts); Edit, double-click or Enter
   opens the drawer. Double-click alone is too hidden to be the only way in.
-  Shift-click ranges on checkboxes. ↑/↓ move between rows.
-- Toolbar above: filter box, + Sample, Add files, "n of m analysed".
+- **Ways in.** Files and folders drop anywhere on the page, any time: an
+  overlay offers a band per author (that author, no review), No author, Set
+  aside, and a large "Review N files" zone that opens a review panel above
+  the list (same select box and bar) before anything is added. Add files
+  opens the same review. Pasting on the list adds one text with its author
+  cell ready. **+ Add text** opens the drawer, which takes typed or pasted
+  text only. A new project starts with no texts: the list is one drop zone
+  with Add files and "or paste a text".
+- The drawer shows a text's word count against ~2,000, and its own Remove
+  (with Undo).
 
 ## Visual language
 
