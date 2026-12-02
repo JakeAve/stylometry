@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
-import { fingerprint, matchAuthor, readText, stripHeader, type Context } from "./intake";
+import {
+  addMessage,
+  fingerprint,
+  matchAuthor,
+  planAdd,
+  readAll,
+  readText,
+  stripHeader,
+  type Context,
+} from "./intake";
 
 const ctx = (authors: string[] = [], over: Partial<Context> = {}): Context => ({
   authors,
@@ -115,5 +124,46 @@ describe("readText", () => {
       ctx([], { existing: new Set([fingerprint("Seen before.")]) }),
     );
     expect(again.pieces[0].duplicate).toBe(true);
+  });
+});
+
+describe("planAdd", () => {
+  const oz = () =>
+    readText(
+      "oz.txt",
+      "--- wizard 01\nA girl.\n--- wizard 02\nA storm.\n--- land 01\nA boy.",
+      ctx(),
+    );
+
+  it("forces a dropped-on author, skips repeats and names unreadable files", () => {
+    const items = [
+      oz(),
+      ...readAll(
+        [
+          { path: "copy.txt", text: "A boy." },
+          { path: "cover.pdf", skipped: "Can't read .pdf files yet" },
+        ],
+        ctx(),
+      ),
+    ];
+    const plan = planAdd(items, new Set([fingerprint("A girl.")]), { author: "Thompson" });
+    expect(plan.pieces.map((p) => [p.name, p.work, p.author])).toEqual([
+      ["wizard 02", "wizard", "Thompson"],
+      ["land 01", "land", "Thompson"],
+    ]);
+    expect(addMessage(plan, "Thompson")).toBe(
+      "Added 2 texts to Thompson. 2 skipped, already in this project. cover.pdf can't be read.",
+    );
+  });
+
+  it("applies the review's voice matches, file author and set aside", () => {
+    const plan = planAdd(
+      [{ ...oz(), author: "Baum", on: false, map: { wizard: { author: "Dorothy" }, land: "out" } }],
+      new Set(),
+    );
+    expect(plan.pieces.map((p) => [p.work, p.author, p.on])).toEqual([
+      ["oz", "Dorothy", false],
+      ["oz", "Dorothy", false],
+    ]);
   });
 });

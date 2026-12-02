@@ -20,7 +20,18 @@ import {
 import { background } from "./background";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
+import { collectFiles, type Collected } from "./files";
 import { apply, diff, History, type Step } from "./history";
+import {
+  addMessage,
+  fingerprint,
+  matchAuthor,
+  planAdd,
+  readAll,
+  type Adding,
+  type Incoming,
+  type VoiceTo,
+} from "./intake";
 import { referenceWords, WORD_COUNT, zScore } from "./reference";
 import { getProject, nextIdAfter, putProject, type StoredSample } from "./store";
 import { groupRows, worksOf } from "./works";
@@ -42,6 +53,17 @@ export type SortKey = "radar" | "name" | "words";
 export type SaveStatus = "new" | "saving" | "saved" | "read-only";
 type Extra = { radar: Entry[] | null; hidden: string[] };
 type ToastAction = { label: string; run: () => void };
+// Files read and waiting for the review panel. Each file's changes are kept by its path, apart
+// from what was read, so re-reading them (the split toggle) keeps them.
+export type Review = {
+  collected: Collected[];
+  items: Incoming[];
+  on: boolean;
+  split: boolean;
+  remember: boolean;
+  rows: Record<string, { author?: string; on?: boolean; out?: boolean }>;
+  voices: Record<string, VoiceTo>;
+};
 
 // Past this many texts the list opens with its authors and works collapsed.
 const OPEN_TEXTS = 50;
@@ -99,6 +121,14 @@ export class ProjectState {
   // The drawer edits `current`; each openDrawer call bumps `drawerFocus` so it takes focus.
   drawerOpen = $state(false);
   drawerFocus = $state(0);
+  // `--- Name` → author matches the user asked to remember; saved with the project.
+  aliases = $state<Record<string, string>>({});
+  // Ids from the latest add, until the next change; the list marks them new.
+  fresh = $state<number[]>([]);
+  reading = $state<{ done: number; total: number } | null>(null);
+  review = $state<Review | null>(null);
+  // A text whose author cell the list should open (a pasted text).
+  editAuthorId = $state<number | null>(null);
 
   #nextId = 1;
   #stored = false;
@@ -120,7 +150,11 @@ export class ProjectState {
     // ponytail: writes the whole project each time; per-sample records if large projects lag.
     $effect(() => {
       const snap = $state.snapshot(this.samples);
-      const saved = { radar: $state.snapshot(this.radar), hidden: $state.snapshot(this.hidden) };
+      const saved = {
+        radar: $state.snapshot(this.radar),
+        hidden: $state.snapshot(this.hidden),
+        aliases: $state.snapshot(this.aliases),
+      };
       const name = this.name.trim() || "Untitled";
       const selId = this.selId;
       if (!this.loaded || !this.locked) return;
@@ -196,15 +230,11 @@ export class ProjectState {
       }));
       this.radar = p.radar ?? null;
       this.hidden = p.hidden ?? [];
+      this.aliases = p.aliases ?? {};
       this.selId = p.selId;
       this.#stored = true;
       this.saveStatus = "saved";
-    } else if (!this.samples.length) {
-      this.missing = this.asked;
-      this.samples.push(this.#make());
-      // A new project has nowhere else to paste, so it opens on its empty text.
-      this.openDrawer(this.samples[0].id);
-    }
+    } else this.missing = this.asked;
     this.loaded = true;
     requestAnimationFrame(() => setTimeout(() => (this.#painted = true)));
   }
@@ -271,6 +301,7 @@ export class ProjectState {
   // Every change to the list is one undoable step with a toast naming it. Rows changed in `fn`
   // are recorded by id, so undoing it leaves edits made to other texts meanwhile alone.
   change = (label: string, fn: () => void) => {
+    if (this.fresh.length) this.fresh = [];
     const before = $state.snapshot(this.samples);
     const x0 = this.#extra();
     fn();
@@ -288,6 +319,7 @@ export class ProjectState {
   redo = () => this.#step(this.#history.redo(), 1);
   #step(s: Step<Sample, Extra> | undefined, side: 0 | 1) {
     if (!s) return;
+    if (this.fresh.length) this.fresh = [];
     const [to, from] = side ? [s.after, s.before] : [s.before, s.after];
     this.#holdOn(
       this.samples.filter((r) => to.get(r.id) && from.get(r.id)?.on !== to.get(r.id)!.on),
@@ -491,6 +523,134 @@ export class ProjectState {
     (this.hidden = this.hidden.includes(key)
       ? this.hidden.filter((k) => k !== key)
       : [...this.hidden, key]);
+
+  #context = (split: boolean) => ({
+    authors: this.authors,
+    aliases: this.aliases,
+    existing: new Set(this.samples.map((s) => fingerprint(s.text))),
+    split,
+  });
+
+  // Adds dropped or reviewed files as one undo step. `author` (even "") labels every text.
+  addIncoming = (items: Adding[], opts: { author?: string; on?: boolean } = {}) => {
+    const plan = planAdd(items, this.#context(true).existing, opts);
+    const text = addMessage(plan, opts.author);
+    const n = plan.pieces.length;
+    if (!n) return this.say(text);
+    this.change(`Added ${plural(n, "text")}`, () => {
+      // An untouched empty text (+ Add text, then a drop) gives way to the files.
+      const blank = this.samples.filter((s) => !s.text.trim() && /^Text \d+$/.test(s.name));
+      if (blank.length) this.#drop(new Set(blank.map((s) => s.id)));
+      const added = plan.pieces.map((p) => ({
+        ...this.#make(p.name, p.text, p.author, p.work),
+        on: p.on,
+      }));
+      this.samples = [...this.samples, ...added];
+      this.#joinRadar(added);
+      this.fresh = added.map((s) => s.id);
+      if (!this.current) this.selId = added[0].id;
+      const shut = [...new Set(added.map((s) => `a:${s.author}`))].filter((k) => !this.isOpen(k));
+      if (shut.length)
+        this.open = { ...this.open, ...Object.fromEntries(shut.map((k) => [k, true])) };
+    });
+    // Size-split files can go back in whole; marker files keep their `---` lines in `whole`.
+    const whole = items.map((it) =>
+      !it.skipped && !it.voices.length && it.pieces.length > 1
+        ? { ...it, pieces: [{ ...it.pieces[0], name: it.work, text: it.whole }] }
+        : it,
+    );
+    this.say(text, [
+      ...(plan.split
+        ? [{ label: "Keep them whole", run: () => (this.undo(), this.addIncoming(whole, opts)) }]
+        : []),
+      { label: "Undo", run: this.undo },
+    ]);
+  };
+
+  // A drop or the file picker: adds straight away, or opens the review.
+  readDrop = async (
+    from: DataTransfer | FileList,
+    { review, ...opts }: { author?: string; on?: boolean; review: boolean },
+  ) => {
+    if (this.taken) return;
+    // collectFiles takes the DataTransfer's entries before it first awaits.
+    const collecting = collectFiles(from, (done, total) => {
+      if (total > 1) this.reading = { done, total };
+    });
+    let collected: Collected[];
+    try {
+      collected = await collecting;
+    } finally {
+      this.reading = null;
+    }
+    if (!collected.length) return;
+    if (review) this.#openReview(collected, opts.on ?? true);
+    else this.addIncoming(readAll(collected, this.#context(true)), opts);
+  };
+
+  #openReview(collected: Collected[], on: boolean) {
+    const ctx = this.#context(true);
+    const items = readAll(collected, ctx);
+    // Voices that name an author go to it; the rest stay works by the file's author.
+    const voices: Record<string, VoiceTo> = {};
+    for (const v of new Set(items.flatMap((it) => it.voices))) {
+      const author = matchAuthor(v, ctx).author;
+      voices[v] = author ? { author } : "work";
+    }
+    this.clearPicked();
+    this.review = { collected, items, on, split: true, remember: true, rows: {}, voices };
+  }
+
+  setReviewSplit = (split: boolean) => {
+    if (!this.review) return;
+    this.review.items = readAll(this.review.collected, this.#context(split));
+    this.review.split = split;
+  };
+
+  // The review's files as they will be added.
+  reviewItems = (r: Review): Adding[] =>
+    r.items.map((it) => {
+      const row = r.rows[it.file] ?? {};
+      return {
+        ...it,
+        author: row.author ?? it.author,
+        on: row.on ?? r.on,
+        out: row.out,
+        map: r.voices,
+      };
+    });
+
+  addReview = () => {
+    const r = this.review && $state.snapshot(this.review);
+    if (!r) return;
+    if (r.remember) {
+      const learned = Object.entries(r.voices).flatMap(([v, to]) =>
+        typeof to === "object" && to.author && to.author.toLowerCase() !== v.toLowerCase()
+          ? [[v, to.author]]
+          : [],
+      );
+      if (learned.length) this.aliases = { ...this.aliases, ...Object.fromEntries(learned) };
+    }
+    this.review = null;
+    this.addIncoming(this.reviewItems(r));
+  };
+
+  // Pasted on the list: one text with no author, named from its first line, its author cell open.
+  addPasted = (text: string) => {
+    text = text.trim();
+    if (!text) return;
+    const line = text.split("\n", 1)[0].trim();
+    const s = this.#make(line.length > 60 ? `${line.slice(0, 59).trimEnd()}…` : line, text);
+    this.change(`Added ${s.name}`, () => {
+      this.samples = [...this.samples, s];
+      this.#joinRadar([s]);
+      this.fresh = [s.id];
+      this.selId = s.id;
+    });
+    if (this.view === "off") this.setView("all");
+    if (!this.isOpen("a:")) this.open = { ...this.open, "a:": true };
+    this.editAuthorId = s.id;
+  };
 
   // Every file becomes its own sample; the selected sample takes the first if it is still empty.
   load = async (files: FileList | null | undefined) => {
