@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ProjectState } from "../project.svelte";
   import SampleDrawer from "../texts/SampleDrawer.svelte";
+  import SelectionBar from "../texts/SelectionBar.svelte";
   import Toast from "../ui/Toast.svelte";
   import ComparingSection from "./ComparingSection.svelte";
   import EachTextSection from "./EachTextSection.svelte";
@@ -20,9 +21,12 @@
       document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   });
 
+  // Set aside while any selected text is analysed; bring back once none are.
+  const pickedOn = $derived(p.samples.some((s) => s.on && p.isPicked(s.id)));
+
   // Keys typed into a field are the field's own (the drawer's text keeps its native undo).
   const typing = (t: EventTarget | null) =>
-    t instanceof Element && !!t.closest("input, textarea, select, [contenteditable]");
+    t instanceof Element && !!t.closest("input:not([type=checkbox]), textarea, select, [contenteditable]");
 </script>
 
 <svelte:window
@@ -71,6 +75,22 @@
   <SampleDrawer {p} />
   <div class="dock" inert={p.taken}>
     <Toast toast={p.toast} />
+    {#if p.picked.length && !p.taken}
+      <SelectionBar
+        count={p.picked.length}
+        authors={p.authors}
+        onauthor={(a) => p.relabel(p.picked, a)}
+        actions={[
+          {
+            label: pickedOn ? "Set aside" : "Bring back",
+            key: "s",
+            run: () => p.setOn(p.picked, !pickedOn),
+          },
+          { label: "Remove", key: "Backspace", run: () => p.removeMany(p.picked) },
+        ]}
+        onclear={p.clearPicked}
+      />
+    {/if}
   </div>
 {/if}
 
