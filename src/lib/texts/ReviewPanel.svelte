@@ -48,7 +48,10 @@
   let opened = $state<Record<string, boolean>>({});
   const grouped = $derived(groups.length > 1 || items.length > GROUP_FILES);
   const isShown = (key: string) => !grouped || opened[key];
-  const shownFiles = $derived(groups.flatMap((g) => (isShown(g.key) ? g.rows : [])).map((it) => it.file));
+  // Selectable rows on screen; skipped files can't be selected.
+  const shownFiles = $derived(
+    groups.flatMap((g) => (isShown(g.key) ? g.rows : [])).flatMap((it) => (it.skipped ? [] : [it.file])),
+  );
 
   let sel = $state<string[]>([]);
   let anchor = "";

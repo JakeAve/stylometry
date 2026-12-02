@@ -137,8 +137,10 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
   let author = "";
   let found: Found = "none";
   let suggest: string | undefined;
-  const byFolder = folder ? matchAuthor(folder, ctx) : {};
-  const byName = matchAuthor(base, ctx);
+  // Folder and file names count only on an exact project author, never a remembered voice.
+  const names = { ...ctx, aliases: {} };
+  const byFolder = folder ? matchAuthor(folder, names) : {};
+  const byName = matchAuthor(base, names);
   if (headed) [author, found] = [matchAuthor(headed, ctx).author ?? headed, "header"];
   else if (byFolder.author) [author, found] = [byFolder.author, "folder"];
   else if (byName.author) [author, found] = [byName.author, "filename"];

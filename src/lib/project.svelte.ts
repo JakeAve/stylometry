@@ -20,7 +20,7 @@ import {
 import { background } from "./background";
 import { assignSlots, authorTexts, CAP, defaultKeys, liveKeys, type Entry } from "./entries";
 import { AXES, count, pool, values, type Counts, type Measured } from "./features";
-import { collectFiles, type Collected } from "./files";
+import { collectFiles, uniquePath, type Collected } from "./files";
 import { apply, diff, History, type Step } from "./history";
 import {
   addMessage,
@@ -53,7 +53,7 @@ export const AUTHOR_WORDS = 5000;
 export type Sample = StoredSample;
 export type SortKey = "radar" | "name" | "words";
 export type SaveStatus = "new" | "saving" | "saved" | "read-only";
-type Extra = { radar: Entry[] | null; hidden: string[] };
+type Extra = { radar: Entry[] | null; hidden: string[]; aliases: Record<string, string> };
 type ToastAction = { label: string; run: () => void };
 // Files read and waiting for the review panel. Each file's changes are kept by its path, apart
 // from what was read, so re-reading them (the split toggle) keeps them.
@@ -316,6 +316,7 @@ export class ProjectState {
   #extra = (): Extra => ({
     radar: $state.snapshot(this.radar),
     hidden: $state.snapshot(this.hidden),
+    aliases: $state.snapshot(this.aliases),
   });
   undo = () => this.#step(this.#history.undo(), 0);
   redo = () => this.#step(this.#history.redo(), 1);
@@ -327,7 +328,7 @@ export class ProjectState {
       this.samples.filter((r) => to.get(r.id) && from.get(r.id)?.on !== to.get(r.id)!.on),
     );
     this.samples = apply(this.samples, to, s.at, from);
-    ({ radar: this.radar, hidden: this.hidden } = s.extra[side]);
+    ({ radar: this.radar, hidden: this.hidden, aliases: this.aliases } = s.extra[side]);
     const ids = new Set(this.samples.map((r) => r.id));
     if (this.picked.some((id) => !ids.has(id)))
       this.picked = this.picked.filter((id) => ids.has(id));
@@ -534,16 +535,26 @@ export class ProjectState {
   });
 
   // Adds dropped or reviewed files as one undo step. `author` (even "") labels every text.
-  addIncoming = (items: Adding[], opts: { author?: string; on?: boolean } = {}) => {
+  // `learned` voice matches are remembered in the same undo step.
+  addIncoming = (
+    items: Adding[],
+    opts: { author?: string; on?: boolean } = {},
+    learned: Record<string, string> = {},
+  ) => {
     const plan = planAdd(items, this.#context(true).existing, opts);
     const text = addMessage(plan, opts.author);
     const n = plan.pieces.length;
-    if (!n) return this.say(text);
+    const learn = () => {
+      if (Object.keys(learned).length) this.aliases = { ...this.aliases, ...learned };
+    };
+    if (!n) return (learn(), this.say(text));
+    let added: Sample[] = [];
     this.change(`Added ${plural(n, "text")}`, () => {
+      learn();
       // An untouched empty text (+ Add text, then a drop) gives way to the files.
       const blank = this.samples.filter((s) => !s.text.trim() && /^Text \d+$/.test(s.name));
       if (blank.length) this.#drop(new Set(blank.map((s) => s.id)));
-      const added = plan.pieces.map((p) => ({
+      added = plan.pieces.map((p) => ({
         ...this.#make(p.name, p.text, p.author, p.work),
         on: p.on,
       }));
@@ -555,6 +566,7 @@ export class ProjectState {
       if (shut.length)
         this.open = { ...this.open, ...Object.fromEntries(shut.map((k) => [k, true])) };
     });
+    if (added.some((s) => !this.inView(s))) this.setView("all");
     // Size-split files can go back in whole; marker files keep their `---` lines in `whole`.
     const whole = items.map((it) =>
       !it.skipped && !it.voices.length && it.pieces.length > 1
@@ -575,32 +587,52 @@ export class ProjectState {
     { review, ...opts }: { author?: string; on?: boolean; review: boolean },
   ) => {
     if (this.taken) return;
+    // Drops can overlap; only the latest one shows its progress and clears it.
+    const job = ++this.#readJob;
     // collectFiles takes the DataTransfer's entries before it first awaits.
     const collecting = collectFiles(from, (done, total) => {
-      if (total > 1) this.reading = { done, total };
+      if (total > 1 && job === this.#readJob) this.reading = { done, total };
     });
     let collected: Collected[];
     try {
       collected = await collecting;
     } finally {
-      this.reading = null;
+      if (job === this.#readJob) this.reading = null;
     }
     if (!collected.length) return;
     if (review) this.#openReview(collected, opts.on ?? true);
     else this.addIncoming(readAll(collected, this.#context(true)), opts);
   };
 
+  #readJob = 0;
+
+  // Opens the review, or adds these files to the one already open, keeping its choices.
   #openReview(collected: Collected[], on: boolean) {
-    const ctx = this.#context(true);
+    const r = this.review;
+    const taken = new Set(r?.collected.map((c) => c.path));
+    collected = collected.map((c) => ({ ...c, path: uniquePath(c.path, taken) }));
+    const ctx = this.#context(r?.split ?? true);
     const items = readAll(collected, ctx);
     // Voices that name an author go to it; the rest stay works by the file's author.
-    const voices: Record<string, VoiceTo> = {};
+    const voices: Record<string, VoiceTo> = { ...r?.voices };
     for (const v of new Set(items.flatMap((it) => it.voices))) {
       const author = matchAuthor(v, ctx).author;
-      voices[v] = author ? { author } : "work";
+      voices[v] ??= author ? { author } : "work";
     }
     this.clearPicked();
-    this.review = { collected, items, on, split: true, remember: true, rows: {}, voices };
+    if (!r) {
+      this.review = { collected, items, on, split: true, remember: true, rows: {}, voices };
+      return;
+    }
+    const rows = { ...r.rows };
+    if (on !== r.on) for (const c of collected) rows[c.path] = { on };
+    this.review = {
+      ...r,
+      collected: [...r.collected, ...collected],
+      items: [...r.items, ...items],
+      rows,
+      voices,
+    };
   }
 
   setReview = (patch: Partial<Pick<Review, "rows" | "voices" | "remember">>) => {
@@ -614,22 +646,21 @@ export class ProjectState {
   };
 
   // The review's files as they will be added.
-  // The review's files as they will be added.
   reviewItems = (r: Review): Adding[] => applyReview(r.items, r.rows, r.voices, r.on);
 
   addReview = () => {
     const r = this.review && $state.snapshot(this.review);
     if (!r) return;
-    if (r.remember) {
-      const learned = Object.entries(r.voices).flatMap(([v, to]) =>
-        typeof to === "object" && to.author && to.author.toLowerCase() !== v.toLowerCase()
-          ? [[v, to.author]]
-          : [],
-      );
-      if (learned.length) this.aliases = { ...this.aliases, ...Object.fromEntries(learned) };
-    }
+    const learned = Object.entries(r.voices).flatMap(([v, to]) =>
+      r.remember &&
+      typeof to === "object" &&
+      to.author &&
+      to.author.toLowerCase() !== v.toLowerCase()
+        ? [[v, to.author]]
+        : [],
+    );
     this.review = null;
-    this.addIncoming(this.reviewItems(r));
+    this.addIncoming(this.reviewItems(r), {}, Object.fromEntries(learned));
   };
 
   // Pasted on the list: one text with no author, named from its first line, its author cell open.

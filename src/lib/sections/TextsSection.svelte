@@ -80,7 +80,7 @@
   {#if p.review}
     <ReviewPanel {p} r={p.review} />
   {/if}
-  {#if p.samples.length}
+  {#if p.samples.some((s) => s.text.trim())}
     <TextsTable {p} />
   {:else}
     <div class="empty">
@@ -88,7 +88,8 @@
       <span>.txt or .md, one text each; long files split into ~2,000-word texts</span>
       <span class="ways">
         {@render addFiles()}
-        <button type="button" class="link" onclick={() => p.openDrawer(null)}>or paste a text</button>
+        <button type="button" class="link" onclick={() => p.openDrawer(p.samples.find((s) => !s.text.trim())?.id ?? null)}
+          >or paste a text</button>
       </span>
     </div>
   {/if}

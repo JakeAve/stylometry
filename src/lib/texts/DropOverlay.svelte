@@ -20,7 +20,11 @@
     shown = false;
     over = null;
   };
-  const files = $derived(`${count.toLocaleString()} file${count === 1 ? "" : "s"}`);
+  // A drag only shows its top-level items; a folder's files are counted once it's dropped.
+  const files = $derived(
+    count ? `${count.toLocaleString()} file${count === 1 ? "" : "s"}` : "these files",
+  );
+  const off = () => p.taken || !p.loaded;
   const texts = (a: string) => p.samples.filter((s) => s.author.trim() === a).length;
 </script>
 
@@ -29,27 +33,33 @@
     if (!isFiles(ev)) return;
     ev.preventDefault();
     depth++;
-    if (shown || p.taken) return;
-    count = ev.dataTransfer!.items.length;
+    if (shown || off()) return;
+    const items = [...ev.dataTransfer!.items];
+    // Folders (and files of no known type) report no type, so their count isn't known yet.
+    count = items.every((i) => i.type) ? items.length : 0;
     shown = true;
   }}
   ondragover={(ev) => {
     if (!isFiles(ev)) return;
     ev.preventDefault();
-    ev.dataTransfer!.dropEffect = p.taken ? "none" : "copy";
+    ev.dataTransfer!.dropEffect = off() ? "none" : "copy";
     const band = bandOf(ev);
     if (band !== over) over = band;
   }}
   ondragleave={(ev) => {
     if (!isFiles(ev)) return;
-    if (--depth <= 0) close();
+    // Leaving the window, should the count drift: no element entered, pointer outside the page.
+    const out =
+      ev.relatedTarget === null &&
+      (ev.clientX <= 0 || ev.clientY <= 0 || ev.clientX >= innerWidth || ev.clientY >= innerHeight);
+    if (--depth <= 0 || out) close();
   }}
   ondrop={(ev) => {
     if (!isFiles(ev)) return;
     ev.preventDefault();
     const band = bandOf(ev);
     close();
-    if (p.taken) return;
+    if (off()) return;
     const dt = ev.dataTransfer!;
     if (band === "review") void p.readDrop(dt, { review: true });
     else if (band === "aside") void p.readDrop(dt, { review: true, on: false });
@@ -79,7 +89,7 @@
       </div>
       <div class="band muted" class:over={over === "aside"} data-band="aside">
         <span>Set aside <span class="meta">· review, with Analyse off</span></span>
-        <span class="act">{over === "aside" ? `Review ${files}, set aside` : "Add, switched off"}</span>
+        <span class="act">{over === "aside" ? `Review ${files}, set aside` : "Review, switched off"}</span>
       </div>
     </div>
     <div class="review" class:over={over === "review"} data-band="review">
@@ -129,7 +139,7 @@
     padding: var(--space-2) var(--space-4);
     font-weight: var(--weight-bold);
     background: var(--color-surface);
-    border: 0.1rem dashed var(--color-border);
+    border: var(--border-width) dashed var(--color-border);
     border-radius: var(--radius-md);
   }
 
