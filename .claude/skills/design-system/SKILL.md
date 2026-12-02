@@ -57,7 +57,9 @@ ProjectPage
   SectionNav (sticky)  Texts · Each text · Comparing texts · Verdict
                        ›(sub-anchors) · focus chip
   TextsSection         toolbar (+ Add text, Add files, All · Analysed · Set aside
-                       chips, counts) / TextsTable
+                       chips, counts, "Reading 214 of 500 files") / ReviewPanel
+                       while dropped files wait / TextsTable, or one drop zone
+                       while the project has no texts
   EachTextSection      how one text writes against writing in general, from
                        1 text: Radar | Flags → Words it overuses and avoids →
                        Along the text (against its own average) → Among the
@@ -72,6 +74,7 @@ ProjectPage
   VerdictSection       only when a text has no author: Who it sits with →
                        Where each text sits → Track record by vocabulary size
 SampleDrawer           opens on demand, never permanently on the page
+DropOverlay            covers the viewport while files are dragged over the page
 SelectionBar, Toast    float at the bottom of the viewport, stacked
 HoverCard              one instance for the whole app
 ```
@@ -275,13 +278,41 @@ hundreds of texts:
 - Rename an author by editing its group row's name; renaming to an existing
   author merges the two.
 - **Undo, not confirm.** Every change (set aside, relabel, rename, remove,
-  Add files, split) acts at once and is one undo step, named in a toast
+  a drop or review add, a paste, split) acts at once and is one undo step, named in a toast
   with **Undo**; ⌘Z / ⇧⌘Z outside fields. Undo restores only the texts the
   step changed, so typing done meanwhile survives. Nothing asks first.
 - Click a row focuses it (same focus as charts); Edit, double-click or Enter
   opens the drawer. Double-click alone is too hidden to be the only way in.
-- **+ Add text** opens the drawer on a new text; **Add files** adds one text
-  per file.
+- **Files drop anywhere on the page, any time.** Dragging files over the page
+  shows the drop overlay: a band per author (swatch, text count), **No
+  author**, **Set aside** and a large **Review n files before adding** zone;
+  the band under the pointer names its action ("Add 3 files as Thompson").
+  Past about 8 authors the bands become a compact wrapping grid, all on
+  screen. Esc or leaving the window cancels; the browser never opens a
+  dropped file, and a read-only tab ignores drops and paste.
+- **Dropping on an author** labels every text with it, no review. **No
+  author** adds them unlabelled. Long files split into ~2,000-word texts and
+  `--- Name 01` lines always split. New works show tinted "new" and the
+  author row "+n" until the next change; the toast names what was added,
+  what was skipped and why, with **Undo** and, when files were split, **Keep
+  them whole**.
+- **The review panel** (anywhere else, Set aside, or **Add files**) sits
+  inline above the list, not a modal: a row per file with select box, file,
+  work, author picker, where the author was read from, and what it becomes.
+  An author not found is warning-tinted; a suggestion ("Alma?") is accepted
+  with one click; an author new to the project gets a "new" tag; unreadable
+  files are struck through with the reason. The same selection bar sets
+  Author, No author, Set aside or Leave out on all selected. A file whose
+  `--- Name` lines name two or more voices lists each one: to an author, a
+  work by the file's author (the default unless the name is a project
+  author), or Leave out, and "Remember these matches for this project".
+  Past about 50 files the rows group by found author, collapsed.
+- **Paste** outside a field adds one text with no author, named from its
+  first line, with its author cell open for typing.
+- **+ Add text** opens the drawer on a new text; the drawer takes typed or
+  pasted text only, never dropped files.
+- A new project starts with no texts: the list is one drop zone with Add
+  files and "or paste a text".
 - The drawer shows a text's word count against ~2,000, and its own Remove
   (with Undo).
 

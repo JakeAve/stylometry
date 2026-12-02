@@ -656,29 +656,6 @@ export class ProjectState {
     this.editAuthorId = s.id;
   };
 
-  // Every file becomes its own sample; the selected sample takes the first if it is still empty.
-  load = async (files: FileList | null | undefined) => {
-    if (!files?.length) return;
-    const read = await Promise.all(
-      [...files].map(async (f) => ({ name: f.name.replace(/\.txt$/i, ""), text: await f.text() })),
-    );
-    const current = this.current;
-    const author = current?.author ?? "";
-    this.change(`Added ${read.length === 1 ? read[0].name : plural(read.length, "text")}`, () => {
-      const added: Sample[] = [];
-      for (const { name, text } of read) {
-        if (current && !current.text.trim()) {
-          current.text = text;
-          if (/^Text \d+$/.test(current.name)) current.name = current.work = name;
-        } else added.push(this.#make(name, text, author));
-      }
-      if (!added.length) return;
-      this.samples = [...this.samples, ...added];
-      this.selId = added.at(-1)!.id;
-      this.#joinRadar(added);
-    });
-  };
-
   // A block with "--- Title" lines splits into one sample per text, keeping the author.
   parts = $derived(this.current ? splitTexts(this.current.text) : []);
   split = () => {
