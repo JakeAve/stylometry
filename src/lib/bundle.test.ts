@@ -5,9 +5,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vite-plus/test";
-import { exportName, exportProject, FORMAT, readProject, segment, VERSION } from "./bundle";
+import {
+  exportName,
+  exportProject,
+  FORMAT,
+  readImport,
+  readProject,
+  segment,
+  VERSION,
+} from "./bundle";
 import { readText } from "./intake";
 import type { Project } from "./store";
+import { zip } from "./zip";
 
 test("segment cleans one path segment", () => {
   expect(segment("a/b")).toBe("a-b");
@@ -123,4 +132,17 @@ test.skipIf(!existsSync(dir))("readProject accepts every dev fixture", () => {
     const p = readProject(JSON.parse(readFileSync(join(dir, f), "utf8")));
     for (const s of p.samples) expect(s.work, f).not.toBe("");
   }
+});
+
+test("readImport reads a zip export, a bare JSON file, and refuses a zip without project.json", async () => {
+  const blob = await exportProject(full);
+  const fromZip = await readImport(new File([blob], "X.ZIP"));
+  expect(fromZip).toEqual({ ...full, updated: fromZip.updated });
+  const fromJson = await readImport(new File([JSON.stringify(full)], "x.json"));
+  expect(fromJson.samples).toEqual(full.samples);
+  const other = await zip([{ path: "a/project.json", data: "{}" }]);
+  await expect(readImport(new File([other], "x.zip"))).rejects.toThrow(
+    "Not a project export. To add its texts, unzip it and drop the folder into a project.",
+  );
+  await expect(readImport(new File(["{"], "x.json"))).rejects.toThrow("isn't valid JSON");
 });

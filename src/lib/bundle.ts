@@ -1,7 +1,7 @@
 import { uniquePath } from "./files";
 import type { Project, StoredSample } from "./store";
 import { worksOf } from "./works";
-import { zip } from "./zip";
+import { unzip, zip } from "./zip";
 
 export const FORMAT = "stylometry-project";
 export const VERSION = 1;
@@ -139,4 +139,24 @@ export function readProject(json: unknown, now = Date.now()): Project {
     aliases: mapOf(p.aliases, "aliases", isStr, "text"),
     colors: mapOf(p.colors, "colors", isInt, "a whole number"),
   };
+}
+
+/** Reads a picked `.zip` export (its root `project.json`) or a bare `.json` file into a Project. */
+export async function readImport(file: File): Promise<Project> {
+  let text: string;
+  if (/\.zip$/i.test(file.name)) {
+    const entry = (await unzip(file)).find((f) => f.path === "project.json");
+    if (!entry)
+      return fail(
+        "Not a project export. To add its texts, unzip it and drop the folder into a project.",
+      );
+    text = new TextDecoder().decode(entry.bytes);
+  } else text = await file.text();
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return fail("This file isn't valid JSON.");
+  }
+  return readProject(json);
 }
