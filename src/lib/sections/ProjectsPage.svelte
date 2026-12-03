@@ -1,5 +1,13 @@
 <script lang="ts">
-  import { deleteProject, listProjects, type ProjectSummary } from "../store";
+  import { readImport } from "../bundle";
+  import Notice from "../ui/Notice.svelte";
+  import {
+    deleteProject,
+    getProject,
+    listProjects,
+    putProject,
+    type ProjectSummary,
+  } from "../store";
 
   let projects = $state<ProjectSummary[] | null>(null);
   const refresh = async () => (projects = await listProjects());
@@ -9,6 +17,44 @@
     if (!confirm(`Delete "${p.name}" and its ${p.count} texts? This can't be undone.`)) return;
     await deleteProject(p.key);
     await refresh();
+  }
+
+  let problem = $state("");
+
+  async function importFile(file: File) {
+    problem = "";
+    try {
+      const p = await readImport(file);
+      const old = await getProject(p.key);
+      if (old) {
+        if (
+          !confirm(
+            `Replace "${old.name}" (${old.samples.length} texts, last changed ${when(old.updated)}) with the imported "${p.name}" (${p.samples.length} texts)? This can't be undone.`,
+          )
+        )
+          return;
+        const done = await navigator.locks.request(
+          "project:" + p.key,
+          { ifAvailable: true },
+          async (lock) => {
+            if (!lock) return false;
+            await putProject(p);
+            await getProject(p.key);
+            return true;
+          },
+        );
+        if (!done) {
+          problem = `${p.name} is open in another tab. Close it, then import again.`;
+          return;
+        }
+      } else {
+        await putProject(p);
+        await getProject(p.key);
+      }
+      location.href = "?p=" + p.key;
+    } catch (e) {
+      problem = e instanceof Error ? e.message : String(e);
+    }
   }
 
   const when = (t: number) =>
@@ -30,8 +76,24 @@
   <section aria-labelledby="projects-title">
     <div class="head">
       <h2 id="projects-title">Projects</h2>
-      <a class="button" href="?new">+ New project</a>
+      <div class="actions">
+        <label class="button">
+          Import
+          <input
+            type="file"
+            accept=".zip,.json,application/zip,application/json"
+            onchange={async (ev) => {
+              const input = ev.currentTarget;
+              const file = input.files?.[0];
+              input.value = "";
+              if (file) await importFile(file);
+            }}
+          />
+        </label>
+        <a class="button" href="?new">+ New project</a>
+      </div>
     </div>
+    {#if problem}<Notice warning>{problem}</Notice>{/if}
     {#if projects?.length}
       <div class="scroll">
         <table>
@@ -80,6 +142,27 @@
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-3);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  label.button {
+    position: relative;
+    cursor: pointer;
+  }
+
+  label.button:focus-within {
+    outline: var(--chart-stroke) solid var(--color-accent);
+  }
+
+  label.button input {
+    position: absolute;
+    opacity: 0;
+    width: var(--border-width);
+    height: var(--border-width);
   }
 
   td {
