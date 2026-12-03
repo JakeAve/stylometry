@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { exportName, exportProject } from "../bundle";
   import type { ProjectState } from "../project.svelte";
+  import { getProject } from "../store";
 
   let { p }: { p: ProjectState } = $props();
 
@@ -9,6 +11,22 @@
     saved: "Saved in this browser",
     "read-only": "Not saving: open in another tab",
   };
+
+  async function download() {
+    p.flush();
+    try {
+      const stored = await getProject(p.key);
+      if (!stored) return;
+      const url = URL.createObjectURL(await exportProject(stored));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = exportName(stored);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      alert(`Couldn't export: ${(e as Error).message}`);
+    }
+  }
 </script>
 
 <header class="frame">
@@ -25,6 +43,9 @@
       spellcheck="false"
     />
     <span class="status" role="status">{STATUS[p.saveStatus]}</span>
+    <button type="button" class="quiet" disabled={p.saveStatus === "new"} onclick={download}>
+      Export
+    </button>
   </div>
   {#if p.charts && p.verdict}
     {@const v = p.verdict}
