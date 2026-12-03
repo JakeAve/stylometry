@@ -38,10 +38,16 @@ const MARKER = /^---[ \t]+(\S.*?)[ \t]*$/m;
 // Counted as the table counts them.
 const countWords = (text: string) => rawTokens(clean(text).text).filter(isWord).length;
 
-export function stripHeader(raw: string): { text: string; title?: string; author?: string } {
+export function stripHeader(raw: string): {
+  text: string;
+  title?: string;
+  author?: string;
+  name?: string;
+} {
   let text = raw.replace(/\r\n?/g, "\n");
   let title: string | undefined;
   let author: string | undefined;
+  let name: string | undefined;
   const field = (src: string, key: string) =>
     src
       .match(new RegExp(`^${key}:[ \\t]*(.+)$`, "im"))?.[1]
@@ -67,6 +73,7 @@ export function stripHeader(raw: string): { text: string; title?: string; author
   if (front && front[1].split("\n").every((l) => !l.trim() || /^(\s|[\w-]+:)/.test(l))) {
     title ??= field(front[1], "title");
     author ??= field(front[1], "author");
+    name = field(front[1], "name");
     text = text.slice(front[0].length);
   }
 
@@ -84,7 +91,7 @@ export function stripHeader(raw: string): { text: string; title?: string; author
       author = author.toLowerCase().replace(/(^|[\s.])\p{L}/gu, (c) => c.toUpperCase());
     text = text.slice(0, by.index) + text.slice(by.index! + by[0].length);
   }
-  return { text: text.trim(), title, author };
+  return { text: text.trim(), title, author, name };
 }
 
 function distance(a: string, b: string): number {
@@ -131,7 +138,7 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
   const parts = path.split("/").filter(Boolean);
   const base = (parts.at(-1) ?? path).replace(/\.[^.]+$/, "");
   const folder = parts.at(-2);
-  const { text, title, author: headed } = stripHeader(raw);
+  const { text, title, author: headed, name } = stripHeader(raw);
   const work = title || base;
 
   let author = "";
@@ -178,9 +185,9 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
     pieces =
       ctx.split && words >= 4000
         ? chunkText(text, Math.round(words / 2000)).map((t, k) =>
-            piece(`${work} ${String(k + 1).padStart(2, "0")}`, t),
+            piece(`${name ?? work} ${String(k + 1).padStart(2, "0")}`, t),
           )
-        : [piece(work, text)];
+        : [piece(name ?? work, text)];
   }
   pieces = pieces.filter((p) => p.text);
   for (const p of pieces) if (ctx.existing.has(fingerprint(p.text))) p.duplicate = true;

@@ -72,6 +72,15 @@ describe("readText", () => {
     );
   });
 
+  it("names a text from a front-matter name", () => {
+    const r = readText(
+      "Baum/Ozma/x.txt",
+      `---\nauthor: Baum\ntitle: Ozma\nname: Ozma 3\n---\n\n${prose(100)}`,
+      ctx(["Baum"]),
+    );
+    expect(r.pieces.map((p) => [p.name, p.work, p.author])).toEqual([["Ozma 3", "Ozma", "Baum"]]);
+  });
+
   it("makes marker names works under the file author unless they are authors", () => {
     const oz = readText(
       "baum/oz.txt",
