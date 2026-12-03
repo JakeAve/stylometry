@@ -20,7 +20,7 @@
     Add files
     <input
       type="file"
-      accept=".txt,.md,text/plain,text/markdown"
+      accept=".txt,.md,text/plain,text/markdown,.zip,application/zip"
       multiple
       onchange={async (ev) => {
         const input = ev.currentTarget;

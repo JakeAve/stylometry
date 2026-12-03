@@ -35,8 +35,8 @@
     depth++;
     if (shown || off()) return;
     const items = [...ev.dataTransfer!.items];
-    // Folders (and files of no known type) report no type, so their count isn't known yet.
-    count = items.every((i) => i.type) ? items.length : 0;
+    // Folders (and files of no known type) report no type, and a zip holds an unknown number of files, so their count isn't known yet.
+    count = items.every((i) => i.type && !i.type.includes("zip")) ? items.length : 0;
     shown = true;
   }}
   ondragover={(ev) => {

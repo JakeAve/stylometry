@@ -1,3 +1,5 @@
+import { unzip } from "./zip";
+
 export type Collected = { path: string; text?: string; skipped?: string };
 
 type Found = { path: string; file?: File; skipped?: string };
@@ -66,6 +68,28 @@ export async function collectFiles(
       if (!path.split("/").some(hidden)) found.push({ path, file: f });
     }
   }
+
+  // Each zip becomes its entries, under the zip's name as a folder.
+  const expanded: Found[] = [];
+  for (const f of found) {
+    if (!f.file || !/\.zip$/i.test(f.path)) {
+      expanded.push(f);
+      continue;
+    }
+    try {
+      const base = f.path.replace(/\.zip$/i, "");
+      for (const e of await unzip(f.file)) {
+        if (e.path === "project.json") continue;
+        expanded.push({
+          path: `${base}/${e.path}`,
+          file: new File([e.bytes as BlobPart], e.path.split("/").at(-1)!),
+        });
+      }
+    } catch (err) {
+      expanded.push({ path: f.path, skipped: err instanceof Error ? err.message : String(err) });
+    }
+  }
+  found.splice(0, found.length, ...expanded);
 
   const out: Collected[] = [];
   const taken = new Set<string>();

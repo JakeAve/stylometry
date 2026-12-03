@@ -146,10 +146,7 @@ export async function readImport(file: File): Promise<Project> {
   let text: string;
   if (/\.zip$/i.test(file.name)) {
     const entry = (await unzip(file)).find((f) => f.path === "project.json");
-    if (!entry)
-      return fail(
-        "Not a project export. To add its texts, unzip it and drop the folder into a project.",
-      );
+    if (!entry) return fail("Not a project export. To add its texts, drop it into a project.");
     text = new TextDecoder().decode(entry.bytes);
   } else text = await file.text();
   let json: unknown;
