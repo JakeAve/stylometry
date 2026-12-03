@@ -5,7 +5,7 @@ import { zip } from "./zip";
 export const FORMAT = "stylometry-project";
 export const VERSION = 1;
 
-const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?=\.|$)/i;
 const trimEnd = (s: string) => s.replace(/[. ]+$/, "");
 
 /** One path segment safe on every OS: no separators, controls or reserved names; at most 100 characters. */
@@ -13,7 +13,7 @@ export function segment(s: string): string {
   // eslint-disable-next-line no-control-regex -- control characters are the point
   let out = trimEnd(s.replace(/[/\\:*?"<>|\u0000-\u001f\u007f]/g, "-").trim());
   out = trimEnd(Array.from(out).slice(0, 100).join(""));
-  if (RESERVED.test(out)) out += "_";
+  out = out.replace(RESERVED, "$&_");
   return out || "Untitled";
 }
 

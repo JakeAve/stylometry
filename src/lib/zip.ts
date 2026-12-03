@@ -35,7 +35,8 @@ export async function zip(
 ): Promise<Blob> {
   if (files.length > 0xffff) throw new Error("Too many files for a zip");
   const time = (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
-  const day = ((date.getFullYear() - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+  const year = Math.min(Math.max(date.getFullYear(), 1980), 2107);
+  const day = ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
   const enc = new TextEncoder();
   const parts: Uint8Array[] = [];
   const central: Uint8Array[] = [];

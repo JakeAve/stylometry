@@ -81,6 +81,15 @@ describe("readText", () => {
     expect(r.pieces.map((p) => [p.name, p.work, p.author])).toEqual([["Ozma 3", "Ozma", "Baum"]]);
   });
 
+  it("falls back to the work when the front-matter name is empty", () => {
+    const r = readText(
+      "Baum/Ozma/x.txt",
+      `---\nauthor: Baum\ntitle: Ozma\nname: \n---\n\n${prose(100)}`,
+      ctx(["Baum"]),
+    );
+    expect(r.pieces.map((p) => p.name)).toEqual(["Ozma"]);
+  });
+
   it("makes marker names works under the file author unless they are authors", () => {
     const oz = readText(
       "baum/oz.txt",

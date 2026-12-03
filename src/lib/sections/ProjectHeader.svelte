@@ -14,14 +14,18 @@
 
   async function download() {
     p.flush();
-    const stored = await getProject(p.key);
-    if (!stored) return;
-    const url = URL.createObjectURL(await exportProject(stored));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = exportName(stored);
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    try {
+      const stored = await getProject(p.key);
+      if (!stored) return;
+      const url = URL.createObjectURL(await exportProject(stored));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = exportName(stored);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      alert(`Couldn't export: ${(e as Error).message}`);
+    }
   }
 </script>
 

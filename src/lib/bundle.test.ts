@@ -11,6 +11,7 @@ import type { Project } from "./store";
 test("segment cleans one path segment", () => {
   expect(segment("a/b")).toBe("a-b");
   expect(segment("CON")).toBe("CON_");
+  expect(segment("nul.draft")).toBe("nul_.draft");
   expect(segment("x.")).toBe("x");
   expect(segment("")).toBe("Untitled");
   const long = segment("😀".repeat(150));

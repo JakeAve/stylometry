@@ -185,9 +185,9 @@ export function readText(path: string, raw: string, ctx: Context): Incoming {
     pieces =
       ctx.split && words >= 4000
         ? chunkText(text, Math.round(words / 2000)).map((t, k) =>
-            piece(`${name ?? work} ${String(k + 1).padStart(2, "0")}`, t),
+            piece(`${name || work} ${String(k + 1).padStart(2, "0")}`, t),
           )
-        : [piece(name ?? work, text)];
+        : [piece(name || work, text)];
   }
   pieces = pieces.filter((p) => p.text);
   for (const p of pieces) if (ctx.existing.has(fingerprint(p.text))) p.duplicate = true;
