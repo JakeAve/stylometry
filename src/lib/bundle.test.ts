@@ -142,7 +142,7 @@ test("readImport reads a zip export, a bare JSON file, and refuses a zip without
   expect(fromJson.samples).toEqual(full.samples);
   const other = await zip([{ path: "a/project.json", data: "{}" }]);
   await expect(readImport(new File([other], "x.zip"))).rejects.toThrow(
-    "Not a project export. To add its texts, unzip it and drop the folder into a project.",
+    "Not a project export. To add its texts, drop it into a project.",
   );
   await expect(readImport(new File(["{"], "x.json"))).rejects.toThrow("isn't valid JSON");
 });
