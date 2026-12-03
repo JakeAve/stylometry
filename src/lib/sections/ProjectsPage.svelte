@@ -150,11 +150,7 @@
   }
 
   label.button {
-    padding: var(--space-1) var(--space-3);
-    font-size: var(--text-sm);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
+    position: relative;
     cursor: pointer;
   }
 
